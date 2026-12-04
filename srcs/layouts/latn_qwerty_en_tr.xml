@@ -1,37 +1,39 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- QWERTY (US) symbols, with the Turkish letters on the top swipe of their
+     base letter (ü ı ö ş ğ ç â) and İ on the top-right of i. -->
 <keyboard name="English Turkish" script="latin">
   <row>
-    <key c="q" s="1" se="loc esc"/>
-    <key c="w" s="2"/>
-    <key c="e" s="3"/>
-    <key c="r" s="4"/>
-    <key c="t" s="5"/>
-    <key c="y" s="6"/>
-    <key c="u" s="7" n="ü"/>
-    <key c="i" s="8" n="ı" ne="İ"/>
-    <key c="o" s="9" n="ö"/>
-    <key c="p" s="0"/>
+    <key c="q" ne="1" se="loc esc"/>
+    <key c="w" nw="~" ne="2" sw="\@"/>
+    <key c="e" nw="!" ne="3" sw="\#"/>
+    <key c="r" ne="4" sw="$"/>
+    <key c="t" ne="5" sw="%"/>
+    <key c="y" ne="6" sw="^"/>
+    <key c="u" n="ü" ne="7" sw="&amp;"/>
+    <key c="i" n="ı" ne="İ" nw="8" sw="*"/>
+    <key c="o" n="ö" ne="9" sw="(" se=")"/>
+    <key c="p" ne="0"/>
   </row>
   <row>
-    <key shift="0.5" c="a" nw="loc tab" s="\@" n="â" ne="~"/>
-    <key c="s" s="\#" n="ş"/>
-    <key c="d" s="$" n="^"/>
-    <key c="f" s="%" n="|"/>
-    <key c="g" s="&amp;" n="ğ"/>
-    <key c="h" s="&lt;" ne="=" nw="+"/>
-    <key c="j" s="(" ne="[" nw="{"/>
-    <key c="k" s=")" ne="]" nw="}"/>
-    <key c="l" s="&gt;" ne="*" nw="_"/>
+    <key shift="0.5" c="a" n="â" nw="loc tab" ne="`"/>
+    <key c="s" n="ş"/>
+    <key c="d"/>
+    <key c="f"/>
+    <key c="g" n="ğ" ne="-" sw="_"/>
+    <key c="h" ne="=" sw="+"/>
+    <key c="j" sw="{" se="}"/>
+    <key c="k" sw="[" se="]"/>
+    <key c="l" ne="|" sw="\\"/>
   </row>
   <row>
     <key role="action" c="shift" n="loc capslock"/>
-    <key c="z" s="-" n=":"/>
-    <key c="x" s="/" n=";"/>
-    <key c="c" n="ç" s=","/>
-    <key c="v" s="." n="&quot;"/>
-    <key c="b" s="\?" n="\\"/>
-    <key c="n" s="!" n="`"/>
-    <key c="m" s="'"/>
+    <key c="z"/>
+    <key c="x"/>
+    <key c="c" n="ç" ne="&lt;" sw="."/>
+    <key c="v" ne="&gt;" sw=","/>
+    <key c="b" ne="\?" sw="/"/>
+    <key c="n" ne=":" sw=";"/>
+    <key c="m" ne="&quot;" sw="'"/>
     <key role="action" c="shift"/>
     <key role="action" c="backspace" n="delete"/>
   </row>

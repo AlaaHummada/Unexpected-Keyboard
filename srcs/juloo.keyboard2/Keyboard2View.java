@@ -200,7 +200,54 @@ public class Keyboard2View extends View
     VibratorCompat.vibrate(this, _config, vibration_mode);
   }
 
-  // Layout picker, shown while the space bar is held.
+  // Trackpad mode, while the space bar is held.
+
+  private boolean _trackpad = false;
+  private float _trackpad_x, _trackpad_y;
+  static final KeyValue KEY_LEFT = KeyValue.getKeyByName("left");
+  static final KeyValue KEY_RIGHT = KeyValue.getKeyByName("right");
+  static final KeyValue KEY_UP = KeyValue.getKeyByName("up");
+  static final KeyValue KEY_DOWN = KeyValue.getKeyByName("down");
+
+  public void onTrackpadStart()
+  {
+    _trackpad = true;
+    _trackpad_x = 0;
+    _trackpad_y = 0;
+    vibrate();
+    invalidate();
+  }
+
+  /** Move the cursor one character per step sideways and one line per step
+      up or down, like the arrow keys. */
+  public void onTrackpadMove(float dx, float dy)
+  {
+    if (!_trackpad)
+      return;
+    float d = getResources().getDisplayMetrics().density;
+    // Same sensitivity as sliding on the space bar.
+    float step_x = Math.max(4 * d, _config.slide_step_px);
+    float step_y = Math.max(16 * d, _tc.row_height * 0.5f);
+    _trackpad_x += dx;
+    _trackpad_y += dy;
+    while (_trackpad_x >= step_x) { send_arrow(KEY_RIGHT); _trackpad_x -= step_x; }
+    while (_trackpad_x <= -step_x) { send_arrow(KEY_LEFT); _trackpad_x += step_x; }
+    while (_trackpad_y >= step_y) { send_arrow(KEY_DOWN); _trackpad_y -= step_y; }
+    while (_trackpad_y <= -step_y) { send_arrow(KEY_UP); _trackpad_y += step_y; }
+  }
+
+  private void send_arrow(KeyValue k)
+  {
+    _config.handler.key_up(k, Pointers.Modifiers.EMPTY);
+  }
+
+  public void onTrackpadEnd()
+  {
+    _trackpad = false;
+    invalidate();
+  }
+
+  // Layout picker, shown while the Fn key is held.
 
   public interface LayoutPickerCallback
   {
@@ -563,6 +610,11 @@ public class Keyboard2View extends View
             case Normal: tc_key = _tc.key; break;
           }
         drawKeyFrame(canvas, x, y, keyW, keyH, tc_key);
+        if (_trackpad) // Blank keys, like a trackpad
+        {
+          x += _keyWidth * k.width;
+          continue;
+        }
         if (k.keys[0] != null)
           drawLabel(canvas, k.keys[0], keyW / 2f + x, y, keyH, isKeyDown, tc_key);
         for (int i = 1; i < 9; i++)

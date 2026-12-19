@@ -25,6 +25,8 @@ public final class Pointers implements Handler.Callback
   public static final int FLAG_P_CANT_LOCK = (1 << 7);
   /** Space bar held: the layout picker is shown and follows the pointer. */
   public static final int FLAG_P_PICKING = (1 << 8);
+  /** Space bar held: the keyboard is a trackpad that moves the cursor. */
+  public static final int FLAG_P_TRACKPAD = (1 << 9);
 
   private Handler _longpress_handler;
   private ArrayList<Pointer> _ptrs = new ArrayList<Pointer>();
@@ -154,6 +156,12 @@ public final class Pointers implements Handler.Callback
       _handler.onPickerEnd(true);
       return;
     }
+    if (ptr.hasFlagsAny(FLAG_P_TRACKPAD))
+    {
+      removePtr(ptr);
+      _handler.onTrackpadEnd();
+      return;
+    }
     stopLongPress(ptr);
     KeyValue ptr_value = ptr.value;
     if (ptr.gesture != null && ptr.gesture.is_in_progress())
@@ -196,6 +204,8 @@ public final class Pointers implements Handler.Callback
     for (Pointer p : _ptrs)
       if (p.hasFlagsAny(FLAG_P_PICKING))
         _handler.onPickerEnd(false);
+      else if (p.hasFlagsAny(FLAG_P_TRACKPAD))
+        _handler.onTrackpadEnd();
     clear();
     _handler.onPointerFlagsChanged(true);
   }
@@ -279,6 +289,13 @@ public final class Pointers implements Handler.Callback
     if (ptr.hasFlagsAny(FLAG_P_SLIDING))
     {
       ptr.sliding.onTouchMove(ptr, x, y);
+      return;
+    }
+    if (ptr.hasFlagsAny(FLAG_P_TRACKPAD))
+    {
+      _handler.onTrackpadMove(x - ptr.lastX, y - ptr.lastY);
+      ptr.lastX = x;
+      ptr.lastY = y;
       return;
     }
     ptr.lastX = x;
@@ -449,6 +466,16 @@ public final class Pointers implements Handler.Callback
   /** A pointer is long pressing. */
   private void handleLongPress(Pointer ptr)
   {
+    // Fn held without swiping: show the layout picker.
+    if (ptr.gesture == null && ptr.value != null
+        && ptr.value.getKind() == KeyValue.Kind.Modifier
+        && ptr.value.getModifier() == KeyValue.Modifier.FN
+        && !ptr.hasFlagsAny(FLAG_P_LATCHED)
+        && _handler.onPickerStart(ptr.lastX, ptr.lastY))
+    {
+      ptr.flags = (ptr.flags & ~FLAG_P_LATCHABLE) | FLAG_P_PICKING;
+      return;
+    }
     // Long press toggle lock on modifiers
     if ((ptr.flags & FLAG_P_LATCHABLE) != 0)
     {
@@ -459,13 +486,13 @@ public final class Pointers implements Handler.Callback
     // Latched key, no key
     if (ptr.hasFlagsAny(FLAG_P_LATCHED) || ptr.value == null)
       return;
-    // Space bar held without swiping: show the layout picker.
+    // Space bar held without swiping: trackpad mode.
     if (ptr.gesture == null
         && ptr.value.getKind() == KeyValue.Kind.Editing
-        && ptr.value.getEditing() == KeyValue.Editing.SPACE_BAR
-        && _handler.onPickerStart(ptr.lastX, ptr.lastY))
+        && ptr.value.getEditing() == KeyValue.Editing.SPACE_BAR)
     {
-      ptr.flags |= FLAG_P_PICKING;
+      ptr.flags |= FLAG_P_TRACKPAD;
+      _handler.onTrackpadStart();
       return;
     }
     // Key is long-pressable
@@ -872,5 +899,11 @@ public final class Pointers implements Handler.Callback
     public void onPickerMove(float x, float y);
     /** [commit] is [false] when the touch is cancelled. */
     public void onPickerEnd(boolean commit);
+
+    /** Space bar held: the keyboard acts as a trackpad. [dx] and [dy] are
+        the finger's movement in pixels since the last call. */
+    public void onTrackpadStart();
+    public void onTrackpadMove(float dx, float dy);
+    public void onTrackpadEnd();
   }
 }

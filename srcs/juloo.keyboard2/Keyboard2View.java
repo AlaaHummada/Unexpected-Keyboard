@@ -204,10 +204,6 @@ public class Keyboard2View extends View
 
   private boolean _trackpad = false;
   private float _trackpad_x, _trackpad_y;
-  static final KeyValue KEY_LEFT = KeyValue.getKeyByName("left");
-  static final KeyValue KEY_RIGHT = KeyValue.getKeyByName("right");
-  static final KeyValue KEY_UP = KeyValue.getKeyByName("up");
-  static final KeyValue KEY_DOWN = KeyValue.getKeyByName("down");
 
   public void onTrackpadStart()
   {
@@ -219,7 +215,10 @@ public class Keyboard2View extends View
   }
 
   /** Move the cursor one character per step sideways and one line per step
-      up or down, like the arrow keys. */
+      up or down. Each step on one axis dampens what has built up on the
+      other, so that a sideways drag that drifts a little doesn't jump to
+      another line (and the other way around), while a real diagonal drag
+      still moves on both axes. */
   public void onTrackpadMove(float dx, float dy)
   {
     if (!_trackpad)
@@ -227,19 +226,26 @@ public class Keyboard2View extends View
     float d = getResources().getDisplayMetrics().density;
     // Same sensitivity as sliding on the space bar.
     float step_x = Math.max(4 * d, _config.slide_step_px);
-    float step_y = Math.max(16 * d, _tc.row_height * 0.5f);
+    float step_y = Math.max(20 * d, _tc.row_height * 0.6f);
     _trackpad_x += dx;
     _trackpad_y += dy;
-    while (_trackpad_x >= step_x) { send_arrow(KEY_RIGHT); _trackpad_x -= step_x; }
-    while (_trackpad_x <= -step_x) { send_arrow(KEY_LEFT); _trackpad_x += step_x; }
-    while (_trackpad_y >= step_y) { send_arrow(KEY_DOWN); _trackpad_y -= step_y; }
-    while (_trackpad_y <= -step_y) { send_arrow(KEY_UP); _trackpad_y += step_y; }
+    while (Math.abs(_trackpad_x) >= step_x)
+    {
+      int s = (_trackpad_x > 0) ? 1 : -1;
+      _config.handler.trackpad_step(s, 0);
+      _trackpad_x -= s * step_x;
+      _trackpad_y *= TRACKPAD_DAMPING;
+    }
+    while (Math.abs(_trackpad_y) >= step_y)
+    {
+      int s = (_trackpad_y > 0) ? 1 : -1;
+      _config.handler.trackpad_step(0, s);
+      _trackpad_y -= s * step_y;
+      _trackpad_x *= TRACKPAD_DAMPING;
+    }
   }
 
-  private void send_arrow(KeyValue k)
-  {
-    _config.handler.key_up(k, Pointers.Modifiers.EMPTY);
-  }
+  static final float TRACKPAD_DAMPING = 0.9f;
 
   public void onTrackpadEnd()
   {

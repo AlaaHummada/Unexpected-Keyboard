@@ -580,6 +580,59 @@ public final class KeyEventHandler
       send_key_down_up_repeat(KeyEvent.KEYCODE_DPAD_RIGHT, d);
   }
 
+  /** How much text around the cursor is read to find the paragraph's
+      direction in [trackpad_step]. */
+  static final int TRACKPAD_CONTEXT = 1000;
+
+  /** One step of the space bar trackpad: [dx] is -1 (left), 1 (right) or 0
+      and [dy] is -1 (up), 1 (down) or 0. Arrow keys are used because they
+      follow the text as it is drawn: lines as wrapped on screen, and
+      right-to-left text such as Arabic. But an arrow key that can't move the
+      cursor, at the very start or end of the text, moves the focus out of the
+      text box instead, so such steps are dropped. */
+  public void trackpad_step(int dx, int dy)
+  {
+    int code;
+    if (dx < 0) code = KeyEvent.KEYCODE_DPAD_LEFT;
+    else if (dx > 0) code = KeyEvent.KEYCODE_DPAD_RIGHT;
+    else if (dy < 0) code = KeyEvent.KEYCODE_DPAD_UP;
+    else if (dy > 0) code = KeyEvent.KEYCODE_DPAD_DOWN;
+    else return;
+    InputConnection conn = _recv.getCurrentInputConnection();
+    if (conn == null)
+      return;
+    if (trackpad_step_is_dead_end(conn, dx, dy))
+      return;
+    send_key_down_up(code);
+  }
+
+  /** Whether an arrow key in that direction would leave the text box. */
+  boolean trackpad_step_is_dead_end(InputConnection conn, int dx, int dy)
+  {
+    // Editors without text access (terminals such as Termux) take arrow keys
+    // as they are.
+    android.view.inputmethod.EditorInfo info = _recv.getCurrentInputEditorInfo();
+    if (info == null || info.inputType == android.text.InputType.TYPE_NULL)
+      return false;
+    // With a selection, an arrow key collapses it: always possible.
+    CharSequence sel = conn.getSelectedText(0);
+    if (sel != null && sel.length() > 0)
+      return false;
+    CharSequence before = conn.getTextBeforeCursor(TRACKPAD_CONTEXT, 0);
+    CharSequence after = conn.getTextAfterCursor(TRACKPAD_CONTEXT, 0);
+    if (before == null || after == null)
+      return false; // Unknown: send the key.
+    boolean at_start = before.length() == 0;
+    boolean at_end = after.length() == 0;
+    if (dy < 0) return at_start;
+    if (dy > 0) return at_end;
+    // Left and right are visual: in a right-to-left paragraph, left moves
+    // toward the end of the text.
+    boolean rtl = TextTargets.is_rtl_paragraph(before, after);
+    if (dx < 0) return rtl ? at_end : at_start;
+    return rtl ? at_start : at_end;
+  }
+
   /** Move the cursor up and down. This sends UP and DOWN key events that might
       make the focus exit the text box. */
   void move_cursor_vertical(int d)
@@ -732,6 +785,7 @@ public final class KeyEventHandler
     public void set_target_pending(KeyValue key);
     public void selection_state_changed(boolean selection_is_ongoing);
     public InputConnection getCurrentInputConnection();
+    public android.view.inputmethod.EditorInfo getCurrentInputEditorInfo();
     public Handler getHandler();
   }
 

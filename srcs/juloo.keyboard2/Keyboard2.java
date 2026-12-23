@@ -966,6 +966,11 @@ public class Keyboard2 extends InputMethodService
       return Keyboard2.this.getCurrentInputConnection();
     }
 
+    public android.view.inputmethod.EditorInfo getCurrentInputEditorInfo()
+    {
+      return Keyboard2.this.getCurrentInputEditorInfo();
+    }
+
     public Handler getHandler()
     {
       return _handler;

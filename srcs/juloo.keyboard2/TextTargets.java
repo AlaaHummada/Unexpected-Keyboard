@@ -166,6 +166,41 @@ public final class TextTargets
       || t == Character.ENCLOSING_MARK;
   }
 
+  /** Direction of the paragraph around the cursor, from its first character
+      with a strong direction, like Android does by default. Left-to-right if
+      it has none. */
+  public static boolean is_rtl_paragraph(CharSequence before, CharSequence after)
+  {
+    int start = 0;
+    for (int i = before.length() - 1; i >= 0; i--)
+      if (before.charAt(i) == '\n') { start = i + 1; break; }
+    for (int i = start; i < before.length(); i++)
+    {
+      int d = strong_direction(before.charAt(i));
+      if (d != 0)
+        return d < 0;
+    }
+    for (int i = 0; i < after.length() && after.charAt(i) != '\n'; i++)
+    {
+      int d = strong_direction(after.charAt(i));
+      if (d != 0)
+        return d < 0;
+    }
+    return false;
+  }
+
+  /** 1 for left-to-right letters, -1 for right-to-left, 0 otherwise. */
+  static int strong_direction(char c)
+  {
+    switch (Character.getDirectionality(c))
+    {
+      case Character.DIRECTIONALITY_LEFT_TO_RIGHT: return 1;
+      case Character.DIRECTIONALITY_RIGHT_TO_LEFT:
+      case Character.DIRECTIONALITY_RIGHT_TO_LEFT_ARABIC: return -1;
+      default: return 0;
+    }
+  }
+
   static boolean same(char a, char b)
   {
     return a == b || Character.toLowerCase(a) == Character.toLowerCase(b);

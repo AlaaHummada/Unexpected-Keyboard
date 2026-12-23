@@ -397,6 +397,8 @@ public final class Config
     public void key_up(KeyValue value, Pointers.Modifiers mods);
     public void mods_changed(Pointers.Modifiers mods);
     public void suggestion_entered(String text);
+    /** One step of the space bar trackpad, see [KeyEventHandler]. */
+    public void trackpad_step(int dx, int dy);
   }
 
   /** Config migrations. */

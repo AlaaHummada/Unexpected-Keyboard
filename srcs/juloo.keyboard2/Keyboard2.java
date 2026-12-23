@@ -212,6 +212,10 @@ public class Keyboard2 extends InputMethodService
     _keyboard_layout_view = (Keyboard2View)_keyboard_container_view.findViewById(R.id.keyboard_view);
     _candidates_view = (CandidatesView)_keyboard_container_view.findViewById(R.id.candidates_view);
     _keyboard_layout_view.set_layout_picker(_layout_picker);
+    _keyboard_container_view.findViewById(R.id.find_bar).setOnClickListener(
+        new View.OnClickListener() {
+          public void onClick(View v) { _keyeventhandler.find_close(); }
+        });
     View handle = _keyboard_container_view.findViewById(R.id.floating_handle);
     handle.setOnTouchListener(_floatingResizeTouchListener);
     View resize = _keyboard_container_view.findViewById(R.id.floating_resize);
@@ -964,6 +968,31 @@ public class Keyboard2 extends InputMethodService
     public InputConnection getCurrentInputConnection()
     {
       return Keyboard2.this.getCurrentInputConnection();
+    }
+
+    public void set_find_state(boolean active, String query, int current,
+        int total, boolean no_text)
+    {
+      if (_keyboard_container_view == null)
+        return;
+      android.widget.TextView bar = (android.widget.TextView)
+        _keyboard_container_view.findViewById(R.id.find_bar);
+      if (!active)
+      {
+        bar.setVisibility(View.GONE);
+        return;
+      }
+      String status;
+      if (no_text)
+        status = getString(R.string.find_no_text);
+      else if (query.length() == 0)
+        status = getString(R.string.find_hint);
+      else if (total == 0)
+        status = query + "   " + getString(R.string.find_no_match);
+      else
+        status = query + "   " + (current + 1) + " / " + total;
+      bar.setText("🔍  " + status);
+      bar.setVisibility(View.VISIBLE);
     }
 
     public android.view.inputmethod.EditorInfo getCurrentInputEditorInfo()

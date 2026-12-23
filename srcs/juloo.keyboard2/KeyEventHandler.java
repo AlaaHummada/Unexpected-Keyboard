@@ -8,7 +8,9 @@ import android.view.KeyEvent;
 import android.view.inputmethod.ExtractedText;
 import android.view.inputmethod.ExtractedTextRequest;
 import android.view.inputmethod.InputConnection;
+import java.util.ArrayList;
 import java.util.Iterator;
+import java.util.List;
 import juloo.keyboard2.suggestions.Suggestions;
 
 public final class KeyEventHandler
@@ -61,6 +63,8 @@ public final class KeyEventHandler
     _last_action = null;
     if (_target_key != null)
       set_target_key(null);
+    if (_find_active)
+      find_close();
   }
 
   /** Selection has been updated. */
@@ -108,6 +112,12 @@ public final class KeyEventHandler
   {
     if (key == null)
       return;
+    // While the find bar is open, typing goes to the search.
+    if (_find_active && handle_find_key(key, mods))
+    {
+      _last_action = LastAction.OTHER;
+      return;
+    }
     if (key.getKind() == KeyValue.Kind.Editing
         && TextTargets.is_target_action(key.getEditing()))
     {
@@ -325,6 +335,7 @@ public final class KeyEventHandler
     {
       case COPY: if(_typedword.is_selection_not_empty()) send_context_menu_action(android.R.id.copy); break;
       case PASTE: send_context_menu_action(android.R.id.paste); break;
+      case FIND: find_start(); break;
       case CUT: if(_typedword.is_selection_not_empty()) send_context_menu_action(android.R.id.cut); break;
       case SELECT_ALL: send_context_menu_action(android.R.id.selectAll); break;
       case SHARE: send_context_menu_action(android.R.id.shareText); break;
@@ -580,6 +591,220 @@ public final class KeyEventHandler
       send_key_down_up_repeat(KeyEvent.KEYCODE_DPAD_RIGHT, d);
   }
 
+  // Find bar: search the text box being edited.
+
+  boolean _find_active = false;
+  final StringBuilder _find_query = new StringBuilder();
+  /** Position where the search started, matches are looked for from there
+      while the query is typed. */
+  int _find_anchor = 0;
+  List<int[]> _find_matches = new ArrayList<int[]>();
+  int _find_index = -1;
+  /** Offset of the extracted text the matches refer to. */
+  int _find_base = 0;
+  /** A match is selected in the text box. */
+  boolean _find_selected = false;
+  boolean _find_no_text = false;
+  static final int FIND_MAX_CHARS = 200000;
+  static final KeyValue FIND_KEY = KeyValue.getKeyByName("find");
+
+  void find_start()
+  {
+    InputConnection conn = _recv.getCurrentInputConnection();
+    if (conn == null)
+      return;
+    if (_target_key != null)
+      set_target_key(null);
+    _find_active = true;
+    _find_query.setLength(0);
+    _find_matches = new ArrayList<int[]>();
+    _find_index = -1;
+    _find_selected = false;
+    ExtractedText et = find_extract(conn);
+    _find_no_text = (et == null);
+    _find_anchor = 0;
+    if (et != null)
+    {
+      int s = Math.min(et.selectionStart, et.selectionEnd);
+      int e = Math.max(et.selectionStart, et.selectionEnd);
+      _find_anchor = et.startOffset + Math.max(0, s);
+      // Search for the selected text, if it's a short phrase.
+      if (s >= 0 && e > s && e - s <= 50 && e <= et.text.length())
+      {
+        String sel = et.text.subSequence(s, e).toString();
+        if (sel.indexOf('\n') < 0)
+        {
+          _find_query.append(sel);
+          _find_selected = true;
+        }
+      }
+    }
+    _recv.set_target_pending(FIND_KEY);
+    find_search(conn);
+  }
+
+  /** Close the find bar. The last match stays selected. */
+  public void find_close()
+  {
+    if (!_find_active)
+      return;
+    _find_active = false;
+    _recv.set_target_pending(null);
+    _recv.set_find_state(false, "", -1, 0, false);
+  }
+
+  ExtractedText find_extract(InputConnection conn)
+  {
+    ExtractedTextRequest req = new ExtractedTextRequest();
+    req.hintMaxChars = FIND_MAX_CHARS;
+    ExtractedText et = conn.getExtractedText(req, 0);
+    if (et == null || et.text == null)
+      return null;
+    return et;
+  }
+
+  /** The query changed: select the first match from where the search
+      started, wrapping around. */
+  void find_search(InputConnection conn)
+  {
+    ExtractedText et = _find_no_text ? null : find_extract(conn);
+    if (et == null)
+    {
+      _find_no_text = true;
+      find_update_ui();
+      return;
+    }
+    _find_base = et.startOffset;
+    _find_matches = TextFind.find_all(et.text, _find_query.toString());
+    _find_index = TextFind.first_from(_find_matches, _find_anchor - _find_base);
+    if (_find_index >= 0)
+      find_select(conn);
+    else if (_find_selected)
+    {
+      // Nothing to show: put the cursor back where the search started.
+      conn.setSelection(_find_anchor, _find_anchor);
+      _find_selected = false;
+    }
+    find_update_ui();
+  }
+
+  /** Select the next ([d] = 1) or previous ([d] = -1) match, relative to the
+      current selection. The text is read again in case it changed. */
+  void find_next(int d)
+  {
+    InputConnection conn = _recv.getCurrentInputConnection();
+    if (conn == null || _find_no_text)
+      return;
+    ExtractedText et = find_extract(conn);
+    if (et == null)
+      return;
+    _find_base = et.startOffset;
+    _find_matches = TextFind.find_all(et.text, _find_query.toString());
+    int n = _find_matches.size();
+    if (n == 0)
+    {
+      _find_index = -1;
+      find_update_ui();
+      return;
+    }
+    int cur = Math.min(et.selectionStart, et.selectionEnd);
+    int i;
+    if (d > 0)
+    {
+      i = 0; // Wraps to the first match
+      for (int k = 0; k < n; k++)
+        if (_find_matches.get(k)[0] > cur) { i = k; break; }
+    }
+    else
+    {
+      i = n - 1; // Wraps to the last match
+      for (int k = n - 1; k >= 0; k--)
+        if (_find_matches.get(k)[0] < cur) { i = k; break; }
+    }
+    _find_index = i;
+    find_select(conn);
+    find_update_ui();
+  }
+
+  void find_select(InputConnection conn)
+  {
+    int[] m = _find_matches.get(_find_index);
+    conn.setSelection(_find_base + m[0], _find_base + m[1]);
+    _find_selected = true;
+  }
+
+  void find_update_ui()
+  {
+    _recv.set_find_state(true, _find_query.toString(), _find_index,
+        _find_matches.size(), _find_no_text);
+  }
+
+  /** A key pressed while the find bar is open. Returns [false] for keys that
+      keep their usual action (layout switching, copy, paste...). */
+  boolean handle_find_key(KeyValue key, Pointers.Modifiers mods)
+  {
+    InputConnection conn = _recv.getCurrentInputConnection();
+    switch (key.getKind())
+    {
+      case Char:
+        find_type(conn, String.valueOf(key.getChar()));
+        return true;
+      case String:
+        find_type(conn, key.getString());
+        return true;
+      case Editing:
+        switch (key.getEditing())
+        {
+          case FIND: find_close(); return true;
+          case SPACE_BAR: find_type(conn, " "); return true;
+          case BACKSPACE:
+            if (_find_query.length() > 0)
+            {
+              _find_query.setLength(_find_query.length() - 1);
+              if (conn != null)
+                find_search(conn);
+            }
+            return true;
+          case JUMP_FORWARD: find_next(1); return true;
+          case JUMP_BACKWARD: find_next(-1); return true;
+          default: return false;
+        }
+      case Keyevent:
+        switch (key.getKeyevent())
+        {
+          case KeyEvent.KEYCODE_ENTER:
+            find_next(mods.has(KeyValue.Modifier.SHIFT) ? -1 : 1);
+            return true;
+          case KeyEvent.KEYCODE_ESCAPE: find_close(); return true;
+          case KeyEvent.KEYCODE_DPAD_LEFT:
+          case KeyEvent.KEYCODE_DPAD_UP: find_next(-1); return true;
+          case KeyEvent.KEYCODE_DPAD_RIGHT:
+          case KeyEvent.KEYCODE_DPAD_DOWN: find_next(1); return true;
+          default: return false;
+        }
+      case Event:
+        // The enter key shows the editor's action (Send, Search...) in some
+        // apps: it goes to the next match instead.
+        if (key.getEvent() == KeyValue.Event.ACTION)
+        {
+          find_next(1);
+          return true;
+        }
+        return false; // Layout switching, emojis, settings...
+      case Modifier:
+        return false;
+      default: // Sliders, macros, compose...
+        return true;
+    }
+  }
+
+  void find_type(InputConnection conn, String s)
+  {
+    _find_query.append(s);
+    if (conn != null)
+      find_search(conn);
+  }
+
   /** How much text around the cursor is read to find the paragraph's
       direction in [trackpad_step]. */
   static final int TRACKPAD_CONTEXT = 1000;
@@ -783,6 +1008,10 @@ public final class KeyEventHandler
     public void set_compose_pending(boolean pending);
     /** Highlight the one-shot key waiting for a target, [null] to clear. */
     public void set_target_pending(KeyValue key);
+    /** Show or hide the find bar. [current] is the index of the selected
+        match, -1 if none. [no_text] when the app doesn't share its text. */
+    public void set_find_state(boolean active, String query, int current,
+        int total, boolean no_text);
     public void selection_state_changed(boolean selection_is_ongoing);
     public InputConnection getCurrentInputConnection();
     public android.view.inputmethod.EditorInfo getCurrentInputEditorInfo();

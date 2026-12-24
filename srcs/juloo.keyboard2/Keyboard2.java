@@ -221,7 +221,7 @@ public class Keyboard2 extends InputMethodService
     View resize = _keyboard_container_view.findViewById(R.id.floating_resize);
     resize.setOnTouchListener(_floatingResizeTouchListener);
     View dock_resize = _keyboard_container_view.findViewById(R.id.docked_resize);
-    dock_resize.setOnTouchListener(_dockedResizeTouchListener);
+    dock_resize.setOnTouchListener(_dockedStripTouchListener);
   }
 
   InputMethodManager get_imm()
@@ -665,6 +665,70 @@ public class Keyboard2 extends InputMethodService
       }
     };
 
+  /** Strip above the docked keyboard: the grip on its left changes the
+      height (see below). Dragging anywhere else on it sideways pushes the
+      keys to one side, for one-handed typing. Double tap it to go back to
+      the full width. */
+  private boolean _strip_height_mode;
+  private float _oh_start_x;
+  private float _oh_start_frac;
+  private boolean _oh_moved;
+  private long _oh_last_tap = 0;
+  private final View.OnTouchListener _dockedStripTouchListener =
+    new View.OnTouchListener()
+    {
+      @Override
+      public boolean onTouch(View v, MotionEvent event)
+      {
+        if (event.getActionMasked() == MotionEvent.ACTION_DOWN)
+          _strip_height_mode = event.getX() <= DockedResizeView.touchWidth(v);
+        if (_strip_height_mode)
+          return _dockedResizeTouchListener.onTouch(v, event);
+        switch (event.getActionMasked())
+        {
+          case MotionEvent.ACTION_DOWN:
+            _oh_start_x = event.getRawX();
+            _oh_start_frac = _config.one_handed_frac;
+            _oh_moved = false;
+            v.getParent().requestDisallowInterceptTouchEvent(true);
+            return true;
+          case MotionEvent.ACTION_MOVE:
+          {
+            float dx = event.getRawX() - _oh_start_x;
+            if (Math.abs(dx) > _config.swipe_dist_px)
+              _oh_moved = true;
+            if (_oh_moved)
+              _keyboard_layout_view.set_one_handed(
+                  _oh_start_frac + dx / Math.max(1, v.getWidth()));
+            return true;
+          }
+          case MotionEvent.ACTION_UP:
+          case MotionEvent.ACTION_CANCEL:
+          {
+            float frac = _config.one_handed_frac;
+            if (!_oh_moved && event.getActionMasked() == MotionEvent.ACTION_UP)
+            {
+              long now = android.os.SystemClock.uptimeMillis();
+              if (now - _oh_last_tap < 350)
+              {
+                frac = 0f; // Double tap: full width
+                _oh_last_tap = 0;
+              }
+              else
+                _oh_last_tap = now;
+            }
+            if (Math.abs(frac) < 0.04f)
+              frac = 0f; // Snap back to the full width
+            _keyboard_layout_view.set_one_handed(frac);
+            _keyboard_layout_view.save_one_handed();
+            v.getParent().requestDisallowInterceptTouchEvent(false);
+            return true;
+          }
+        }
+        return false;
+      }
+    };
+
   /** Docked mode: drag the grip in the top-left corner up or down to change
       the keyboard height. Saved in the usual "keyboard height" setting. */
   private float _dockStartY;
@@ -789,6 +853,9 @@ public class Keyboard2 extends InputMethodService
     // Saving the floating window position must not rebuild the keyboard,
     // otherwise it flickers and jumps after each drag.
     if (PREF_FLOATING_X.equals(_key) || PREF_FLOATING_Y.equals(_key))
+      return;
+    // Already applied by the view while dragging.
+    if (_key != null && _key.startsWith("one_handed_"))
       return;
     // The settings run in the same process as the keyboard: rebuilding the
     // hidden keyboard on every change made the settings stutter. Everything

@@ -102,6 +102,11 @@ public final class Config
   public int floating_width;
   /** Height of the floating keyboard rows relative to docked mode. */
   public float floating_height_scale;
+  /** One-handed mode, docked keyboard only: how far the keys are pushed to
+      one side, as a fraction of the screen width. Positive: toward the
+      right. 0 is the full width keyboard. Saved per orientation. */
+  public float one_handed_frac;
+  public String one_handed_key;
   /** Row height in docked mode, before applying [floating_height_scale]. */
   public int keyboard_rows_height_base;
   /** Preference storing the docked keyboard height for the current
@@ -158,6 +163,8 @@ public final class Config
   {
     DisplayMetrics dm = res.getDisplayMetrics();
     orientation_landscape = res.getConfiguration().orientation == Configuration.ORIENTATION_LANDSCAPE;
+    one_handed_key = orientation_landscape ? "one_handed_landscape" : "one_handed_portrait";
+    one_handed_frac = _prefs.getFloat(one_handed_key, 0f);
     foldable_unfolded = foldableUnfolded;
 
     float characterSizeScale = 1.f;

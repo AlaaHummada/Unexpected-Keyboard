@@ -9,8 +9,9 @@ import android.util.AttributeSet;
 import android.view.View;
 
 /** Thin strip above the docked keyboard with an up-down grip in its top-left
-    corner, used to change the keyboard height. Touches outside the grip are
-    ignored. The touch handling is done in [Keyboard2]. */
+    corner, used to change the keyboard height, and a left-right arrow in the
+    middle: dragging sideways there pushes the keys to one side (one-handed
+    mode). The touch handling is done in [Keyboard2]. */
 public class DockedResizeView extends View
 {
   private final Paint _paint;
@@ -60,6 +61,18 @@ public class DockedResizeView extends View
     _path.moveTo(ax - ah, bottom - ah);
     _path.lineTo(ax, bottom);
     _path.lineTo(ax + ah, bottom - ah);
+    // Left-right arrow in the middle: drag sideways for one-handed mode.
+    float mx = getWidth() / 2.f;
+    float my = (top + bottom) / 2;
+    float hw = dp(c, 14);
+    _path.moveTo(mx - hw, my);
+    _path.lineTo(mx + hw, my);
+    _path.moveTo(mx - hw + ah, my - ah);
+    _path.lineTo(mx - hw, my);
+    _path.lineTo(mx - hw + ah, my + ah);
+    _path.moveTo(mx + hw - ah, my - ah);
+    _path.lineTo(mx + hw, my);
+    _path.lineTo(mx + hw - ah, my + ah);
     canvas.drawPath(_path, _paint);
   }
 

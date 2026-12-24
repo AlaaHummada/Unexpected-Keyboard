@@ -200,6 +200,129 @@ public class Keyboard2View extends View
     VibratorCompat.vibrate(this, _config, vibration_mode);
   }
 
+  // One-handed mode: the keys are pushed to one side, the other side has a
+  // button to swap sides and one to go back to the full width.
+
+  private int _one_handed_px = 0;
+  private final RectF _oh_swap = new RectF();
+  private final RectF _oh_reset = new RectF();
+  private int _oh_pointer = -1;
+  private int _oh_action = 0; // 1: swap sides, 2: full width
+  private final Paint _oh_bg = new Paint(Paint.ANTI_ALIAS_FLAG);
+  private final Paint _oh_icon = new Paint(Paint.ANTI_ALIAS_FLAG);
+  private final android.graphics.Path _oh_path = new android.graphics.Path();
+
+  /** Keep the keys at least 240dp or half the screen wide. */
+  public float clamp_one_handed(float frac)
+  {
+    DisplayMetrics dm = getResources().getDisplayMetrics();
+    float w = dm.widthPixels;
+    float min_w = Math.max(240 * dm.density, w * 0.5f);
+    float max = Math.max(0, (w - min_w) / w);
+    return Math.max(-max, Math.min(frac, max));
+  }
+
+  int one_handed_px(int width)
+  {
+    return (int)(clamp_one_handed(_config.one_handed_frac) * width);
+  }
+
+  /** Move the keys to one side, live. Use [save_one_handed] to keep it. */
+  public void set_one_handed(float frac)
+  {
+    _config.one_handed_frac = clamp_one_handed(frac);
+    requestLayout();
+    invalidate();
+  }
+
+  public void save_one_handed()
+  {
+    Config.globalPrefs().edit()
+      .putFloat(_config.one_handed_key, _config.one_handed_frac).apply();
+  }
+
+  boolean in_one_handed_side(float x)
+  {
+    if (_one_handed_px > 0)
+      return x < _one_handed_px;
+    return x > getWidth() + _one_handed_px;
+  }
+
+  void layout_one_handed_buttons(int width, int height)
+  {
+    int oh = _one_handed_px;
+    if (oh == 0)
+      return;
+    float left = (oh > 0) ? 0 : width + oh;
+    float right = (oh > 0) ? oh : width;
+    float d = getResources().getDisplayMetrics().density;
+    float r = Math.min((right - left) * 0.32f, 24 * d);
+    float cx = (left + right) / 2;
+    _oh_swap.set(cx - r, height * 0.33f - r, cx + r, height * 0.33f + r);
+    _oh_reset.set(cx - r, height * 0.67f - r, cx + r, height * 0.67f + r);
+  }
+
+  int one_handed_button_at(float x, float y)
+  {
+    float slop = 10 * getResources().getDisplayMetrics().density;
+    if (inflated(_oh_swap, slop).contains(x, y)) return 1;
+    if (inflated(_oh_reset, slop).contains(x, y)) return 2;
+    return 0;
+  }
+
+  static RectF inflated(RectF r, float d)
+  {
+    return new RectF(r.left - d, r.top - d, r.right + d, r.bottom + d);
+  }
+
+  void one_handed_button_up(float x, float y)
+  {
+    int a = _oh_action;
+    _oh_pointer = -1;
+    _oh_action = 0;
+    if (a == 0 || one_handed_button_at(x, y) != a)
+      return; // Finger moved away: cancelled.
+    vibrate();
+    set_one_handed(a == 1 ? -_config.one_handed_frac : 0f);
+    save_one_handed();
+  }
+
+  void drawOneHanded(Canvas canvas)
+  {
+    if (_one_handed_px == 0)
+      return;
+    _oh_bg.setColor(_theme.colorKey);
+    _oh_bg.setAlpha(Math.max(_config.keyOpacity, 120));
+    _oh_icon.setColor(_theme.labelColor);
+    _oh_icon.setStyle(Paint.Style.STROKE);
+    _oh_icon.setStrokeCap(Paint.Cap.ROUND);
+    _oh_icon.setStrokeJoin(Paint.Join.ROUND);
+    float r = _oh_swap.width() / 2;
+    _oh_icon.setStrokeWidth(Math.max(2, r * 0.12f));
+    canvas.drawCircle(_oh_swap.centerX(), _oh_swap.centerY(), r, _oh_bg);
+    canvas.drawCircle(_oh_reset.centerX(), _oh_reset.centerY(), r, _oh_bg);
+    float a = r * 0.45f, h = r * 0.2f;
+    // Swap: an arrow each way
+    float cx = _oh_swap.centerX(), cy = _oh_swap.centerY();
+    _oh_path.reset();
+    _oh_path.moveTo(cx - a, cy - h * 1.4f); _oh_path.lineTo(cx + a, cy - h * 1.4f);
+    _oh_path.moveTo(cx + a - h, cy - h * 2.4f); _oh_path.lineTo(cx + a, cy - h * 1.4f);
+    _oh_path.lineTo(cx + a - h, cy - h * 0.4f);
+    _oh_path.moveTo(cx + a, cy + h * 1.4f); _oh_path.lineTo(cx - a, cy + h * 1.4f);
+    _oh_path.moveTo(cx - a + h, cy + h * 0.4f); _oh_path.lineTo(cx - a, cy + h * 1.4f);
+    _oh_path.lineTo(cx - a + h, cy + h * 2.4f);
+    // Full width: arrows out to two bars
+    cx = _oh_reset.centerX(); cy = _oh_reset.centerY();
+    _oh_path.moveTo(cx - a, cy - h * 1.6f); _oh_path.lineTo(cx - a, cy + h * 1.6f);
+    _oh_path.moveTo(cx + a, cy - h * 1.6f); _oh_path.lineTo(cx + a, cy + h * 1.6f);
+    _oh_path.moveTo(cx - a + h * 0.8f, cy); _oh_path.lineTo(cx + a - h * 0.8f, cy);
+    _oh_path.moveTo(cx - a + h * 1.8f, cy - h); _oh_path.lineTo(cx - a + h * 0.8f, cy);
+    _oh_path.lineTo(cx - a + h * 1.8f, cy + h);
+    _oh_path.moveTo(cx + a - h * 1.8f, cy - h); _oh_path.lineTo(cx + a - h * 0.8f, cy);
+    _oh_path.lineTo(cx + a - h * 1.8f, cy + h);
+    canvas.drawPath(_oh_path, _oh_icon);
+  }
+
   // Trackpad mode, while the space bar is held.
 
   private boolean _trackpad = false;
@@ -430,13 +553,31 @@ public class Keyboard2View extends View
     {
       case MotionEvent.ACTION_UP:
       case MotionEvent.ACTION_POINTER_UP:
-        _pointers.onTouchUp(event.getPointerId(event.getActionIndex()));
+      {
+        int ui = event.getActionIndex();
+        int pid = event.getPointerId(ui);
+        if (pid == _oh_pointer)
+          one_handed_button_up(event.getX(ui), event.getY(ui));
+        else
+          _pointers.onTouchUp(pid);
         break;
+      }
       case MotionEvent.ACTION_DOWN:
       case MotionEvent.ACTION_POINTER_DOWN:
         p = event.getActionIndex();
         float tx = event.getX(p);
         float ty = event.getY(p);
+        // Empty side of the one-handed keyboard: its buttons.
+        if (_one_handed_px != 0 && in_one_handed_side(tx))
+        {
+          int a = one_handed_button_at(tx, ty);
+          if (a != 0 && _oh_pointer < 0)
+          {
+            _oh_pointer = event.getPointerId(p);
+            _oh_action = a;
+          }
+          break;
+        }
         KeyboardData.Key key = getKeyAtPosition(tx, ty);
         if (key != null)
           _pointers.onTouchDown(tx, ty, event.getPointerId(p), key);
@@ -446,6 +587,7 @@ public class Keyboard2View extends View
           _pointers.onTouchMove(event.getX(p), event.getY(p), event.getPointerId(p));
         break;
       case MotionEvent.ACTION_CANCEL:
+        _oh_pointer = -1;
         _pointers.onTouchCancel();
         break;
       default:
@@ -508,8 +650,12 @@ public class Keyboard2View extends View
     // System bar insets don't apply to the floating keyboard: they only add
     // an empty gap.
     boolean fl = _config.floating_keyboard;
-    _marginLeft = Math.max(_config.horizontal_margin, fl ? 0 : _insets_left);
-    _marginRight = Math.max(_config.horizontal_margin, fl ? 0 : _insets_right);
+    int oh = fl ? 0 : one_handed_px(width);
+    _one_handed_px = oh;
+    _marginLeft = Math.max(_config.horizontal_margin, fl ? 0 : _insets_left)
+      + Math.max(0, oh);
+    _marginRight = Math.max(_config.horizontal_margin, fl ? 0 : _insets_right)
+      + Math.max(0, -oh);
     _marginBottom = _config.margin_bottom + (fl ? 0 : _insets_bottom);
     _keyWidth = (width - _marginLeft - _marginRight) / _keyboard.keysWidth;
     _tc = new Theme.Computed(_theme, _config, _keyWidth, _keyboard);
@@ -519,7 +665,7 @@ public class Keyboard2View extends View
     // width computation is useful when the keyboard is unusually high.
     float labelBaseSize = Math.min(
         _tc.row_height - _tc.vertical_margin,
-        (width / 10 - _tc.horizontal_margin) * 3/2
+        ((width - Math.abs(oh)) / 10 - _tc.horizontal_margin) * 3/2
         ) * _config.characterSize;
     _mainLabelSize = labelBaseSize * _config.labelTextSize;
     _subLabelSize = labelBaseSize * _config.sublabelTextSize * _config.sublabel_scale;
@@ -527,6 +673,7 @@ public class Keyboard2View extends View
       (int)(_tc.row_height * _keyboard.keysHeight
           + _config.marginTop + _marginBottom);
     setMeasuredDimension(width, height);
+    layout_one_handed_buttons(width, height);
   }
 
   Rect _cached_exclusion_rect = new Rect();
@@ -633,6 +780,7 @@ public class Keyboard2View extends View
       }
       y += row.height * _tc.row_height;
     }
+    drawOneHanded(canvas);
     drawLayoutPicker(canvas);
   }
 

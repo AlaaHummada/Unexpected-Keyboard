@@ -187,12 +187,12 @@ public final class LayoutDesigner extends Dialog
       public void onClick(View _v) { show_options(); }
     });
     bar.addView(_title, new LinearLayout.LayoutParams(0, -2, 1f));
-    _undo_btn = _s.button("↶", new View.OnClickListener() {
+    _undo_btn = _s.button("↩\uFE0E", new View.OnClickListener() {
       public void onClick(View _v) { undo(_undo, _redo); }
     });
     _undo_btn.setContentDescription(str(R.string.designer_undo));
     add(bar, _undo_btn, 0);
-    _redo_btn = _s.button("↷", new View.OnClickListener() {
+    _redo_btn = _s.button("↪\uFE0E", new View.OnClickListener() {
       public void onClick(View _v) { undo(_redo, _undo); }
     });
     _redo_btn.setContentDescription(str(R.string.designer_redo));

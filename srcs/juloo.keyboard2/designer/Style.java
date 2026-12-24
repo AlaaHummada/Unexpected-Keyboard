@@ -85,7 +85,7 @@ final class Style
       float fit = Math.max(size * max_w / w, size * 0.45f);
       p.setTextSize(fit);
       // Still too long: cut it
-      if (p.measureText(s) > max_w)
+      if (fit * w > size * max_w * 1.02f && s.length() > 1)
       {
         int n = p.breakText(s, true, Math.max(1, max_w - p.measureText("…")), null);
         s = s.substring(0, n) + "…";

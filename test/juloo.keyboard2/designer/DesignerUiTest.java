@@ -188,6 +188,16 @@ public class DesignerUiTest
     // First line types the word, the special key is below
     KeyPicker.Item it = (KeyPicker.Item)l.getAdapter().getItem(0);
     assertEquals("copy", LayoutModel.text_of(it.key));
+    // On a screen as short as when the keyboard is open, the list is shorter
+    // but isn't cut.
+    View box = (View)l.getParent();
+    box.measure(View.MeasureSpec.makeMeasureSpec(600, View.MeasureSpec.EXACTLY),
+        View.MeasureSpec.makeMeasureSpec(500, View.MeasureSpec.AT_MOST));
+    assertTrue(l.getMeasuredHeight() > 100 && l.getMeasuredHeight() < 500);
+    int copies = 0;
+    for (int i = 0; i < l.getAdapter().getCount(); i++)
+      if ("copy".equals(((KeyPicker.Item)l.getAdapter().getItem(i)).key)) copies++;
+    assertEquals(1, copies);
     int pos = -1;
     for (int i = 0; i < l.getAdapter().getCount(); i++)
       if ("copy".equals(((KeyPicker.Item)l.getAdapter().getItem(i)).key)) pos = i;

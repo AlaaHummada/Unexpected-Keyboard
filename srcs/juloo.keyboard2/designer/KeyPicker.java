@@ -67,10 +67,21 @@ final class KeyPicker
     }
     final List<Item> items = new ArrayList<Item>();
     final Adapter adapter = new Adapter(ctx, s, items);
-    final ListView list = new ListView(ctx);
+    final int max_height = s.dp(360);
+    // As tall as possible without going under the on-screen keyboard
+    final ListView list = new ListView(ctx) {
+      @Override
+      protected void onMeasure(int ws, int hs)
+      {
+        int h = max_height;
+        if (MeasureSpec.getMode(hs) != MeasureSpec.UNSPECIFIED)
+          h = Math.min(h, MeasureSpec.getSize(hs));
+        super.onMeasure(ws, MeasureSpec.makeMeasureSpec(h, MeasureSpec.EXACTLY));
+      }
+    };
     list.setAdapter(adapter);
     list.setDivider(null);
-    box.addView(list, new LinearLayout.LayoutParams(-1, s.dp(360)));
+    box.addView(list, new LinearLayout.LayoutParams(-1, -2));
     final String prefilled = cur_text;
     final Runnable refresh = new Runnable() {
       public void run()
@@ -141,7 +152,7 @@ final class KeyPicker
     {
       items.add(new Item(Item.KEY, LayoutModel.encode_text(text, label),
             ctx.getString(R.string.designer_type_text, text)));
-      if (is_key_code(text))
+      if (is_key_code(text) && KeyCatalog.describe(text) == null)
         items.add(new Item(Item.KEY, text,
               ctx.getString(R.string.designer_key_code, text)));
     }

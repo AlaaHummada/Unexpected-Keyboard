@@ -10,6 +10,7 @@ dependencies {
   implementation("androidx.window:window-java:1.4.0")
   implementation("androidx.core:core:1.16.0") // Version 1.17.0 available with sdk 36
   testImplementation("junit:junit:4.13.2")
+  testImplementation("org.robolectric:robolectric:4.14.1")
   testImplementation("net.sf.kxml:kxml2:2.3.0") // XML parser for the layout tests
 }
 
@@ -38,6 +39,8 @@ android {
       java.srcDirs("test")
     }
   }
+
+  testOptions { unitTests { isIncludeAndroidResources = true } }
 
   externalNativeBuild {
     ndkBuild {

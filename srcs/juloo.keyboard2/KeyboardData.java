@@ -231,7 +231,7 @@ public final class KeyboardData
     return parse_keyboard(parser);
   }
 
-  private static KeyboardData parse_keyboard(XmlPullParser parser) throws Exception
+  public static KeyboardData parse_keyboard(XmlPullParser parser) throws Exception
   {
     if (!expect_tag(parser, "keyboard"))
       throw error(parser, "Expected tag <keyboard>");

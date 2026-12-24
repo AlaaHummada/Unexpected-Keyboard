@@ -14,6 +14,8 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import juloo.keyboard2.*;
+import juloo.keyboard2.designer.LayoutDesigner;
+import juloo.keyboard2.designer.LayoutModel;
 import org.json.JSONException;
 import org.json.JSONObject;
 
@@ -150,10 +152,89 @@ public class LayoutsPreference extends ListGroupPreference<LayoutsPreference.Lay
   @Override
   ListGroupPreference.Serializer<Layout> get_serializer() { return SERIALIZER; }
 
-  /** List of layouts with a search box on top. */
-  void select_dialog(final SelectionCallback callback)
+  /** List to add or change a layout. [prev] is the layout being changed,
+      [null] when adding. */
+  void select_dialog(final SelectionCallback callback, final Layout prev)
   {
     final Context ctx = getContext();
+    List<HeaderButton> header = new ArrayList<HeaderButton>();
+    if (prev instanceof NamedLayout)
+      header.add(new HeaderButton(
+            ctx.getString(R.string.designer_customise, label_of_layout(prev)),
+            new Runnable() { public void run() {
+              design_copy(callback, ((NamedLayout)prev).name);
+            }}));
+    header.add(new HeaderButton(ctx.getString(R.string.designer_new),
+          new Runnable() { public void run() { design_new(callback); }}));
+    layout_list_dialog(null, header, true, new LayoutPicked() {
+      public void on_picked(String name) { on_layout_picked(callback, name); }
+    });
+  }
+
+  /** Choose what to start from, then open the designer. */
+  void design_new(final SelectionCallback callback)
+  {
+    final Context ctx = getContext();
+    List<HeaderButton> header = new ArrayList<HeaderButton>();
+    header.add(new HeaderButton(ctx.getString(R.string.designer_start_blank),
+          new Runnable() { public void run() {
+            LayoutModel m = LayoutModel.blank();
+            m.name = ctx.getString(R.string.designer_untitled);
+            open_designer(callback, m, true);
+          }}));
+    layout_list_dialog(ctx.getString(R.string.designer_start_title), header,
+        false, new LayoutPicked() {
+          public void on_picked(String name) { design_copy(callback, name); }
+        });
+  }
+
+  /** Open the designer with a copy of a layout bundled with the app. */
+  void design_copy(SelectionCallback callback, String name)
+  {
+    try
+    {
+      Context ctx = getContext();
+      LayoutModel m = LayoutDesigner.load(ctx,
+          layout_id_of_name(ctx.getResources(), name));
+      m.name = ctx.getString(R.string.designer_copy_name,
+          label_of_layout(new NamedLayout(name)));
+      open_designer(callback, m, true);
+    }
+    catch (Exception e)
+    {
+      Logs.exn("Failed to open layout " + name, e);
+    }
+  }
+
+  void open_designer(final SelectionCallback callback, LayoutModel m, boolean is_new)
+  {
+    boolean allow_remove = !is_new && callback.allow_remove() && _values.size() > 1;
+    new LayoutDesigner(getContext(), m, is_new, allow_remove,
+        new LayoutDesigner.Callback() {
+          public void on_save(String xml)
+          {
+            callback.select(xml == null ? null : CustomLayout.parse(xml));
+          }
+        }).show();
+  }
+
+  static final class HeaderButton
+  {
+    final String label;
+    final Runnable action;
+    HeaderButton(String l, Runnable a) { label = l; action = a; }
+  }
+
+  interface LayoutPicked { void on_picked(String name); }
+
+  /** List of layouts with a search box on top. [header] are buttons shown
+      above the list. [special] is whether to show the "system" and "custom"
+      entries. */
+  void layout_list_dialog(String title, List<HeaderButton> header,
+      final boolean special, final LayoutPicked picked)
+  {
+    final Context ctx = getContext();
+    final AlertDialog[] dialog = new AlertDialog[1];
     final List<Integer> shown = new ArrayList<Integer>();
     final List<String> shown_names = new ArrayList<String>();
     final ArrayAdapter<String> layouts = new ArrayAdapter<String>(ctx,
@@ -169,6 +250,19 @@ public class LayoutsPreference extends ListGroupPreference<LayoutsPreference.Lay
     android.widget.LinearLayout.LayoutParams lp =
       new android.widget.LinearLayout.LayoutParams(-1, -2);
     lp.setMargins((int)(20 * d), (int)(12 * d), (int)(20 * d), (int)(4 * d));
+    for (final HeaderButton h : header)
+    {
+      android.widget.Button b = new android.widget.Button(ctx);
+      b.setText(h.label);
+      b.setAllCaps(false);
+      b.setOnClickListener(new View.OnClickListener() {
+        public void onClick(View _v) { dialog[0].dismiss(); h.action.run(); }
+      });
+      android.widget.LinearLayout.LayoutParams bp =
+        new android.widget.LinearLayout.LayoutParams(-1, -2);
+      bp.setMargins((int)(16 * d), (int)(8 * d), (int)(16 * d), 0);
+      box.addView(b, bp);
+    }
     box.addView(search, lp);
     android.widget.ListView list = new android.widget.ListView(ctx);
     list.setAdapter(layouts);
@@ -185,7 +279,8 @@ public class LayoutsPreference extends ListGroupPreference<LayoutsPreference.Lay
         for (int i = 0; i < _layout_display_names.length; i++)
         {
           String hay = (_layout_display_names[i] + " " + ids.get(i)).toLowerCase();
-          boolean ok = true;
+          boolean ok = special
+            || !(ids.get(i).equals("system") || ids.get(i).equals("custom"));
           for (String w : words)
             if (w.length() > 0 && !hay.contains(w)) { ok = false; break; }
           if (ok)
@@ -203,16 +298,16 @@ public class LayoutsPreference extends ListGroupPreference<LayoutsPreference.Lay
       public void onTextChanged(CharSequence s, int a, int b, int c) {}
       public void afterTextChanged(android.text.Editable s) { refresh.run(); }
     });
-    final AlertDialog dialog = new AlertDialog.Builder(ctx).setView(box).create();
+    dialog[0] = new AlertDialog.Builder(ctx).setTitle(title).setView(box).create();
     list.setOnItemClickListener(new android.widget.AdapterView.OnItemClickListener() {
       public void onItemClick(android.widget.AdapterView<?> parent, View v,
           int pos, long id)
       {
-        dialog.dismiss();
-        on_layout_picked(callback, ids.get(shown.get(pos)));
+        dialog[0].dismiss();
+        picked.on_picked(ids.get(shown.get(pos)));
       }
     });
-    dialog.show();
+    dialog[0].show();
   }
 
   void on_layout_picked(SelectionCallback callback, String name)
@@ -266,10 +361,21 @@ public class LayoutsPreference extends ListGroupPreference<LayoutsPreference.Lay
   @Override
   void select(final SelectionCallback callback, Layout prev_layout)
   {
-    if (prev_layout != null && prev_layout instanceof CustomLayout)
-      select_custom(callback, ((CustomLayout)prev_layout).xml);
+    if (prev_layout instanceof CustomLayout)
+    {
+      String xml = ((CustomLayout)prev_layout).xml;
+      LayoutModel m;
+      try { m = LayoutDesigner.load(xml); }
+      catch (Exception _e)
+      {
+        // The layout has a mistake, it can only be fixed as text.
+        select_custom(callback, xml);
+        return;
+      }
+      open_designer(callback, m, false);
+    }
     else
-      select_dialog(callback);
+      select_dialog(callback, prev_layout);
   }
 
   /** The initial text for the custom layout entry box. The qwerty_us layout is

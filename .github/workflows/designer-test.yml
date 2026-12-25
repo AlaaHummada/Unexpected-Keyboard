@@ -1,0 +1,21 @@
+name: Designer UI test
+on:
+  push:
+    branches: [ editor-ghost ]
+jobs:
+  ui:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+      with: { submodules: true }
+    - uses: actions/setup-java@v4
+      with: { distribution: temurin, java-version: '17' }
+    - uses: gradle/actions/setup-gradle@v4
+      with: { gradle-version: 8.14.4 }
+    - run: gradle testDebugUnitTest --no-daemon
+    - name: Failures
+      if: always()
+      run: python3 -c "import glob,xml.etree.ElementTree as E;[print(('FAIL ' if t.find('failure') is not None or t.find('error') is not None else 'ok   ')+t.get('classname').split('.')[-1]+'.'+t.get('name')+(('\n'+(t.find('failure') if t.find('failure') is not None else t.find('error')).text[:1800]) if (t.find('failure') is not None or t.find('error') is not None) else '')) for f in glob.glob('build/test-results/**/*.xml',recursive=True) for t in E.parse(f).iter('testcase')]"
+    - name: Shots
+      if: always()
+      run: for f in build/shots/*.jpg; do echo "SHOT $(basename $f)"; base64 -w 4000 $f | sed 's/^/B64 /'; done

@@ -5126,6 +5126,495 @@
 𐽗		sogdian punctuation circle with dot
 𐽘		sogdian punctuation two circles with dots
 𐽙		sogdian punctuation half circle with dot
+#Arabic
+ﷰ		arabic ligature salla used as koranic stop sign isolated form
+ﷱ		arabic ligature qala used as koranic stop sign isolated form
+ﷲ		arabic ligature allah isolated form
+ﷳ		arabic ligature akbar isolated form
+ﷴ		arabic ligature mohammad isolated form
+ﷵ		arabic ligature salam isolated form
+ﷶ		arabic ligature rasoul isolated form
+ﷷ		arabic ligature alayhe isolated form
+ﷸ		arabic ligature wasallam isolated form
+ﷹ		arabic ligature salla isolated form
+ﷺ		arabic ligature sallallahou alayhe wasallam
+ﷻ		arabic ligature jallajalalouhou
+﷼		rial sign
+﷽		arabic ligature bismillah ar-rahman ar-raheem
+﷾		arabic ligature subhaanahu wa taaalaa
+﷿		arabic ligature azza wa jall
+﴾		ornate left parenthesis
+﴿		ornate right parenthesis
+﵀		arabic ligature rahimahu allaah
+﵁		arabic ligature radi allaahu anh
+﵂		arabic ligature radi allaahu anhaa
+﵃		arabic ligature radi allaahu anhum
+﵄		arabic ligature radi allaahu anhumaa
+﵅		arabic ligature radi allaahu anhunna
+﵆		arabic ligature sallallaahu alayhi wa-aalih
+﵇		arabic ligature alayhi as-salaam
+﵈		arabic ligature alayhim as-salaam
+﵉		arabic ligature alayhimaa as-salaam
+﵊		arabic ligature alayhi as-salaatu was-salaam
+﵋		arabic ligature quddisa sirrah
+﵌		arabic ligature sallallahu alayhi waaalihee wa-sallam
+﵍		arabic ligature alayhaa as-salaam
+﵎		arabic ligature tabaaraka wa-taaalaa
+﵏		arabic ligature rahimahum allaah
+۞		arabic start of rub el hizb
+۩		arabic place of sajdah
+؆		arabic-indic cube root
+؇		arabic-indic fourth root
+؈		arabic ray
+؉		arabic-indic per mille sign
+؊		arabic-indic per ten thousand sign
+؋		afghani sign
+،		arabic comma
+؍		arabic date separator
+؎		arabic poetic verse sign
+؏		arabic sign misra
+٪		arabic percent sign
+٫		arabic decimal separator
+٬		arabic thousands separator
+٭		arabic five pointed star
+۽		arabic sign sindhi ampersand
+۾		arabic sign sindhi postposition men
+ﰀ		arabic ligature yeh with hamza above with jeem isolated form
+ﰁ		arabic ligature yeh with hamza above with hah isolated form
+ﰂ		arabic ligature yeh with hamza above with meem isolated form
+ﰃ		arabic ligature yeh with hamza above with alef maksura isolated form
+ﰄ		arabic ligature yeh with hamza above with yeh isolated form
+ﰅ		arabic ligature beh with jeem isolated form
+ﰆ		arabic ligature beh with hah isolated form
+ﰇ		arabic ligature beh with khah isolated form
+ﰈ		arabic ligature beh with meem isolated form
+ﰉ		arabic ligature beh with alef maksura isolated form
+ﰊ		arabic ligature beh with yeh isolated form
+ﰋ		arabic ligature teh with jeem isolated form
+ﰌ		arabic ligature teh with hah isolated form
+ﰍ		arabic ligature teh with khah isolated form
+ﰎ		arabic ligature teh with meem isolated form
+ﰏ		arabic ligature teh with alef maksura isolated form
+ﰐ		arabic ligature teh with yeh isolated form
+ﰑ		arabic ligature theh with jeem isolated form
+ﰒ		arabic ligature theh with meem isolated form
+ﰓ		arabic ligature theh with alef maksura isolated form
+ﰔ		arabic ligature theh with yeh isolated form
+ﰕ		arabic ligature jeem with hah isolated form
+ﰖ		arabic ligature jeem with meem isolated form
+ﰗ		arabic ligature hah with jeem isolated form
+ﰘ		arabic ligature hah with meem isolated form
+ﰙ		arabic ligature khah with jeem isolated form
+ﰚ		arabic ligature khah with hah isolated form
+ﰛ		arabic ligature khah with meem isolated form
+ﰜ		arabic ligature seen with jeem isolated form
+ﰝ		arabic ligature seen with hah isolated form
+ﰞ		arabic ligature seen with khah isolated form
+ﰟ		arabic ligature seen with meem isolated form
+ﰠ		arabic ligature sad with hah isolated form
+ﰡ		arabic ligature sad with meem isolated form
+ﰢ		arabic ligature dad with jeem isolated form
+ﰣ		arabic ligature dad with hah isolated form
+ﰤ		arabic ligature dad with khah isolated form
+ﰥ		arabic ligature dad with meem isolated form
+ﰦ		arabic ligature tah with hah isolated form
+ﰧ		arabic ligature tah with meem isolated form
+ﰨ		arabic ligature zah with meem isolated form
+ﰩ		arabic ligature ain with jeem isolated form
+ﰪ		arabic ligature ain with meem isolated form
+ﰫ		arabic ligature ghain with jeem isolated form
+ﰬ		arabic ligature ghain with meem isolated form
+ﰭ		arabic ligature feh with jeem isolated form
+ﰮ		arabic ligature feh with hah isolated form
+ﰯ		arabic ligature feh with khah isolated form
+ﰰ		arabic ligature feh with meem isolated form
+ﰱ		arabic ligature feh with alef maksura isolated form
+ﰲ		arabic ligature feh with yeh isolated form
+ﰳ		arabic ligature qaf with hah isolated form
+ﰴ		arabic ligature qaf with meem isolated form
+ﰵ		arabic ligature qaf with alef maksura isolated form
+ﰶ		arabic ligature qaf with yeh isolated form
+ﰷ		arabic ligature kaf with alef isolated form
+ﰸ		arabic ligature kaf with jeem isolated form
+ﰹ		arabic ligature kaf with hah isolated form
+ﰺ		arabic ligature kaf with khah isolated form
+ﰻ		arabic ligature kaf with lam isolated form
+ﰼ		arabic ligature kaf with meem isolated form
+ﰽ		arabic ligature kaf with alef maksura isolated form
+ﰾ		arabic ligature kaf with yeh isolated form
+ﰿ		arabic ligature lam with jeem isolated form
+ﱀ		arabic ligature lam with hah isolated form
+ﱁ		arabic ligature lam with khah isolated form
+ﱂ		arabic ligature lam with meem isolated form
+ﱃ		arabic ligature lam with alef maksura isolated form
+ﱄ		arabic ligature lam with yeh isolated form
+ﱅ		arabic ligature meem with jeem isolated form
+ﱆ		arabic ligature meem with hah isolated form
+ﱇ		arabic ligature meem with khah isolated form
+ﱈ		arabic ligature meem with meem isolated form
+ﱉ		arabic ligature meem with alef maksura isolated form
+ﱊ		arabic ligature meem with yeh isolated form
+ﱋ		arabic ligature noon with jeem isolated form
+ﱌ		arabic ligature noon with hah isolated form
+ﱍ		arabic ligature noon with khah isolated form
+ﱎ		arabic ligature noon with meem isolated form
+ﱏ		arabic ligature noon with alef maksura isolated form
+ﱐ		arabic ligature noon with yeh isolated form
+ﱑ		arabic ligature heh with jeem isolated form
+ﱒ		arabic ligature heh with meem isolated form
+ﱓ		arabic ligature heh with alef maksura isolated form
+ﱔ		arabic ligature heh with yeh isolated form
+ﱕ		arabic ligature yeh with jeem isolated form
+ﱖ		arabic ligature yeh with hah isolated form
+ﱗ		arabic ligature yeh with khah isolated form
+ﱘ		arabic ligature yeh with meem isolated form
+ﱙ		arabic ligature yeh with alef maksura isolated form
+ﱚ		arabic ligature yeh with yeh isolated form
+ﱛ		arabic ligature thal with superscript alef isolated form
+ﱜ		arabic ligature reh with superscript alef isolated form
+ﱝ		arabic ligature alef maksura with superscript alef isolated form
+ﱞ		arabic ligature shadda with dammatan isolated form
+ﱟ		arabic ligature shadda with kasratan isolated form
+ﱠ		arabic ligature shadda with fatha isolated form
+ﱡ		arabic ligature shadda with damma isolated form
+ﱢ		arabic ligature shadda with kasra isolated form
+ﱣ		arabic ligature shadda with superscript alef isolated form
+ﱤ		arabic ligature yeh with hamza above with reh final form
+ﱥ		arabic ligature yeh with hamza above with zain final form
+ﱦ		arabic ligature yeh with hamza above with meem final form
+ﱧ		arabic ligature yeh with hamza above with noon final form
+ﱨ		arabic ligature yeh with hamza above with alef maksura final form
+ﱩ		arabic ligature yeh with hamza above with yeh final form
+ﱪ		arabic ligature beh with reh final form
+ﱫ		arabic ligature beh with zain final form
+ﱬ		arabic ligature beh with meem final form
+ﱭ		arabic ligature beh with noon final form
+ﱮ		arabic ligature beh with alef maksura final form
+ﱯ		arabic ligature beh with yeh final form
+ﱰ		arabic ligature teh with reh final form
+ﱱ		arabic ligature teh with zain final form
+ﱲ		arabic ligature teh with meem final form
+ﱳ		arabic ligature teh with noon final form
+ﱴ		arabic ligature teh with alef maksura final form
+ﱵ		arabic ligature teh with yeh final form
+ﱶ		arabic ligature theh with reh final form
+ﱷ		arabic ligature theh with zain final form
+ﱸ		arabic ligature theh with meem final form
+ﱹ		arabic ligature theh with noon final form
+ﱺ		arabic ligature theh with alef maksura final form
+ﱻ		arabic ligature theh with yeh final form
+ﱼ		arabic ligature feh with alef maksura final form
+ﱽ		arabic ligature feh with yeh final form
+ﱾ		arabic ligature qaf with alef maksura final form
+ﱿ		arabic ligature qaf with yeh final form
+ﲀ		arabic ligature kaf with alef final form
+ﲁ		arabic ligature kaf with lam final form
+ﲂ		arabic ligature kaf with meem final form
+ﲃ		arabic ligature kaf with alef maksura final form
+ﲄ		arabic ligature kaf with yeh final form
+ﲅ		arabic ligature lam with meem final form
+ﲆ		arabic ligature lam with alef maksura final form
+ﲇ		arabic ligature lam with yeh final form
+ﲈ		arabic ligature meem with alef final form
+ﲉ		arabic ligature meem with meem final form
+ﲊ		arabic ligature noon with reh final form
+ﲋ		arabic ligature noon with zain final form
+ﲌ		arabic ligature noon with meem final form
+ﲍ		arabic ligature noon with noon final form
+ﲎ		arabic ligature noon with alef maksura final form
+ﲏ		arabic ligature noon with yeh final form
+ﲐ		arabic ligature alef maksura with superscript alef final form
+ﲑ		arabic ligature yeh with reh final form
+ﲒ		arabic ligature yeh with zain final form
+ﲓ		arabic ligature yeh with meem final form
+ﲔ		arabic ligature yeh with noon final form
+ﲕ		arabic ligature yeh with alef maksura final form
+ﲖ		arabic ligature yeh with yeh final form
+ﲗ		arabic ligature yeh with hamza above with jeem initial form
+ﲘ		arabic ligature yeh with hamza above with hah initial form
+ﲙ		arabic ligature yeh with hamza above with khah initial form
+ﲚ		arabic ligature yeh with hamza above with meem initial form
+ﲛ		arabic ligature yeh with hamza above with heh initial form
+ﲜ		arabic ligature beh with jeem initial form
+ﲝ		arabic ligature beh with hah initial form
+ﲞ		arabic ligature beh with khah initial form
+ﲟ		arabic ligature beh with meem initial form
+ﲠ		arabic ligature beh with heh initial form
+ﲡ		arabic ligature teh with jeem initial form
+ﲢ		arabic ligature teh with hah initial form
+ﲣ		arabic ligature teh with khah initial form
+ﲤ		arabic ligature teh with meem initial form
+ﲥ		arabic ligature teh with heh initial form
+ﲦ		arabic ligature theh with meem initial form
+ﲧ		arabic ligature jeem with hah initial form
+ﲨ		arabic ligature jeem with meem initial form
+ﲩ		arabic ligature hah with jeem initial form
+ﲪ		arabic ligature hah with meem initial form
+ﲫ		arabic ligature khah with jeem initial form
+ﲬ		arabic ligature khah with meem initial form
+ﲭ		arabic ligature seen with jeem initial form
+ﲮ		arabic ligature seen with hah initial form
+ﲯ		arabic ligature seen with khah initial form
+ﲰ		arabic ligature seen with meem initial form
+ﲱ		arabic ligature sad with hah initial form
+ﲲ		arabic ligature sad with khah initial form
+ﲳ		arabic ligature sad with meem initial form
+ﲴ		arabic ligature dad with jeem initial form
+ﲵ		arabic ligature dad with hah initial form
+ﲶ		arabic ligature dad with khah initial form
+ﲷ		arabic ligature dad with meem initial form
+ﲸ		arabic ligature tah with hah initial form
+ﲹ		arabic ligature zah with meem initial form
+ﲺ		arabic ligature ain with jeem initial form
+ﲻ		arabic ligature ain with meem initial form
+ﲼ		arabic ligature ghain with jeem initial form
+ﲽ		arabic ligature ghain with meem initial form
+ﲾ		arabic ligature feh with jeem initial form
+ﲿ		arabic ligature feh with hah initial form
+ﳀ		arabic ligature feh with khah initial form
+ﳁ		arabic ligature feh with meem initial form
+ﳂ		arabic ligature qaf with hah initial form
+ﳃ		arabic ligature qaf with meem initial form
+ﳄ		arabic ligature kaf with jeem initial form
+ﳅ		arabic ligature kaf with hah initial form
+ﳆ		arabic ligature kaf with khah initial form
+ﳇ		arabic ligature kaf with lam initial form
+ﳈ		arabic ligature kaf with meem initial form
+ﳉ		arabic ligature lam with jeem initial form
+ﳊ		arabic ligature lam with hah initial form
+ﳋ		arabic ligature lam with khah initial form
+ﳌ		arabic ligature lam with meem initial form
+ﳍ		arabic ligature lam with heh initial form
+ﳎ		arabic ligature meem with jeem initial form
+ﳏ		arabic ligature meem with hah initial form
+ﳐ		arabic ligature meem with khah initial form
+ﳑ		arabic ligature meem with meem initial form
+ﳒ		arabic ligature noon with jeem initial form
+ﳓ		arabic ligature noon with hah initial form
+ﳔ		arabic ligature noon with khah initial form
+ﳕ		arabic ligature noon with meem initial form
+ﳖ		arabic ligature noon with heh initial form
+ﳗ		arabic ligature heh with jeem initial form
+ﳘ		arabic ligature heh with meem initial form
+ﳙ		arabic ligature heh with superscript alef initial form
+ﳚ		arabic ligature yeh with jeem initial form
+ﳛ		arabic ligature yeh with hah initial form
+ﳜ		arabic ligature yeh with khah initial form
+ﳝ		arabic ligature yeh with meem initial form
+ﳞ		arabic ligature yeh with heh initial form
+ﳟ		arabic ligature yeh with hamza above with meem medial form
+ﳠ		arabic ligature yeh with hamza above with heh medial form
+ﳡ		arabic ligature beh with meem medial form
+ﳢ		arabic ligature beh with heh medial form
+ﳣ		arabic ligature teh with meem medial form
+ﳤ		arabic ligature teh with heh medial form
+ﳥ		arabic ligature theh with meem medial form
+ﳦ		arabic ligature theh with heh medial form
+ﳧ		arabic ligature seen with meem medial form
+ﳨ		arabic ligature seen with heh medial form
+ﳩ		arabic ligature sheen with meem medial form
+ﳪ		arabic ligature sheen with heh medial form
+ﳫ		arabic ligature kaf with lam medial form
+ﳬ		arabic ligature kaf with meem medial form
+ﳭ		arabic ligature lam with meem medial form
+ﳮ		arabic ligature noon with meem medial form
+ﳯ		arabic ligature noon with heh medial form
+ﳰ		arabic ligature yeh with meem medial form
+ﳱ		arabic ligature yeh with heh medial form
+ﳲ		arabic ligature shadda with fatha medial form
+ﳳ		arabic ligature shadda with damma medial form
+ﳴ		arabic ligature shadda with kasra medial form
+ﳵ		arabic ligature tah with alef maksura isolated form
+ﳶ		arabic ligature tah with yeh isolated form
+ﳷ		arabic ligature ain with alef maksura isolated form
+ﳸ		arabic ligature ain with yeh isolated form
+ﳹ		arabic ligature ghain with alef maksura isolated form
+ﳺ		arabic ligature ghain with yeh isolated form
+ﳻ		arabic ligature seen with alef maksura isolated form
+ﳼ		arabic ligature seen with yeh isolated form
+ﳽ		arabic ligature sheen with alef maksura isolated form
+ﳾ		arabic ligature sheen with yeh isolated form
+ﳿ		arabic ligature hah with alef maksura isolated form
+ﴀ		arabic ligature hah with yeh isolated form
+ﴁ		arabic ligature jeem with alef maksura isolated form
+ﴂ		arabic ligature jeem with yeh isolated form
+ﴃ		arabic ligature khah with alef maksura isolated form
+ﴄ		arabic ligature khah with yeh isolated form
+ﴅ		arabic ligature sad with alef maksura isolated form
+ﴆ		arabic ligature sad with yeh isolated form
+ﴇ		arabic ligature dad with alef maksura isolated form
+ﴈ		arabic ligature dad with yeh isolated form
+ﴉ		arabic ligature sheen with jeem isolated form
+ﴊ		arabic ligature sheen with hah isolated form
+ﴋ		arabic ligature sheen with khah isolated form
+ﴌ		arabic ligature sheen with meem isolated form
+ﴍ		arabic ligature sheen with reh isolated form
+ﴎ		arabic ligature seen with reh isolated form
+ﴏ		arabic ligature sad with reh isolated form
+ﴐ		arabic ligature dad with reh isolated form
+ﴑ		arabic ligature tah with alef maksura final form
+ﴒ		arabic ligature tah with yeh final form
+ﴓ		arabic ligature ain with alef maksura final form
+ﴔ		arabic ligature ain with yeh final form
+ﴕ		arabic ligature ghain with alef maksura final form
+ﴖ		arabic ligature ghain with yeh final form
+ﴗ		arabic ligature seen with alef maksura final form
+ﴘ		arabic ligature seen with yeh final form
+ﴙ		arabic ligature sheen with alef maksura final form
+ﴚ		arabic ligature sheen with yeh final form
+ﴛ		arabic ligature hah with alef maksura final form
+ﴜ		arabic ligature hah with yeh final form
+ﴝ		arabic ligature jeem with alef maksura final form
+ﴞ		arabic ligature jeem with yeh final form
+ﴟ		arabic ligature khah with alef maksura final form
+ﴠ		arabic ligature khah with yeh final form
+ﴡ		arabic ligature sad with alef maksura final form
+ﴢ		arabic ligature sad with yeh final form
+ﴣ		arabic ligature dad with alef maksura final form
+ﴤ		arabic ligature dad with yeh final form
+ﴥ		arabic ligature sheen with jeem final form
+ﴦ		arabic ligature sheen with hah final form
+ﴧ		arabic ligature sheen with khah final form
+ﴨ		arabic ligature sheen with meem final form
+ﴩ		arabic ligature sheen with reh final form
+ﴪ		arabic ligature seen with reh final form
+ﴫ		arabic ligature sad with reh final form
+ﴬ		arabic ligature dad with reh final form
+ﴭ		arabic ligature sheen with jeem initial form
+ﴮ		arabic ligature sheen with hah initial form
+ﴯ		arabic ligature sheen with khah initial form
+ﴰ		arabic ligature sheen with meem initial form
+ﴱ		arabic ligature seen with heh initial form
+ﴲ		arabic ligature sheen with heh initial form
+ﴳ		arabic ligature tah with meem initial form
+ﴴ		arabic ligature seen with jeem medial form
+ﴵ		arabic ligature seen with hah medial form
+ﴶ		arabic ligature seen with khah medial form
+ﴷ		arabic ligature sheen with jeem medial form
+ﴸ		arabic ligature sheen with hah medial form
+ﴹ		arabic ligature sheen with khah medial form
+ﴺ		arabic ligature tah with meem medial form
+ﴻ		arabic ligature zah with meem medial form
+ﴼ		arabic ligature alef with fathatan final form
+ﴽ		arabic ligature alef with fathatan isolated form
+ﵐ		arabic ligature teh with jeem with meem initial form
+ﵑ		arabic ligature teh with hah with jeem final form
+ﵒ		arabic ligature teh with hah with jeem initial form
+ﵓ		arabic ligature teh with hah with meem initial form
+ﵔ		arabic ligature teh with khah with meem initial form
+ﵕ		arabic ligature teh with meem with jeem initial form
+ﵖ		arabic ligature teh with meem with hah initial form
+ﵗ		arabic ligature teh with meem with khah initial form
+ﵘ		arabic ligature jeem with meem with hah final form
+ﵙ		arabic ligature jeem with meem with hah initial form
+ﵚ		arabic ligature hah with meem with yeh final form
+ﵛ		arabic ligature hah with meem with alef maksura final form
+ﵜ		arabic ligature seen with hah with jeem initial form
+ﵝ		arabic ligature seen with jeem with hah initial form
+ﵞ		arabic ligature seen with jeem with alef maksura final form
+ﵟ		arabic ligature seen with meem with hah final form
+ﵠ		arabic ligature seen with meem with hah initial form
+ﵡ		arabic ligature seen with meem with jeem initial form
+ﵢ		arabic ligature seen with meem with meem final form
+ﵣ		arabic ligature seen with meem with meem initial form
+ﵤ		arabic ligature sad with hah with hah final form
+ﵥ		arabic ligature sad with hah with hah initial form
+ﵦ		arabic ligature sad with meem with meem final form
+ﵧ		arabic ligature sheen with hah with meem final form
+ﵨ		arabic ligature sheen with hah with meem initial form
+ﵩ		arabic ligature sheen with jeem with yeh final form
+ﵪ		arabic ligature sheen with meem with khah final form
+ﵫ		arabic ligature sheen with meem with khah initial form
+ﵬ		arabic ligature sheen with meem with meem final form
+ﵭ		arabic ligature sheen with meem with meem initial form
+ﵮ		arabic ligature dad with hah with alef maksura final form
+ﵯ		arabic ligature dad with khah with meem final form
+ﵰ		arabic ligature dad with khah with meem initial form
+ﵱ		arabic ligature tah with meem with hah final form
+ﵲ		arabic ligature tah with meem with hah initial form
+ﵳ		arabic ligature tah with meem with meem initial form
+ﵴ		arabic ligature tah with meem with yeh final form
+ﵵ		arabic ligature ain with jeem with meem final form
+ﵶ		arabic ligature ain with meem with meem final form
+ﵷ		arabic ligature ain with meem with meem initial form
+ﵸ		arabic ligature ain with meem with alef maksura final form
+ﵹ		arabic ligature ghain with meem with meem final form
+ﵺ		arabic ligature ghain with meem with yeh final form
+ﵻ		arabic ligature ghain with meem with alef maksura final form
+ﵼ		arabic ligature feh with khah with meem final form
+ﵽ		arabic ligature feh with khah with meem initial form
+ﵾ		arabic ligature qaf with meem with hah final form
+ﵿ		arabic ligature qaf with meem with meem final form
+ﶀ		arabic ligature lam with hah with meem final form
+ﶁ		arabic ligature lam with hah with yeh final form
+ﶂ		arabic ligature lam with hah with alef maksura final form
+ﶃ		arabic ligature lam with jeem with jeem initial form
+ﶄ		arabic ligature lam with jeem with jeem final form
+ﶅ		arabic ligature lam with khah with meem final form
+ﶆ		arabic ligature lam with khah with meem initial form
+ﶇ		arabic ligature lam with meem with hah final form
+ﶈ		arabic ligature lam with meem with hah initial form
+ﶉ		arabic ligature meem with hah with jeem initial form
+ﶊ		arabic ligature meem with hah with meem initial form
+ﶋ		arabic ligature meem with hah with yeh final form
+ﶌ		arabic ligature meem with jeem with hah initial form
+ﶍ		arabic ligature meem with jeem with meem initial form
+ﶎ		arabic ligature meem with khah with jeem initial form
+ﶏ		arabic ligature meem with khah with meem initial form
+ﶒ		arabic ligature meem with jeem with khah initial form
+ﶓ		arabic ligature heh with meem with jeem initial form
+ﶔ		arabic ligature heh with meem with meem initial form
+ﶕ		arabic ligature noon with hah with meem initial form
+ﶖ		arabic ligature noon with hah with alef maksura final form
+ﶗ		arabic ligature noon with jeem with meem final form
+ﶘ		arabic ligature noon with jeem with meem initial form
+ﶙ		arabic ligature noon with jeem with alef maksura final form
+ﶚ		arabic ligature noon with meem with yeh final form
+ﶛ		arabic ligature noon with meem with alef maksura final form
+ﶜ		arabic ligature yeh with meem with meem final form
+ﶝ		arabic ligature yeh with meem with meem initial form
+ﶞ		arabic ligature beh with khah with yeh final form
+ﶟ		arabic ligature teh with jeem with yeh final form
+ﶠ		arabic ligature teh with jeem with alef maksura final form
+ﶡ		arabic ligature teh with khah with yeh final form
+ﶢ		arabic ligature teh with khah with alef maksura final form
+ﶣ		arabic ligature teh with meem with yeh final form
+ﶤ		arabic ligature teh with meem with alef maksura final form
+ﶥ		arabic ligature jeem with meem with yeh final form
+ﶦ		arabic ligature jeem with hah with alef maksura final form
+ﶧ		arabic ligature jeem with meem with alef maksura final form
+ﶨ		arabic ligature seen with khah with alef maksura final form
+ﶩ		arabic ligature sad with hah with yeh final form
+ﶪ		arabic ligature sheen with hah with yeh final form
+ﶫ		arabic ligature dad with hah with yeh final form
+ﶬ		arabic ligature lam with jeem with yeh final form
+ﶭ		arabic ligature lam with meem with yeh final form
+ﶮ		arabic ligature yeh with hah with yeh final form
+ﶯ		arabic ligature yeh with jeem with yeh final form
+ﶰ		arabic ligature yeh with meem with yeh final form
+ﶱ		arabic ligature meem with meem with yeh final form
+ﶲ		arabic ligature qaf with meem with yeh final form
+ﶳ		arabic ligature noon with hah with yeh final form
+ﶴ		arabic ligature qaf with meem with hah initial form
+ﶵ		arabic ligature lam with hah with meem initial form
+ﶶ		arabic ligature ain with meem with yeh final form
+ﶷ		arabic ligature kaf with meem with yeh final form
+ﶸ		arabic ligature noon with jeem with hah initial form
+ﶹ		arabic ligature meem with khah with yeh final form
+ﶺ		arabic ligature lam with jeem with meem initial form
+ﶻ		arabic ligature kaf with meem with meem final form
+ﶼ		arabic ligature lam with jeem with meem final form
+ﶽ		arabic ligature noon with jeem with hah final form
+ﶾ		arabic ligature jeem with hah with yeh final form
+ﶿ		arabic ligature hah with jeem with yeh final form
+ﷀ		arabic ligature meem with jeem with yeh final form
+ﷁ		arabic ligature feh with meem with yeh final form
+ﷂ		arabic ligature beh with hah with yeh final form
+ﷃ		arabic ligature kaf with meem with meem initial form
+ﷄ		arabic ligature ain with jeem with meem initial form
+ﷅ		arabic ligature sad with meem with meem initial form
+ﷆ		arabic ligature seen with khah with yeh final form
+ﷇ		arabic ligature noon with jeem with yeh final form
 #Stars
 ☀		black sun with rays
 ☄		comet

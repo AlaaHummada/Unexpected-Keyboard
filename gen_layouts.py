@@ -12,6 +12,7 @@ import xml.etree.ElementTree as XML
 # order as here, then by name.
 GROUPS = [
     ("compact", [ "latn_qwerty_en_tr", "arab_extended", "arab_minimal",
+                 "arab_decorative",
                  "latn_minimal", "latn_qwerty_minimal",
                  "jpan_hiragana_minimal" ]),
     ("english", [ "latn_qwerty_us", "latn_qwerty_gb", "latn_colemak",

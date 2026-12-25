@@ -6,6 +6,7 @@
     <item>latn_qwerty_en_tr</item>
     <item>arab_extended</item>
     <item>arab_minimal</item>
+    <item>arab_decorative</item>
     <item>latn_minimal</item>
     <item>latn_qwerty_minimal</item>
     <item>jpan_hiragana_minimal</item>
@@ -130,6 +131,7 @@
     <item>English Turkish</item>
     <item>Arabic Extended</item>
     <item>Arabic Minimal</item>
+    <item>Arabic Decorative ڪـــ</item>
     <item>Latin Minimal</item>
     <item>QWERTY Minimal</item>
     <item>Hiragana Minimal</item>
@@ -257,6 +259,7 @@
     <item>@string/layout_group_compact</item>
     <item>@string/layout_group_compact</item>
     <item>@string/layout_group_compact</item>
+    <item>@string/layout_group_compact</item>
     <item>@string/layout_group_english</item>
     <item>@string/layout_group_english</item>
     <item>@string/layout_group_english</item>
@@ -378,6 +381,7 @@
     <item>@xml/latn_qwerty_en_tr</item>
     <item>@xml/arab_extended</item>
     <item>@xml/arab_minimal</item>
+    <item>@xml/arab_decorative</item>
     <item>@xml/latn_minimal</item>
     <item>@xml/latn_qwerty_minimal</item>
     <item>@xml/jpan_hiragana_minimal</item>

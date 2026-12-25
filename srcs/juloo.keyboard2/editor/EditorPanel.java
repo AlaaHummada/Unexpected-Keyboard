@@ -16,6 +16,7 @@ import android.widget.Toast;
 import java.io.InputStream;
 import java.io.OutputStream;
 import juloo.keyboard2.R;
+import juloo.keyboard2.art.Fonts;
 import juloo.keyboard2.designer.Style;
 
 /** The text editor, shown fullscreen by [EditorActivity] and in a small window
@@ -338,8 +339,39 @@ final class EditorPanel extends LinearLayout
   {
     _text.set_options(_store.prefs.getBoolean("wrap", true),
         _store.prefs.getBoolean("numbers", true),
-        _store.prefs.getBoolean("mono", true),
+        typeface(),
         _store.prefs.getInt("size", 15));
+  }
+
+  private android.graphics.Typeface typeface()
+  {
+    android.graphics.Typeface t = Fonts.get(getContext(), _store.prefs.getString("font", ""));
+    if (t != null)
+      return t;
+    return _store.prefs.getBoolean("mono", true)
+      ? android.graphics.Typeface.MONOSPACE : android.graphics.Typeface.DEFAULT;
+  }
+
+  void show_fonts()
+  {
+    LinearLayout l = open_sheet();
+    _sheet.setTag("fonts");
+    String cur = _store.prefs.getString("font", "");
+    font_item(l, "", str(R.string.editor_font_default), cur);
+    for (Fonts.Font f : Fonts.list(getContext()))
+      font_item(l, f.id, f.name, cur);
+  }
+
+  private void font_item(LinearLayout l, final String id, String name, String cur)
+  {
+    TextView t = item(l, name, new Runnable() { public void run() {
+      _store.prefs.edit().putString("font", id).apply();
+      apply_options();
+      hide_sheet();
+    }});
+    t.setTypeface(Fonts.get(getContext(), id));
+    if (id.equals(cur))
+      t.setTextColor(_s.accent);
   }
 
   boolean hide_sheet()
@@ -457,6 +489,9 @@ final class EditorPanel extends LinearLayout
     option(l, R.string.editor_wrap, "wrap");
     option(l, R.string.editor_numbers, "numbers");
     option(l, R.string.editor_mono, "mono");
+    item(l, str(R.string.editor_font), new Runnable() {
+      public void run() { show_fonts(); }
+    });
     LinearLayout r = new LinearLayout(getContext());
     r.setGravity(Gravity.CENTER_VERTICAL);
     r.setBackground(_s.box(_s.key_action, 10));

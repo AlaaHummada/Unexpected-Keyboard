@@ -65,6 +65,7 @@ final class KeyCatalog
     {"switch_forward", "Next layout"},
     {"switch_backward", "Previous layout"},
     {"sign_picker", "Signs: cuneiform, hieroglyphs, kanji, symbols"},
+    {"picture_text", "Calligraphy: write in any font, send as a picture"},
     {"text_editor", "Text editor, notes"},
     {"toggle_floating", "Floating keyboard on or off"},
     {"config", "Keyboard settings"},

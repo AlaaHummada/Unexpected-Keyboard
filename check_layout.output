@@ -1,4 +1,6 @@
 arab_alt: Layout includes some ASCII punctuation but not all, missing: !, ", ', +, -, /, :, ;, <, =, >, ?, [, \, ], _, |, ~
+arab_decorative: Layout includes some ASCII punctuation but not all, missing: ", #, $, %, &, ', (, ), *, +, ,, -, /, ;, <, =, >, ?, @, [, \, ], ^, _, `, {, |, }, ~
+arab_decorative: Layout contains unknown keys: بـــ, تـــ, ثـــ, جـــ, حـــ, خـــ, ســـ, شـــ, صـــ, ضـــ, طـــ, ظـــ, عـــ, غـــ, فـــ, قـــ, لـــ, مـــ, نـــ, هـــ, يـــ, ڪـــ
 arab_hamvaj_tly: Layout includes some ASCII punctuation but not all, missing: ", %, ', ,, /, ;, <, =, >, ?, [, \, ], _, `, {, |, }
 arab_pc: Layout includes some ASCII punctuation but not all, missing: !, ', +, ;, ?, \, |
 arab_pc_ckb: Layout includes some ASCII punctuation but not all, missing: ", %, ', +, ,, ;, <, =, >, ?, `, |, ~
@@ -32,7 +34,7 @@ latin_kbdtuf_tr: These keys are now added automatically, unexpected: f11_placeho
 latin_kbdtuf_tr: Missing programming keys, missing: loc esc, loc tab
 latn_colemak: Some keys contain whitespaces, unexpected:  ́
 latn_dvorak: Missing important key, missing: loc capslock
-latn_neo2: Layout redefines the bottom row but some important keys are missing, missing: delete_around, delete_inside, find, jump_backward, jump_forward, loc switch_clipboard, select_inside, sign_picker, text_editor, toggle_floating
+latn_neo2: Layout redefines the bottom row but some important keys are missing, missing: delete_around, delete_inside, find, jump_backward, jump_forward, loc switch_clipboard, picture_text, select_inside, sign_picker, text_editor, toggle_floating
 latn_qwerty_en_tr: Duplicate keys: shift
 latn_qwertz_cz_multifunctional: Layout includes some ASCII punctuation but not all, missing: `
 latn_qwertz_sk: Layout includes some ASCII punctuation but not all, missing: `

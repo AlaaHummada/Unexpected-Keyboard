@@ -80,11 +80,11 @@ public final class CodeEditText extends EditText implements TextWatcher
 
   /** Options */
 
-  void set_options(boolean wrap, boolean numbers, boolean mono, float size)
+  void set_options(boolean wrap, boolean numbers, Typeface font, float size)
   {
     _wrap = wrap;
     _show_numbers = numbers;
-    setTypeface(mono ? Typeface.MONOSPACE : Typeface.DEFAULT);
+    setTypeface(font);
     setTextSize(TypedValue.COMPLEX_UNIT_SP, size);
     setHorizontallyScrolling(!wrap);
     // Makes the text view call [getTextDirectionHeuristic]

@@ -98,9 +98,9 @@ public class LayoutsPreferenceUiTest
     int titles = 0, first = -1, last = -1;
     for (int i = 0; i < a.getCount(); i++) if (a._lines.get(i).layout < 0) { titles++; if (first < 0) first = i; last = i; }
     assertEquals(9, titles);
-    assertEquals(2 + 9 + 7 + 14, a.getCount()); // Two sections are open
+    assertEquals(2 + 9 + 8 + 14, a.getCount()); // Two sections are open
     int n = a.getCount();
-    assertNull(a.click(first)); assertEquals(n - 7, a.getCount());
+    assertNull(a.click(first)); assertEquals(n - 8, a.getCount());
     assertNull(a.click(first)); assertEquals(n, a.getCount());
     a.search("ancient orkhon"); assertEquals(2, a.getCount());
     assertEquals("orkh_old_turkic", a.click(1));
@@ -108,6 +108,6 @@ public class LayoutsPreferenceUiTest
     a.search("zzz"); assertEquals(0, a.getCount());
     a.search(""); assertEquals(n, a.getCount());
     a = new LayoutListAdapter(act, ids, r.getStringArray(R.array.pref_layout_entries), r.getStringArray(R.array.pref_layout_groups), false, null);
-    assertEquals(9 + 7, a.getCount());
+    assertEquals(9 + 8, a.getCount());
   }
 }

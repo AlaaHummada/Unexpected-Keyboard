@@ -368,4 +368,55 @@ public class EditorUiTest
     b._panel.delete_note();
     assertFalse(b._panel._store.prefs.contains("fonts_" + id));
   }
+
+  static void pick(EditorPanel p, String label)
+  {
+    java.util.ArrayList<View> v = new java.util.ArrayList<View>(); p._sheet.findViewsWithText(v, label, View.FIND_VIEWS_WITH_TEXT);
+    assertFalse(label, v.isEmpty());
+    View x = v.get(v.size() - 1); while (!x.isClickable()) x = (View)x.getParent(); x.performClick();
+  }
+  static void type(EditorPanel p, String s) { for (char c : s.toCharArray()) conn(p._text).commitText("" + c, 1); }
+
+  @Test public void write_in_many_fonts() throws Exception
+  {
+    EditorActivity a = start(); EditorPanel p = a._panel; p.new_note("");
+    type(p, "Plain ");
+    p.show_fonts(); pick(p, "Fraktur"); assertEquals("UnifrakturMaguntia-Book.ttf", juloo.keyboard2.art.KeysFont.get()); type(p, "gothic\n");
+    p.show_fonts(); pick(p, "Tengwar"); type(p, "elvish ");
+    p.show_fonts(); pick(p, "Klingon"); type(p, "qapla ");
+    p.show_fonts(); pick(p, p.str(R.string.editor_font_default)); assertEquals("", juloo.keyboard2.art.KeysFont.get()); type(p, "normal again\n");
+    p.show_fonts(); pick(p, "Ruqaa"); type(p, "سلام");
+    String want = "[6,13,\"UnifrakturMaguntia-Book.ttf\",13,20,\"Tengwar.ttf\",20,26,\"Klingon.ttf\",39,43,\"ArefRuqaa-Regular.ttf\"]";
+    assertEquals(want, fonts(p));
+    DesignerUiTest.shot(root(a), "n_many");
+    p.show_fonts(); DesignerUiTest.shot(root(a), "n_list"); p.hide_sheet();
+    // In the middle of an other font, then moving away cancels the choice
+    p._text.setSelection(16); p.show_fonts(); pick(p, "Voynich"); type(p, "xy"); assertTrue(fonts(p), fonts(p).contains("13,16,\"Teng") && fonts(p).contains("16,18,\"Voy") && fonts(p).contains("18,22,\"Teng"));
+    p._text.undo(); assertEquals(want, fonts(p));
+    p._text.setSelection(3); p.show_fonts(); pick(p, "Klingon"); p._text.setSelection(4); p._text.setSelection(3); assertEquals("", juloo.keyboard2.art.KeysFont.get());
+    type(p, "z"); p._text.undo(); assertEquals(want, fonts(p));
+    // Default font inside a part
+    p._text.setSelection(9); p.show_fonts(); pick(p, p.str(R.string.editor_font_default)); type(p, "ab"); assertTrue(fonts(p), fonts(p).contains("[6,9,\"Unif") && fonts(p).contains("11,15,\"Unif"));
+    p._text.undo(); 
+    // A corrected word keeps its font: the keyboard deletes it and writes an other
+    p._text.setSelection(26); conn(p._text).deleteSurroundingText(6, 0); conn(p._text).commitText("batlh ", 1); assertTrue(fonts(p), fonts(p).contains("20,26,\"Kling") && fonts(p).contains("13,20,\"Teng"));
+    // A selection, from the menu next to copy; then the whole note
+    p._text.setSelection(0, 5); p.show_fonts(); pick(p, "Cirth"); assertTrue(fonts(p), fonts(p).startsWith("[0,5,\"Cirth"));
+    p.flush(); String saved = fonts(p), id = p._id; EditorActivity b = start(); b._panel.open(id); assertEquals(saved, fonts(b._panel));
+    p.show_fonts(); pick(p, p.str(R.string.editor_font_whole)); pick(p, "Fraktur"); assertEquals("null", fonts(p)); assertEquals("UnifrakturMaguntia-Book.ttf", p.font_id());
+    // Random typing in random fonts: every letter is in the font that the keys showed
+    java.util.Random r = new java.util.Random(5); String[] F = {"", "Klingon.ttf", "Tengwar.ttf", "UnifrakturMaguntia-Book.ttf", "Dni.ttf"};
+    p.new_note("start");
+    for (int i = 0; i < 1500; i++) {
+      int n = p._text.length();
+      switch (r.nextInt(6)) {
+        case 0: p._text.setSelection(r.nextInt(n + 1)); break;
+        case 1: int x = r.nextInt(n + 1), y = Math.min(n, x + r.nextInt(4)); p._text.setSelection(x, y); break;
+        case 2: p.set_next_font(F[r.nextInt(5)]); break;
+        case 3: conn(p._text).deleteSurroundingText(1, 0); break;
+        default:
+          String k = juloo.keyboard2.art.KeysFont.get(); int at = p._text.getSelectionStart(); type(p, "q");
+          assertTrue(i + " " + k + " " + fonts(p), FontSpan.is(p._text.getText(), at, at + 1, k.equals("") ? null : k)); }
+    }
+  }
 }

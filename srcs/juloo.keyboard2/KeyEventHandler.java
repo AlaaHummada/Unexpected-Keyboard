@@ -112,6 +112,12 @@ public final class KeyEventHandler
   {
     if (key == null)
       return;
+    // While the sign picker is open, typing searches the signs.
+    if (!_find_active && _recv.sign_picker_key(key))
+    {
+      _last_action = LastAction.OTHER;
+      return;
+    }
     // While the find bar is open, typing goes to the search.
     if (_find_active && handle_find_key(key, mods))
     {
@@ -1064,6 +1070,8 @@ public final class KeyEventHandler
         match, -1 if none. [no_text] when the app doesn't share its text. */
     public void set_find_state(boolean active, String query, int current,
         int total, boolean no_text);
+    /** Returns [true] if the key was typed into the sign picker. */
+    public boolean sign_picker_key(KeyValue key);
     public void selection_state_changed(boolean selection_is_ongoing);
     public InputConnection getCurrentInputConnection();
     public android.view.inputmethod.EditorInfo getCurrentInputEditorInfo();

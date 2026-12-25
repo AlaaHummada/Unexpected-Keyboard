@@ -32,7 +32,7 @@ latin_kbdtuf_tr: These keys are now added automatically, unexpected: f11_placeho
 latin_kbdtuf_tr: Missing programming keys, missing: loc esc, loc tab
 latn_colemak: Some keys contain whitespaces, unexpected:  ́
 latn_dvorak: Missing important key, missing: loc capslock
-latn_neo2: Layout redefines the bottom row but some important keys are missing, missing: delete_around, delete_inside, find, jump_backward, jump_forward, loc switch_clipboard, select_inside, text_editor, toggle_floating
+latn_neo2: Layout redefines the bottom row but some important keys are missing, missing: delete_around, delete_inside, find, jump_backward, jump_forward, loc switch_clipboard, select_inside, sign_picker, text_editor, toggle_floating
 latn_qwerty_en_tr: Duplicate keys: shift
 latn_qwertz_cz_multifunctional: Layout includes some ASCII punctuation but not all, missing: `
 latn_qwertz_sk: Layout includes some ASCII punctuation but not all, missing: `
@@ -55,4 +55,4 @@ style_typewriter: Duplicate keys: shift
 syrc_syriac: Layout includes some ASCII punctuation but not all, missing: #, $, %, &, *, +, ,, ;, <, =, >, ?, @, [, \, ], ^, _, `, {, |, }, ~
 ugar_ugaritic: Layout includes some ASCII punctuation but not all, missing: #, $, %, &, *, +, /, ;, <, =, >, @, [, \, ], ^, _, `, {, |, }, ~
 urdu_phonetic_ur: Layout includes some ASCII punctuation but not all, missing: <, >, ?, `, |, ~
-xsux_cuneiform: Duplicate keys: 𒀭, 𒌋
+xsux_cuneiform: Duplicate keys: 𒀉, 𒀊, 𒀜, 𒀝, 𒀭, 𒄑, 𒅁, 𒅅, 𒊌, 𒊍, 𒊺𒄷, 𒌋, 𒌒, 𒌓

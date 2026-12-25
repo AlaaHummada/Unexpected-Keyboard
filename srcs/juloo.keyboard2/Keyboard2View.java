@@ -858,11 +858,36 @@ public class Keyboard2View extends View
     return sublabel ? _theme.subLabelColor : _theme.labelColor;
   }
 
+  /** Font of the letters, [null] for the default. Used by the calligraphy
+      panel. */
+  private android.graphics.Typeface _label_font = null;
+
+  void set_label_font(android.graphics.Typeface font)
+  {
+    _label_font = font;
+    invalidate();
+  }
+
+  private void set_label_typeface(Paint p, KeyValue kv)
+  {
+    if (kv.hasFlagsAny(KeyValue.FLAG_KEY_FONT))
+      return;
+    boolean letter = kv.getKind() == KeyValue.Kind.Char
+      || kv.getKind() == KeyValue.Kind.String;
+    android.graphics.Typeface t = letter ? _label_font : null;
+    if (p.getTypeface() != t)
+      p.setTypeface(t);
+  }
+
   /** Letters of ancient scripts can be much wider than others: make them
       smaller when they are wider than [max]. */
   private static void fit_wide_letter(Paint p, String label, float max)
   {
-    if (label.length() < 2 || !Character.isHighSurrogate(label.charAt(0)))
+    if (label.length() == 0)
+      return;
+    char c = label.charAt(0);
+    // Also Arabic phrases that are a single character
+    if (!Character.isHighSurrogate(c) && !(c >= '\uFDF0' && c <= '\uFDFF'))
       return;
     float w = p.measureText(label);
     if (w > max)
@@ -877,6 +902,7 @@ public class Keyboard2View extends View
       return;
     float textSize = scaleTextSize(kv, true);
     Paint p = tc.label_paint(kv.hasFlagsAny(KeyValue.FLAG_KEY_FONT), labelColor(kv, isKeyDown, false), textSize);
+    set_label_typeface(p, kv);
     fit_wide_letter(p, kv.getString(), keyW * 0.5f);
     canvas.drawText(kv.getString(), x, (keyH - p.ascent() - p.descent()) / 2f + y, p);
   }
@@ -893,6 +919,7 @@ public class Keyboard2View extends View
     float textSize = scaleTextSize(kv, false);
     Paint p = tc.sublabel_paint(kv.hasFlagsAny(KeyValue.FLAG_KEY_FONT), labelColor(kv, isKeyDown, true), textSize, a);
     String label = kv.getString();
+    set_label_typeface(p, kv);
     fit_wide_letter(p, label, keyW * 0.29f);
     float subPadding = _config.keyPadding;
     if (v == Vertical.CENTER)

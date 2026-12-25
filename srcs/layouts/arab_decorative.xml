@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Arabic with long letters on the top swipes, the swash kaf, ornaments, and phrases that are a single character on the top row. -->
+<keyboard name="Arabic Decorative ڪـــ" script="arabic" locale_extra_keys="false">
+  <row height="0.9">
+    <key c="﷽" nw="١" ne="1" sw="ﷰ"/>
+    <key c="ﷺ" nw="٢" ne="2"/>
+    <key c="ﷻ" nw="٣" ne="3"/>
+    <key c="ﷲ" nw="٤" ne="4" sw="ﷳ"/>
+    <key c="۞" nw="٥" ne="5" sw="❁"/>
+    <key c="﴾" nw="٦" ne="6" sw="«"/>
+    <key c="﴿" nw="٧" ne="7" se="»"/>
+    <key c="۩" nw="٨" ne="8" sw="✦"/>
+    <key c="﷼" nw="٩" ne="9"/>
+    <key c="ﷴ" nw="٠" ne="0"/>
+  </row>
+  <row>
+    <key width="0.909" c="ض" n="ضـــ" sw="◌َ:'َ'"/>
+    <key width="0.909" c="ص" n="صـــ" sw="◌ُ:'ُ'"/>
+    <key width="0.909" c="ث" n="ثـــ" sw="◌ِ:'ِ'"/>
+    <key width="0.909" c="ق" n="قـــ" sw="◌ْ:'ْ'"/>
+    <key width="0.909" c="ف" n="فـــ" sw="◌ّ:'ّ'"/>
+    <key width="0.909" c="غ" n="غـــ" sw="◌ً:'ً'"/>
+    <key width="0.909" c="ع" n="عـــ" sw="◌ٌ:'ٌ'"/>
+    <key width="0.909" c="ه" n="هـــ" ne="ھ" sw="◌ٍ:'ٍ'" se="ۀ"/>
+    <key width="0.909" c="خ" n="خـــ" sw="◌ٰ:'ٰ'"/>
+    <key width="0.909" c="ح" n="حـــ" sw="◌ٓ:'ٓ'"/>
+    <key width="0.91" c="ج" n="جـــ" sw="◌ٖ:'ٖ'"/>
+  </row>
+  <row>
+    <key width="0.909" c="ش" n="شـــ"/>
+    <key width="0.909" c="س" n="ســـ"/>
+    <key width="0.909" c="ي" nw="ئ" n="يـــ" ne="ے"/>
+    <key width="0.909" c="ب" n="بـــ"/>
+    <key width="0.909" c="ل" n="لـــ" ne="ﻻ"/>
+    <key width="0.909" c="ا" nw="أ" n="آ" ne="إ" w="ٱ" sw="ء"/>
+    <key width="0.909" c="ت" n="تـــ"/>
+    <key width="0.909" c="ن" n="نـــ" ne="ں"/>
+    <key width="0.909" c="م" n="مـــ"/>
+    <key width="0.909" c="ڪ" n="ڪـــ" ne="ك" sw="گ"/>
+    <key width="0.91" c="ط" n="طـــ"/>
+  </row>
+  <row>
+    <key width="0.877" c="ذ"/>
+    <key width="0.877" c="د"/>
+    <key width="0.877" c="ر" n="ۯ"/>
+    <key width="0.877" c="ز" n="ژ"/>
+    <key width="0.877" c="و" n="ؤ" ne="ۏ"/>
+    <key width="0.877" c="لا" nw="لأ" n="لآ" ne="لإ"/>
+    <key width="0.877" c="ة" n="ۃ"/>
+    <key width="0.877" c="ى"/>
+    <key width="0.877" c="ظ" n="ظـــ"/>
+    <key width="0.877" c="ـ" nw="؛" n="،" ne="؟" w=":" sw="." se="!"/>
+    <key width="1.23" role="action" c="backspace" n="delete"/>
+  </row>
+</keyboard>

@@ -28,6 +28,8 @@
   <string name="editor_wrap">Wrap long lines</string>
   <string name="editor_numbers">Line numbers</string>
   <string name="editor_mono">Code font (same width letters)</string>
+  <string name="editor_font">Calligraphy font…</string>
+  <string name="editor_font_default">Default font</string>
   <string name="editor_size">Text size: %d</string>
   <string name="editor_share">Share the text</string>
   <string name="editor_add_home">Add to the home screen</string>

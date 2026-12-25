@@ -54,6 +54,11 @@
         <data android:mimeType="text/*"/>
       </intent-filter>
     </activity>
+
+    <activity android:name="juloo.keyboard2.art.FontImportActivity" android:label="@string/picture_add_font" android:theme="@android:style/Theme.Translucent.NoTitleBar" android:exported="false" android:excludeFromRecents="true"/>
+    <provider android:name="androidx.core.content.FileProvider" android:authorities="${applicationId}.pictures" android:exported="false" android:grantUriPermissions="true">
+      <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/picture_paths"/>
+    </provider>
   </application>
 
   <!-- To query enabled input methods for voice IME detection -->

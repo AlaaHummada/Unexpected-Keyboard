@@ -223,6 +223,17 @@
     <string name="dictionaries_download_failed">Download failed: Please allow internet access</string>
     <string name="candidates_status_click_to_install">Click to install a dictionary for %s</string>
     <string name="dictionary_switcher_title">Change language</string>
+    <string name="picture_hint">Type your text here, choose a font below, and send it as a picture</string>
+    <string name="picture_close">Close</string>
+    <string name="picture_style">Change the colors</string>
+    <string name="picture_as_text">As text</string>
+    <string name="picture_send">Send picture ➤</string>
+    <string name="picture_add_font">Add a font file</string>
+    <string name="picture_delete_font">Delete?</string>
+    <string name="picture_font_added">Font added, open the calligraphy panel again</string>
+    <string name="picture_font_failed">This isn\'t a font file (.ttf or .otf)</string>
+    <string name="picture_share_instead">This app doesn\'t take pictures from keyboards, sharing it instead</string>
+    <string name="picture_failed">Couldn\'t send the picture</string>
     <string name="signs_hint">Type to search: king, ankh, water, mizu, star…</string>
     <string name="signs_recent">Recent</string>
     <string name="signs_close">Close the signs</string>

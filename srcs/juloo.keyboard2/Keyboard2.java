@@ -1,5 +1,8 @@
 package juloo.keyboard2;
 
+import androidx.core.view.inputmethod.EditorInfoCompat;
+import androidx.core.view.inputmethod.InputConnectionCompat;
+import androidx.core.view.inputmethod.InputContentInfoCompat;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -28,6 +31,7 @@ import java.util.List;
 import java.util.Set;
 import juloo.cdict.Cdict;
 import juloo.keyboard2.dict.Dictionaries;
+import juloo.keyboard2.art.PictureTextView;
 import juloo.keyboard2.dict.DictionariesActivity;
 import juloo.keyboard2.dict.DictionarySwitcher;
 import juloo.keyboard2.prefs.LayoutsPreference;
@@ -233,6 +237,71 @@ public class Keyboard2 extends InputMethodService
   SignPickerView sign_picker()
   {
     return (SignPickerView)_keyboard_container_view.findViewById(R.id.sign_picker);
+  }
+
+  PictureTextView picture_text()
+  {
+    return (PictureTextView)_keyboard_container_view.findViewById(R.id.picture_text);
+  }
+
+  final PictureTextView.Callback _picture_text_callback =
+    new PictureTextView.Callback()
+    {
+      public void insert_text(String s) { _keyeventhandler.send_text(s); }
+
+      public void set_keys_font(android.graphics.Typeface font)
+      {
+        _keyboard_layout_view.set_label_font(font);
+      }
+
+      public void import_font()
+      {
+        start_activity(juloo.keyboard2.art.FontImportActivity.class);
+      }
+
+      public void send_picture(android.graphics.Bitmap b)
+      {
+        try
+        {
+          android.net.Uri uri = PictureTextView.save(Keyboard2.this, b);
+          if (!commit_picture(uri))
+          {
+            android.widget.Toast.makeText(Keyboard2.this,
+                R.string.picture_share_instead, android.widget.Toast.LENGTH_SHORT).show();
+            PictureTextView.share(Keyboard2.this, uri);
+          }
+        }
+        catch (Exception e)
+        {
+          Logs.exn("Failed to send the picture", e);
+          android.widget.Toast.makeText(Keyboard2.this, R.string.picture_failed,
+              android.widget.Toast.LENGTH_SHORT).show();
+        }
+      }
+    };
+
+  /** Give a picture to the app being typed in. Returns [false] if it doesn't
+      accept pictures from keyboards. */
+  boolean commit_picture(android.net.Uri uri)
+  {
+    EditorInfo info = getCurrentInputEditorInfo();
+    InputConnection conn = getCurrentInputConnection();
+    if (info == null || conn == null)
+      return false;
+    boolean accepted = false;
+    for (String m : EditorInfoCompat.getContentMimeTypes(info))
+      if (android.content.ClipDescription.compareMimeTypes("image/png", m))
+        accepted = true;
+    if (!accepted)
+      return false;
+    InputContentInfoCompat content = new InputContentInfoCompat(uri,
+        new android.content.ClipDescription("Text", new String[]{ "image/png" }), null);
+    int flags = 0;
+    if (VERSION.SDK_INT >= 25)
+      flags = InputConnectionCompat.INPUT_CONTENT_GRANT_READ_URI_PERMISSION;
+    else // The permission must be given explicitly
+      grantUriPermission(info.packageName, uri, Intent.FLAG_GRANT_READ_URI_PERMISSION);
+    return InputConnectionCompat.commitContent(conn, info, content, flags, null);
   }
 
   InputMethodManager get_imm()
@@ -867,6 +936,7 @@ public class Keyboard2 extends InputMethodService
     super.onFinishInputView(finishingInput);
     _ghost_cursor.cancel();
     sign_picker().close();
+    picture_text().close();
     _keyboard_layout_view.reset();
   }
 
@@ -1046,17 +1116,30 @@ public class Keyboard2 extends InputMethodService
           else
           {
             _keyeventhandler.find_close();
+            picture_text().close();
             sign_picker().open(new SignPickerView.Callback() {
               public void insert_sign(String s) { _keyeventhandler.send_text(s); }
             });
           }
           break;
+
+        case PICTURE_TEXT:
+          if (picture_text().is_open())
+            picture_text().close();
+          else
+          {
+            _keyeventhandler.find_close();
+            sign_picker().close();
+            picture_text().open(_picture_text_callback);
+          }
+          break;
       }
     }
 
-    public boolean sign_picker_key(KeyValue key)
+    public boolean panel_key(KeyValue key)
     {
-      return _keyboard_container_view != null && sign_picker().handle_key(key);
+      return _keyboard_container_view != null
+        && (sign_picker().handle_key(key) || picture_text().handle_key(key));
     }
 
     public void set_shift_state(boolean state, boolean lock)

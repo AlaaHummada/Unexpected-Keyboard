@@ -1,0 +1,277 @@
+package juloo.keyboard2.editor;
+
+import android.content.Intent;
+import android.net.Uri;
+import android.os.Looper;
+import android.view.*;
+import android.view.inputmethod.*;
+import java.io.*;
+import java.util.concurrent.TimeUnit;
+import juloo.keyboard2.R;
+import juloo.keyboard2.designer.DesignerUiTest;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.robolectric.*;
+import org.robolectric.android.controller.ActivityController;
+import org.robolectric.annotation.*;
+import org.robolectric.shadows.*;
+import static org.junit.Assert.*;
+import static org.robolectric.Shadows.shadowOf;
+
+@RunWith(RobolectricTestRunner.class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = 34, qualifiers = "w411dp-h891dp-night-xhdpi")
+public class EditorUiTest
+{
+  static final String CODE = "def plant(rows):\n    for i in range(rows):\n        if can_harvest():\n            harvest()  # a long comment that does not fit on one line of the phone\n        move(North)\n\nمرحبا، هذا سطر عربي\nTürkçe satır: ğüşıöç\n";
+  static void idle(int ms) { shadowOf(Looper.getMainLooper()).idleFor(ms, TimeUnit.MILLISECONDS); }
+  EditorActivity start(Intent i)
+  {
+    EditorActivity a = Robolectric.buildActivity(EditorActivity.class, i).setup().get();
+    idle(50);
+    return a;
+  }
+  EditorActivity start() { return start(new Intent()); }
+  static View root(android.app.Activity a) { return a.getWindow().getDecorView(); }
+  static InputConnection conn(CodeEditText t) { return t.onCreateInputConnection(new EditorInfo()); }
+
+  @Test public void screenshots() throws Exception
+  {
+    EditorActivity a = start();
+    EditorPanel p = a._panel;
+    p.new_note(CODE);
+    p._text.setSelection(60);
+    DesignerUiTest.shot(root(a), "a_wrap");
+    p._store.prefs.edit().putBoolean("wrap", false).apply(); p.apply_options();
+    DesignerUiTest.shot(root(a), "b_nowrap");
+    android.text.Layout l = p._text.getLayout();
+    int ar = l.getLineForOffset(CODE.indexOf("مرحبا"));
+    assertTrue("" + l.getLineLeft(ar), l.getLineLeft(ar) < 5);
+    p._text.scrollTo(200, 0);
+    DesignerUiTest.shot(root(a), "c_nowrap_scrolled");
+    p.show_menu(); DesignerUiTest.shot(root(a), "d_menu");
+    p.new_note("Shopping list\nmilk"); p.show_notes(); DesignerUiTest.shot(root(a), "e_notes");
+  }
+
+  @Test public void typing_undo_autosave()
+  {
+    EditorActivity a = start();
+    CodeEditText t = a._panel._text;
+    InputConnection c = conn(t);
+    for (char ch : "    one two".toCharArray()) c.commitText("" + ch, 1);
+    c.commitText("\n", 1);
+    assertEquals("    one two\n    ", t.getText().toString());
+    c.commitText("x", 1);
+    assertEquals(2, t._lines.count());
+    c.performContextMenuAction(android.R.id.undo); // x
+    assertEquals("    one two\n    ", t.getText().toString());
+    c.performContextMenuAction(android.R.id.undo); // New line and its indentation
+    assertEquals("    one two", t.getText().toString());
+    t.undo();
+    assertEquals("    one ", t.getText().toString());
+    t.redo(); t.redo(); t.redo();
+    assertEquals("    one two\n    x", t.getText().toString());
+    assertFalse(t.redo());
+    c.deleteSurroundingText(1, 0);
+    t.undo();
+    assertEquals("    one two\n    x", t.getText().toString());
+    idle(1000);
+    String id = a._panel._id;
+    assertEquals("    one two\n    x", a._panel._store.read(id));
+    // Another note: undo doesn't bring back the text of this one
+    a._panel.new_note("");
+    assertFalse(t.undo());
+    assertEquals("", t.getText().toString());
+    // Empty notes aren't kept
+    a._panel.flush();
+    assertEquals(1, a._panel._store.list().size());
+    a._panel.open(id);
+    assertEquals("    one two\n    x", t.getText().toString());
+    assertFalse(t.undo());
+    // Reopening the app
+    a._panel.flush();
+    EditorActivity b = start();
+    assertEquals("    one two\n    x", b._panel._text.getText().toString());
+    // Delete asks first
+    b._panel.build_menu();
+    b._panel.delete_note();
+    assertEquals(0, b._panel._store.list().size());
+  }
+
+  @Test public void random_edits_undo_everything()
+  {
+    EditorActivity a = start();
+    CodeEditText t = a._panel._text;
+    t.load("hello\n  world\n", 0);
+    java.util.Random r = new java.util.Random(3);
+    String[] ins = {"a", " ", "\n", "bc d", "x\n  y", "ش", "😀"};
+    for (int i = 0; i < 400; i++)
+    {
+      int s = r.nextInt(t.length() + 1), e = Math.min(t.length(), s + r.nextInt(4));
+      t.getText().replace(s, e, r.nextInt(3) == 0 ? "" : ins[r.nextInt(ins.length)]);
+    }
+    String end = t.getText().toString();
+    assertEquals(end.split("\n", -1).length, t._lines.count());
+    while (t.undo()) {}
+    assertEquals("hello\n  world\n", t.getText().toString());
+    while (t.redo()) {}
+    assertEquals(end, t.getText().toString());
+  }
+
+  void wait_io() throws Exception { for (int i = 0; i < 20; i++) { Thread.sleep(25); idle(20); } }
+
+  @Test public void files() throws Exception
+  {
+    Uri u = Uri.parse("content://test/doc/main.py");
+    ShadowContentResolver cr = shadowOf(RuntimeEnvironment.getApplication().getContentResolver());
+    cr.registerInputStream(u, new ByteArrayInputStream("a\r\n  b\r\n".getBytes("UTF-8")));
+    ByteArrayOutputStream out = new ByteArrayOutputStream();
+    cr.registerOutputStream(u, out);
+    Intent i = new Intent(Intent.ACTION_VIEW); i.setData(u);
+    EditorActivity a = start(i);
+    wait_io();
+    EditorPanel p = a._panel;
+    assertEquals("a\n  b\n", p._text.getText().toString());
+    assertEquals("main.py", p._title.getText().toString());
+    p._text.append("c");
+    assertTrue(p._title.getText().toString().startsWith("●"));
+    p.save_to_file();
+    wait_io();
+    assertEquals("a\r\n  b\r\nc", out.toString("UTF-8")); // Same line endings
+    assertEquals("main.py", p._title.getText().toString());
+    // Binary files aren't opened
+    Uri bin = Uri.parse("content://test/doc/x.bin");
+    cr.registerInputStream(bin, new ByteArrayInputStream(new byte[]{ (byte)0xFF, 0, 1 }));
+    String before = p._id;
+    p.import_file(bin, "x.bin"); wait_io();
+    assertEquals(before, p._id);
+    // Files of the app itself can't be opened by other apps
+    a.open(Uri.parse("file:///data/data/x"), 0); wait_io();
+    assertEquals(before, p._id);
+  }
+
+  @Test public void shared_text()
+  {
+    Intent i = new Intent(Intent.ACTION_SEND); i.putExtra(Intent.EXTRA_TEXT, "from another app");
+    assertEquals("from another app", start(i)._panel._text.getText().toString());
+  }
+
+  @Test public void mini_window() throws Exception
+  {
+    EditorActivity a = start();
+    a._panel.new_note(CODE);
+    ShadowSettings.setCanDrawOverlays(false);
+    a.toggle_mini(); // Opens the permission
+    assertFalse(a.isFinishing());
+    assertEquals(android.provider.Settings.ACTION_MANAGE_OVERLAY_PERMISSION, shadowOf(a).getNextStartedActivity().getAction());
+    ShadowSettings.setCanDrawOverlays(true);
+    a.toggle_mini();
+    idle(100);
+    assertTrue(a.isFinishing());
+    MiniEditor m = MiniEditor._shown;
+    assertNotNull(m);
+    WindowManager.LayoutParams lp = m.getWindow().getAttributes();
+    assertEquals(WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY, lp.type);
+    assertEquals(CODE, m._panel._text.getText().toString());
+    View d = m.getWindow().getDecorView();
+    d.measure(View.MeasureSpec.makeMeasureSpec(lp.width, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(lp.height, View.MeasureSpec.EXACTLY));
+    d.layout(0, 0, lp.width, lp.height);
+    DesignerUiTest.shot(d, "f_mini");
+    // Can't leave the screen
+    m.set_geometry(-500, 99999, 10, 99999);
+    lp = m.getWindow().getAttributes();
+    assertEquals(0, lp.x); assertEquals(0, lp.y);
+    assertTrue(lp.width >= m._min_w);
+    // Touch outside: the app behind gets the keyboard, text is saved
+    m._panel._text.append("END");
+    m.onTouchEvent(MotionEvent.obtain(0, 0, MotionEvent.ACTION_OUTSIDE, 0, 0, 0));
+    assertTrue((m.getWindow().getAttributes().flags & WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE) != 0);
+    assertTrue(m._panel._store.read(m._panel._id).endsWith("END"));
+    m.set_focusable(true); idle(300);
+    assertTrue((m.getWindow().getAttributes().flags & WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE) == 0);
+    // The key closes and opens it again
+    MiniEditor.toggle(RuntimeEnvironment.getApplication());
+    assertNull(MiniEditor._shown);
+    MiniEditor.toggle(RuntimeEnvironment.getApplication());
+    assertNotNull(MiniEditor._shown);
+    MiniEditor._shown.toggle_mini();
+    assertNull(MiniEditor._shown);
+    EditorActivity b = start();
+    assertTrue(b._panel._text.getText().toString().endsWith("END"));
+  }
+
+  static void touch(View v, int action, float x, float y)
+  {
+    MotionEvent e = MotionEvent.obtain(0, 0, action, x, y, 0);
+    v.dispatchTouchEvent(e);
+  }
+
+  @Test public void hides_on_the_edge() throws Exception
+  {
+    ShadowSettings.setCanDrawOverlays(true);
+    MiniEditor.show(RuntimeEnvironment.getApplication());
+    idle(50);
+    MiniEditor m = MiniEditor._shown;
+    m._panel._text.append("text");
+    MiniEditor.Drag d = m.new Drag(false);
+    View v = m._panel._title;
+    int W = 822;
+    // Moving without reaching the edge doesn't hide
+    d.onTouch(v, MotionEvent.obtain(0, 0, MotionEvent.ACTION_DOWN, 300, 200, 0));
+    d.onTouch(v, MotionEvent.obtain(0, 0, MotionEvent.ACTION_MOVE, 600, 260, 0));
+    d.onTouch(v, MotionEvent.obtain(0, 0, MotionEvent.ACTION_UP, 600, 260, 0));
+    assertNull(m._tab);
+    assertEquals(0f, m._root.getTranslationX(), 0f);
+    // Reaching it then coming back doesn't either
+    d.onTouch(v, MotionEvent.obtain(0, 0, MotionEvent.ACTION_DOWN, 300, 200, 0));
+    d.onTouch(v, MotionEvent.obtain(0, 0, MotionEvent.ACTION_MOVE, W - 5, 260, 0));
+    assertEquals(0.5f, m._root.getAlpha(), 0f);
+    d.onTouch(v, MotionEvent.obtain(0, 0, MotionEvent.ACTION_MOVE, 400, 260, 0));
+    d.onTouch(v, MotionEvent.obtain(0, 0, MotionEvent.ACTION_UP, 400, 260, 0));
+    assertNull(m._tab);
+    assertEquals(1f, m._root.getAlpha(), 0f);
+    for (int side = -1; side <= 1; side += 2)
+    {
+      float x = side < 0 ? 5 : W - 5;
+      d.onTouch(v, MotionEvent.obtain(0, 0, MotionEvent.ACTION_DOWN, 300, 200, 0));
+      d.onTouch(v, MotionEvent.obtain(0, 0, MotionEvent.ACTION_MOVE, x, 400, 0));
+      d.onTouch(v, MotionEvent.obtain(0, 0, MotionEvent.ACTION_UP, x, 400, 0));
+      EdgeTab t = m._tab;
+      assertNotNull(t);
+      assertEquals(side, t._side);
+      assertEquals(View.GONE, m.getWindow().getDecorView().getVisibility());
+      assertEquals("text", m._panel._store.read(m._panel._id));
+      idle(300);
+      t.measure(View.MeasureSpec.makeMeasureSpec(t._lp.width, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(t._lp.height, View.MeasureSpec.EXACTLY));
+      t.layout(0, 0, t._lp.width, t._lp.height);
+      DesignerUiTest.shot(t, side < 0 ? "h_tab_left" : "h_tab_right");
+      // Move it up and down: stays hidden
+      int y = t._lp.y;
+      touch(t, MotionEvent.ACTION_DOWN, 20, 20);
+      touch(t, MotionEvent.ACTION_MOVE, 20, 220);
+      touch(t, MotionEvent.ACTION_UP, 20, 220);
+      assertEquals(y + 200, t._lp.y);
+      assertNotNull(m._tab);
+      // Pushing toward the edge does nothing, pulling or tapping opens
+      touch(t, MotionEvent.ACTION_DOWN, 200, 20);
+      touch(t, MotionEvent.ACTION_UP, 200 + side * 100, 20);
+      assertNotNull(m._tab);
+      touch(t, MotionEvent.ACTION_DOWN, 200, 20);
+      touch(t, MotionEvent.ACTION_UP, side < 0 ? 300 : 203, 20);
+      assertNull(m._tab);
+      assertEquals(View.VISIBLE, m.getWindow().getDecorView().getVisibility());
+      assertTrue(m._panel._text.getText().toString().equals("text"));
+    }
+    // The key brings it back instead of closing it
+    m.hide_to_edge();
+    MiniEditor.toggle(RuntimeEnvironment.getApplication());
+    assertSame(m, MiniEditor._shown);
+    assertNull(m._tab);
+    // Opening fullscreen removes the tab
+    m.hide_to_edge();
+    EditorActivity a = start();
+    assertNull(MiniEditor._shown);
+    assertNull(m._tab);
+    assertEquals("text", a._panel._text.getText().toString());
+  }
+}

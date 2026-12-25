@@ -20,7 +20,7 @@ public class ScriptShotTest
     int n = 0; Set<String> tofu = new TreeSet<String>();
     for (int i = 0; i < ids.length; i++)
     {
-      boolean deco = ids[i].equals("arab_decorative") || ids[i].equals("style_dovahzul"), st = ids[i].startsWith("style_") && !deco;
+      boolean deco = ids[i].equals("arab_decorative") || ids[i].equals("style_dovahzul") || ids[i].startsWith("arab_extended"), st = ids[i].startsWith("style_") && !deco;
       if (!st && !deco && !groups[i].equals("Ancient scripts")) continue;
       KeyboardData kw = juloo.keyboard2.prefs.LayoutsPreference.layout_of_string(k.getResources(), ids[i]);
       assertNotNull(ids[i], kw);
@@ -60,7 +60,11 @@ public class ScriptShotTest
       juloo.keyboard2.designer.DesignerUiTest.shot(v, "k_" + ids[i]);
     }
     assertEquals("", tofu.toString().replace("[]", ""));
-    assertEquals(26, n);
+    assertEquals(28, n);
+    KeyboardData fu = juloo.keyboard2.prefs.LayoutsPreference.layout_of_string(k.getResources(), "arab_extended_full");
+    KeyModifier.set_modmap(fu.modmap); Pointers.Modifiers sh2 = Pointers.Modifiers.EMPTY.with_extra_mod(KeyValue.SHIFT);
+    assertEquals("ڱ", KeyModifier.modify(KeyValue.getKeyByName("ڭ"), sh2).getString()); assertEquals("ڪ", KeyModifier.modify(KeyValue.getKeyByName("ك"), sh2).getString());
+    KeyModifier.set_modmap(null);
     // Labels: whole marks, and the marks are typed without the dotted circle
     KeyboardData h = juloo.keyboard2.prefs.LayoutsPreference.layout_of_string(k.getResources(), "hebr_biblical");
     Set<String> typed = new HashSet<String>();

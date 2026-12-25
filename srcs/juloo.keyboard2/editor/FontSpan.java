@@ -34,10 +34,12 @@ final class FontSpan extends MetricAffectingSpan
   /** Change the font of a part of the text. [null] to use the note's font. */
   static void apply(Context ctx, Editable s, int start, int end, String id)
   {
-    for (FontSpan f : s.getSpans(start, end, FontSpan.class))
+    // [getSpans] doesn't return the ones that are only touching
+    for (FontSpan f : s.getSpans(Math.max(0, start - 1),
+          Math.min(s.length(), end + 1), FontSpan.class))
     {
       int a = s.getSpanStart(f), b = s.getSpanEnd(f);
-      if (f.id.equals(id)) // Make a single part, also when only touching
+      if (f.id.equals(id) && b >= start && a <= end) // Make a single part, also when only touching
       {
         s.removeSpan(f);
         start = Math.min(start, a);

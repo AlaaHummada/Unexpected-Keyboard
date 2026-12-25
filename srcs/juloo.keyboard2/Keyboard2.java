@@ -31,6 +31,8 @@ import java.util.List;
 import java.util.Set;
 import juloo.cdict.Cdict;
 import juloo.keyboard2.dict.Dictionaries;
+import juloo.keyboard2.art.Fonts;
+import juloo.keyboard2.art.KeysFont;
 import juloo.keyboard2.art.PictureTextView;
 import juloo.keyboard2.dict.DictionariesActivity;
 import juloo.keyboard2.dict.DictionarySwitcher;
@@ -201,6 +203,7 @@ public class Keyboard2 extends InputMethodService
     Logs.set_debug_logs(getResources().getBoolean(R.bool.debug_logs));
     refreshSubtypeImm();
     create_keyboard_view();
+    KeysFont.listen(new Runnable() { public void run() { update_keys_font(); } });
     ClipboardHistoryService.on_startup(this, _keyeventhandler);
     _foldStateTracker.setChangedCallback(() -> { refresh_config(); });
   }
@@ -210,6 +213,7 @@ public class Keyboard2 extends InputMethodService
     super.onDestroy();
 
     _foldStateTracker.close();
+    KeysFont.listen(null);
   }
 
   private void create_keyboard_view()
@@ -244,6 +248,21 @@ public class Keyboard2 extends InputMethodService
     return (PictureTextView)_keyboard_container_view.findViewById(R.id.picture_text);
   }
 
+  /** Font chosen in the picture text panel, [null] when it's closed. */
+  private android.graphics.Typeface _panel_font = null;
+
+  /** Draw the keys in the font that is being written, in the picture text
+      panel or in the text editor. */
+  void update_keys_font()
+  {
+    android.graphics.Typeface t = _panel_font;
+    EditorInfo info = getCurrentInputEditorInfo();
+    if (t == null && info != null && getPackageName().equals(info.packageName)
+        && KeysFont.IME_OPTION.equals(info.privateImeOptions))
+      t = Fonts.get(this, KeysFont.get());
+    _keyboard_layout_view.set_label_font(t);
+  }
+
   final PictureTextView.Callback _picture_text_callback =
     new PictureTextView.Callback()
     {
@@ -251,7 +270,8 @@ public class Keyboard2 extends InputMethodService
 
       public void set_keys_font(android.graphics.Typeface font)
       {
-        _keyboard_layout_view.set_label_font(font);
+        _panel_font = font;
+        update_keys_font();
       }
 
       public void import_font()
@@ -447,6 +467,7 @@ public class Keyboard2 extends InputMethodService
     refresh_config();
     _currentSpecialLayout = refresh_special_layout();
     _keyboard_layout_view.setKeyboard(current_layout());
+    update_keys_font();
     _keyeventhandler.started();
     setInputView(_keyboard_container_view);
     updateFloatingHandleVisibility();

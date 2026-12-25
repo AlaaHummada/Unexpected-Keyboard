@@ -62,6 +62,19 @@ final class FontSpan extends MetricAffectingSpan
       set(s, new FontSpan(ctx, id), start, end);
   }
 
+  /** Font of what would be typed over [start, end]. [null] for the note's
+      font. */
+  static String typing(Spanned s, int start, int end)
+  {
+    for (FontSpan f : s.getSpans(start, end, FontSpan.class))
+    {
+      int a = s.getSpanStart(f), b = s.getSpanEnd(f);
+      if (start < end ? (a <= start && b > start) : (b >= start && (a < start || a == b)))
+        return f.id;
+    }
+    return null;
+  }
+
   /** What's typed at the end is in the same font. */
   private static void set(Editable s, FontSpan f, int a, int b)
   {

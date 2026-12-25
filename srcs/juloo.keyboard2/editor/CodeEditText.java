@@ -17,6 +17,7 @@ import android.view.View;
 import android.view.inputmethod.EditorInfo;
 import android.widget.EditText;
 import android.widget.Scroller;
+import juloo.keyboard2.art.KeysFont;
 import juloo.keyboard2.designer.Style;
 
 /** The text area of the editor: line numbers, optional wrapping, undo. */
@@ -45,6 +46,8 @@ public final class CodeEditText extends EditText implements TextWatcher
   /** Offset after a new line that was just typed, -1 otherwise. */
   int _indent_at = -1;
   boolean _joined = false;
+  /** Font of the text that isn't in a [FontSpan]. */
+  String _note_font = "";
   final Scroller _scroller;
   final GestureDetector _gestures;
 
@@ -56,6 +59,7 @@ public final class CodeEditText extends EditText implements TextWatcher
         | InputType.TYPE_TEXT_FLAG_MULTI_LINE);
     setImeOptions(EditorInfo.IME_FLAG_NO_EXTRACT_UI
         | EditorInfo.IME_FLAG_NO_FULLSCREEN);
+    setPrivateImeOptions(KeysFont.IME_OPTION);
     setGravity(Gravity.TOP | Gravity.START);
     setBackgroundColor(s.bg);
     setTextColor(s.text);
@@ -104,6 +108,21 @@ public final class CodeEditText extends EditText implements TextWatcher
   {
     return _wrap ? android.text.TextDirectionHeuristics.FIRSTSTRONG_LTR
       : android.text.TextDirectionHeuristics.LTR;
+  }
+
+  /** The keys of the keyboard are drawn in the font at the cursor. */
+  void update_keys_font()
+  {
+    int a = Math.max(0, getSelectionStart()), b = Math.max(0, getSelectionEnd());
+    String id = FontSpan.typing(getText(), Math.min(a, b), Math.max(a, b));
+    KeysFont.set(id == null ? _note_font : id);
+  }
+
+  @Override
+  public android.view.inputmethod.InputConnection onCreateInputConnection(EditorInfo info)
+  {
+    update_keys_font();
+    return super.onCreateInputConnection(info);
   }
 
   /** Loading */

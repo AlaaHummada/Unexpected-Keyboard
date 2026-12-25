@@ -105,7 +105,8 @@ final class EditorStore
   {
     file(id).delete();
     prefs.edit().remove("uri_" + id).remove("name_" + id)
-      .remove("crlf_" + id).remove("dirty_" + id).remove("sel_" + id).apply();
+      .remove("crlf_" + id).remove("dirty_" + id).remove("sel_" + id)
+      .remove("font_" + id).remove("fonts_" + id).apply();
   }
 
   /** First line that isn't empty, [null] if there's none. */

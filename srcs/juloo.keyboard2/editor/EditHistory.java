@@ -1,11 +1,21 @@
 package juloo.keyboard2.editor;
 
 import java.util.ArrayDeque;
+import java.util.ArrayList;
 import java.util.Deque;
+import java.util.List;
 
 /** Undo and redo for the text editor. */
 public final class EditHistory
 {
+  /** Font of a part of the removed text. */
+  public static final class Font
+  {
+    public final int start, end;
+    public final String id;
+    Font(int s, int e, String i) { start = s; end = e; id = i; }
+  }
+
   /** [removed] was replaced by [inserted] at [start]. */
   public static final class Edit
   {
@@ -13,6 +23,8 @@ public final class EditHistory
     public String removed, inserted;
     /** Undone together with the previous edit. */
     public boolean joined;
+    /** Fonts of [removed], [null] if there's none. */
+    public List<Font> fonts = null;
     Edit(int s, String r, String i, boolean j) { start = s; removed = r; inserted = i; joined = j; }
     int size() { return removed.length() + inserted.length(); }
   }
@@ -34,19 +46,21 @@ public final class EditHistory
     _mergeable = false;
   }
 
-  public void record(int start, String removed, String inserted, boolean joined)
+  public void record(int start, String removed, String inserted, boolean joined,
+      List<Font> fonts)
   {
     if (removed.equals(inserted))
       return;
     for (Edit e : _redo)
       _chars -= e.size();
     _redo.clear();
-    if (!joined && _mergeable && merge(_undo.peek(), start, removed, inserted))
+    if (!joined && _mergeable && merge(_undo.peek(), start, removed, inserted, fonts))
     {
       _chars += removed.length() + inserted.length();
       return;
     }
     Edit e = new Edit(start, removed, inserted, joined);
+    e.fonts = fonts;
     _undo.push(e);
     _chars += e.size();
     _mergeable = !joined && removed.length() + inserted.length() == 1;
@@ -55,7 +69,8 @@ public final class EditHistory
   }
 
   /** Typing or deleting letters one by one is undone word by word. */
-  static boolean merge(Edit last, int start, String removed, String inserted)
+  static boolean merge(Edit last, int start, String removed, String inserted,
+      List<Font> fonts)
   {
     if (last == null)
       return false;
@@ -81,6 +96,16 @@ public final class EditHistory
           || (Character.isWhitespace(c) && !Character.isWhitespace(next)))
         return false;
       last.removed = removed + last.removed;
+      if (fonts != null || last.fonts != null)
+      {
+        List<Font> l = new ArrayList<Font>();
+        if (fonts != null)
+          l.addAll(fonts);
+        if (last.fonts != null)
+          for (Font f : last.fonts)
+            l.add(new Font(f.start + 1, f.end + 1, f.id));
+        last.fonts = l;
+      }
       last.start = start;
       return true;
     }

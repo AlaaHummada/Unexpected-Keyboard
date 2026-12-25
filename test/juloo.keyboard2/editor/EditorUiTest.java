@@ -344,6 +344,26 @@ public class EditorUiTest
     assertEquals("Not all who wander are lost.pdf", b._panel.pdf_name());
     try { ByteArrayOutputStream out = new ByteArrayOutputStream(); pdf.write(out); System.out.println("PDFSIZE " + out.size()); new FileOutputStream("build/shots/n.pdf").write(out.toByteArray()); }
     catch (Throwable e) { System.out.println("PDFSIZE unsupported " + e); }
+    // Font of the keys follows the cursor
+    CodeEditText t = b._panel._text;
+    t.setSelection(5); assertEquals("UnifrakturMaguntia-Book.ttf", juloo.keyboard2.art.KeysFont.get());
+    t.setSelection(27); assertEquals("UnifrakturMaguntia-Book.ttf", juloo.keyboard2.art.KeysFont.get());
+    t.setSelection(28); assertEquals("", juloo.keyboard2.art.KeysFont.get());
+    t.setSelection(ar + 2); assertEquals("ArefRuqaa-Regular.ttf", juloo.keyboard2.art.KeysFont.get());
+    t.setSelection(el, el + 5); assertEquals("Tengwar.ttf", juloo.keyboard2.art.KeysFont.get());
+    // What's typed is really in that font: at the end, over a selection, after deleting everything
+    for (int[] r : new int[][]{ {27,27}, {el,el+5}, {el,el+22}, {28,28}, {ar,ar} }) {
+      t.setSelection(r[0], r[1]); String want = juloo.keyboard2.art.KeysFont.get();
+      conn(t).commitText("ab", 1);
+      String got = FontSpan.typing(t.getText(), r[0], r[0] + 1);
+      assertEquals(r[0] + "-" + r[1], want, got == null ? "" : got);
+      t.undo(); }
+    t.setSelection(el, el + 22); InputConnection dc = conn(t); dc.commitText("", 1);
+    String after = juloo.keyboard2.art.KeysFont.get(); dc.commitText("x", 1);
+    String gg = FontSpan.typing(t.getText(), el, el + 1); assertEquals(after, gg == null ? "" : gg);
+    while (!t.getText().toString().equals(T)) t.undo();
+    b._panel.set_font("Klingon.ttf", 0, 0); assertEquals("Klingon.ttf", juloo.keyboard2.art.KeysFont.get());
+    EditorInfo ei = new EditorInfo(); t.onCreateInputConnection(ei); assertEquals(juloo.keyboard2.art.KeysFont.IME_OPTION, ei.privateImeOptions);
     // Deleting removes everything
     b._panel.delete_note();
     assertFalse(b._panel._store.prefs.contains("fonts_" + id));

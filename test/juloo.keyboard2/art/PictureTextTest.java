@@ -141,4 +141,35 @@ public class PictureTextTest
     assertNotNull(i); assertEquals(android.content.Intent.ACTION_CHOOSER, i.getAction());
     p.close();
   }
+
+  static Object label_font(Keyboard2View v) throws Exception { java.lang.reflect.Field f = Keyboard2View.class.getDeclaredField("_label_font"); f.setAccessible(true); return f.get(v); }
+
+  @Test public void editor_keys_font() throws Exception
+  {
+    org.robolectric.android.controller.ServiceController<Keyboard2> ctl = Robolectric.buildService(Keyboard2.class).create();
+    Keyboard2 k = ctl.get(); shadowOf(Looper.getMainLooper()).idle();
+    java.lang.reflect.Field f = Keyboard2.class.getDeclaredField("_keyboard_container_view"); f.setAccessible(true);
+    ViewGroup c = (ViewGroup)f.get(k);
+    Keyboard2View kv = (Keyboard2View)c.findViewById(R.id.keyboard_view);
+    java.lang.reflect.Field fi = android.inputmethodservice.InputMethodService.class.getDeclaredField("mInputEditorInfo"); fi.setAccessible(true);
+    java.lang.reflect.Field fs = android.inputmethodservice.InputMethodService.class.getDeclaredField("mInputStarted"); fs.setAccessible(true);
+    android.view.inputmethod.EditorInfo e = new android.view.inputmethod.EditorInfo();
+    e.packageName = k.getPackageName(); e.privateImeOptions = KeysFont.IME_OPTION;
+    fi.set(k, e);
+    KeysFont.set("Tengwar.ttf");
+    assertSame(Fonts.get(k, "Tengwar.ttf"), label_font(kv));
+    android.app.Activity act = Robolectric.buildActivity(android.app.Activity.class).setup().get();
+    android.widget.FrameLayout root = new android.widget.FrameLayout(act); root.addView(c, new android.widget.FrameLayout.LayoutParams(-1, -2)); act.setContentView(root);
+    kv.setKeyboard(LayoutModifier.modify_layout(juloo.keyboard2.prefs.LayoutsPreference.layout_of_string(k.getResources(), "latn_qwerty_en_tr")));
+    shadowOf(Looper.getMainLooper()).idle(); DesignerUiTest.shot(c, "n_keys");
+    // The calligraphy panel has priority, then the editor's font is back
+    cb(k).set_keys_font(Fonts.get(k, "Klingon.ttf")); assertSame(Fonts.get(k, "Klingon.ttf"), label_font(kv));
+    cb(k).set_keys_font(null); assertSame(Fonts.get(k, "Tengwar.ttf"), label_font(kv));
+    // Other apps have normal keys
+    e.packageName = "com.whatsapp"; e.privateImeOptions = null; up(k); assertNull(label_font(kv));
+    e.packageName = k.getPackageName(); e.privateImeOptions = KeysFont.IME_OPTION; KeysFont.set(""); assertNull(label_font(kv));
+    ctl.destroy(); KeysFont.set("Dni.ttf"); KeysFont.set("");
+  }
+  static PictureTextView.Callback cb(Keyboard2 k) throws Exception { java.lang.reflect.Field f = Keyboard2.class.getDeclaredField("_picture_text_callback"); f.setAccessible(true); return (PictureTextView.Callback)f.get(k); }
+  static void up(Keyboard2 k) throws Exception { java.lang.reflect.Method m = Keyboard2.class.getDeclaredMethod("update_keys_font"); m.setAccessible(true); m.invoke(k); }
 }

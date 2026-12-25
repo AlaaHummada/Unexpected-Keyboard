@@ -305,6 +305,14 @@ public class EditorUiTest
     p._text.getText().delete(el, el + 22);
     p._text.undo();
     assertEquals(before, fonts(p));
+    // Also letter by letter
+    p._text.setSelection(27); InputConnection ic = conn(p._text);
+    for (int i = 0; i < 27; i++) ic.deleteSurroundingText(1, 0);
+    while (!p._text.getText().toString().equals(T)) assertTrue(p._text.undo());
+    assertEquals(before, fonts(p));
+    // Back to the note's font
+    p.set_font("", 0, 5); assertTrue(fonts(p), fonts(p).contains("[5,27,")); p.set_font("UnifrakturMaguntia-Book.ttf", 0, 5);
+    assertEquals(before, fonts(p));
     DesignerUiTest.shot(root(a), "n_fonts");
     p._text.setSelection(0, 7); p.show_fonts();
     DesignerUiTest.shot(root(a), "n_list"); p.hide_sheet();

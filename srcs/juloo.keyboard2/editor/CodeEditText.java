@@ -41,6 +41,7 @@ public final class CodeEditText extends EditText implements TextWatcher
   boolean _quiet = false;
   /** Text about to be replaced. */
   String _removed = "";
+  java.util.List<EditHistory.Font> _removed_fonts = null;
   /** Offset after a new line that was just typed, -1 otherwise. */
   int _indent_at = -1;
   boolean _joined = false;
@@ -134,7 +135,13 @@ public final class CodeEditText extends EditText implements TextWatcher
     {
       e = _history.undo();
       if (e != null)
+      {
         apply(e.start, e.inserted.length(), e.removed);
+        if (e.fonts != null)
+          for (EditHistory.Font f : e.fonts)
+            FontSpan.apply(getContext(), getText(), e.start + f.start,
+                e.start + f.end, f.id);
+      }
     } while (e != null && e.joined);
     return true;
   }
@@ -192,8 +199,11 @@ public final class CodeEditText extends EditText implements TextWatcher
   @Override
   public void beforeTextChanged(CharSequence s, int start, int count, int after)
   {
-    if (!_quiet)
-      _removed = s.subSequence(start, start + count).toString();
+    if (_quiet)
+      return;
+    _removed = s.subSequence(start, start + count).toString();
+    _removed_fonts = (count > 0 && s instanceof android.text.Spanned)
+      ? FontSpan.list((android.text.Spanned)s, start, start + count) : null;
   }
 
   // Also declared by TextView, which calls it from its constructor.
@@ -205,7 +215,7 @@ public final class CodeEditText extends EditText implements TextWatcher
     String inserted = s.subSequence(start, start + count).toString();
     String removed = _removed;
     _removed = null; // Called twice, by TextView and as a TextWatcher
-    _history.record(start, removed, inserted, _joined);
+    _history.record(start, removed, inserted, _joined, _removed_fonts);
     _indent_at = (!_joined && inserted.equals("\n")) ? start + 1 : -1;
   }
 

@@ -35,6 +35,15 @@ public class SettingsActivity extends PreferenceActivity
     findPreference("horizontal_margin_landscape_unfolded").setEnabled(foldableDevice);
     findPreference("keyboard_height_unfolded").setEnabled(foldableDevice);
     findPreference("keyboard_height_landscape_unfolded").setEnabled(foldableDevice);
+    findPreference("open_text_editor").setOnPreferenceClickListener(
+        new Preference.OnPreferenceClickListener() {
+          public boolean onPreferenceClick(Preference p)
+          {
+            startActivity(new Intent(SettingsActivity.this,
+                  juloo.keyboard2.editor.EditorActivity.class));
+            return true;
+          }
+        });
     setup_pick("background_pick", "image/*", REQ_BACKGROUND);
     setup_pick("key_sound_pick", "audio/*", REQ_SOUND_KEY);
     setup_pick("key_sound_special_pick", "audio/*", REQ_SOUND_SPECIAL);

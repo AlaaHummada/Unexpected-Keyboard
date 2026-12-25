@@ -3,6 +3,8 @@
   <uses-permission android:name="android.permission.VIBRATE"/>
   <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
   <uses-permission android:name="android.permission.INTERNET"/>
+  <!-- Text editor in a small window, only when allowed by the user -->
+  <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW"/>
   <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
 
   <application android:label="@string/app_name" android:allowBackup="true" android:icon="@mipmap/ic_launcher" android:hardwareAccelerated="false">
@@ -29,6 +31,27 @@
     <activity android:name="juloo.keyboard2.dict.DictionariesActivity" android:icon="@mipmap/ic_launcher" android:theme="@style/appTheme" android:exported="true" android:directBootAware="true">
       <intent-filter>
         <action android:name="android.intent.action.MAIN"/>
+      </intent-filter>
+    </activity>
+
+    <activity android:name="juloo.keyboard2.editor.EditorActivity" android:label="@string/editor_name" android:icon="@mipmap/ic_launcher" android:theme="@style/editorTheme" android:hardwareAccelerated="true" android:launchMode="singleTask" android:taskAffinity="juloo.keyboard2.editor" android:windowSoftInputMode="adjustResize" android:enableOnBackInvokedCallback="false" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden" android:exported="true">
+      <intent-filter>
+        <action android:name="android.intent.action.VIEW"/>
+        <action android:name="android.intent.action.EDIT"/>
+        <category android:name="android.intent.category.DEFAULT"/>
+        <data android:scheme="content"/>
+        <data android:mimeType="text/*"/>
+        <data android:mimeType="application/json"/>
+        <data android:mimeType="application/xml"/>
+        <data android:mimeType="application/javascript"/>
+        <data android:mimeType="application/x-sh"/>
+        <data android:mimeType="application/x-python"/>
+        <data android:mimeType="application/yaml"/>
+      </intent-filter>
+      <intent-filter>
+        <action android:name="android.intent.action.SEND"/>
+        <category android:name="android.intent.category.DEFAULT"/>
+        <data android:mimeType="text/*"/>
       </intent-filter>
     </activity>
   </application>

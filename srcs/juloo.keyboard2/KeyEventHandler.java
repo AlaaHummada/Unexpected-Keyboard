@@ -831,6 +831,58 @@ public final class KeyEventHandler
     send_key_down_up(code);
   }
 
+  /** Move sideways by up to [n] characters without going to another
+      paragraph, see [GhostCursor]. Returns the number of steps made. */
+  public int trackpad_move_in_line(int dx, int n)
+  {
+    InputConnection conn = _recv.getCurrentInputConnection();
+    if (conn == null)
+      return 0;
+    CharSequence before = conn.getTextBeforeCursor(TRACKPAD_CONTEXT, 0);
+    CharSequence after = conn.getTextAfterCursor(TRACKPAD_CONTEXT, 0);
+    CharSequence sel = conn.getSelectedText(0);
+    if (before != null && after != null && (sel == null || sel.length() == 0))
+    {
+      boolean rtl = TextTargets.is_rtl_paragraph(before, after);
+      n = Math.min(n, chars_until_newline(before, after, (dx > 0) != rtl, n));
+    }
+    if (n > 0)
+      send_key_down_up_repeat((dx < 0) ? KeyEvent.KEYCODE_DPAD_LEFT
+          : KeyEvent.KEYCODE_DPAD_RIGHT, n);
+    return n;
+  }
+
+  static int chars_until_newline(CharSequence before, CharSequence after,
+      boolean forward, int max)
+  {
+    int count = 0;
+    int i = forward ? 0 : before.length() - 1;
+    CharSequence s = forward ? after : before;
+    while (count < max && i >= 0 && i < s.length() && s.charAt(i) != '\n')
+    {
+      if (!Character.isLowSurrogate(s.charAt(i)))
+        count++;
+      i += forward ? 1 : -1;
+    }
+    return count;
+  }
+
+  /** Move up or down by [n] lines, see [GhostCursor]. */
+  public boolean trackpad_move_lines(int dy, int n)
+  {
+    InputConnection conn = _recv.getCurrentInputConnection();
+    if (conn == null)
+      return false;
+    for (int i = 0; i < n; i++)
+    {
+      if (trackpad_step_is_dead_end(conn, 0, dy))
+        return i > 0;
+      send_key_down_up((dy < 0) ? KeyEvent.KEYCODE_DPAD_UP
+          : KeyEvent.KEYCODE_DPAD_DOWN);
+    }
+    return true;
+  }
+
   /** Whether an arrow key in that direction would leave the text box. */
   boolean trackpad_step_is_dead_end(InputConnection conn, int dx, int dy)
   {

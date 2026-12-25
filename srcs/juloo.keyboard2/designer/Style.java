@@ -13,19 +13,19 @@ import android.widget.TextView;
 import juloo.keyboard2.KeyValue;
 import juloo.keyboard2.Theme;
 
-/** Colors and drawing helpers shared by the designer's views. */
-final class Style
+/** Colors and drawing helpers shared by the layout designer and the text editor. */
+public final class Style
 {
-  final Context ctx;
-  final float density;
-  final int bg, panel, key, key_action, key_ghost, text, sub, accent, on_accent, danger;
+  public final Context ctx;
+  public final float density;
+  public final int bg, panel, key, key_action, key_ghost, text, sub, accent, on_accent, danger;
   private final Paint _fill = new Paint(Paint.ANTI_ALIAS_FLAG);
   private final Paint _stroke = new Paint(Paint.ANTI_ALIAS_FLAG);
   private final Paint _label = new Paint(Paint.ANTI_ALIAS_FLAG);
   private final Paint _icon = new Paint(Paint.ANTI_ALIAS_FLAG);
   private final Paint.FontMetrics _fm = new Paint.FontMetrics();
 
-  Style(Context c)
+  public Style(Context c)
   {
     ctx = c;
     density = c.getResources().getDisplayMetrics().density;
@@ -47,7 +47,7 @@ final class Style
     _icon.setTypeface(Theme.getKeyFont(c));
   }
 
-  int dp(float v) { return Math.round(v * density); }
+  public int dp(float v) { return Math.round(v * density); }
 
   void fill(Canvas c, RectF r, float radius, int color)
   {
@@ -110,7 +110,7 @@ final class Style
     return s;
   }
 
-  GradientDrawable box(int color, float radius_dp)
+  public GradientDrawable box(int color, float radius_dp)
   {
     GradientDrawable d = new GradientDrawable();
     d.setColor(color);
@@ -119,7 +119,7 @@ final class Style
   }
 
   /** A flat button. */
-  TextView button(String label, View.OnClickListener l)
+  public TextView button(String label, View.OnClickListener l)
   {
     TextView b = new TextView(ctx);
     b.setText(label);
@@ -138,7 +138,7 @@ final class Style
     return b;
   }
 
-  TextView text(String s, float sp, int color)
+  public TextView text(String s, float sp, int color)
   {
     TextView t = new TextView(ctx);
     t.setText(s);

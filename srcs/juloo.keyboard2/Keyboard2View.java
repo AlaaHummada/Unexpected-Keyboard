@@ -918,11 +918,15 @@ public class Keyboard2View extends View
       return;
     Paint p = tc.indication_paint;
     p.setTextSize(_subLabelSize);
+    // Leave room for the labels in the bottom corners
+    boolean left = k.keys[3] != null, right = k.keys[4] != null;
+    float max = keyW * ((left && right) ? 0.34f : (left || right) ? 0.5f : 0.92f);
     float w = p.measureText(k.indication);
-    if (w > keyW * 0.92f)
-      p.setTextSize(_subLabelSize * keyW * 0.92f / w);
+    if (w > max)
+      p.setTextSize(_subLabelSize * Math.max(max / w, 0.6f));
+    float cx = keyW * ((left == right) ? 0.5f : left ? 0.62f : 0.36f);
     canvas.drawText(k.indication, 0, k.indication.length(),
-        x + keyW / 2f, (keyH - p.ascent() - p.descent()) * 4/5 + y, p);
+        x + cx, (keyH - p.ascent() - p.descent()) * 4/5 + y, p);
   }
 
   private float scaleTextSize(KeyValue k, boolean main_label)

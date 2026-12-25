@@ -64,6 +64,7 @@ final class KeyCatalog
     {"switch_greekmath", "Greek and math"},
     {"switch_forward", "Next layout"},
     {"switch_backward", "Previous layout"},
+    {"sign_picker", "Signs: cuneiform, hieroglyphs, kanji, symbols"},
     {"text_editor", "Text editor, notes"},
     {"toggle_floating", "Floating keyboard on or off"},
     {"config", "Keyboard settings"},

@@ -12,6 +12,7 @@
     <Button android:id="@+id/floating_toggle" style="@style/change_dictionary" android:background="@drawable/btn_floating_toggle" android:contentDescription="@string/floating_toggle_description"/>
   </juloo.keyboard2.suggestions.CandidatesView>
   <TextView android:id="@+id/find_bar" android:layout_width="match_parent" android:layout_height="wrap_content" android:visibility="gone" android:paddingStart="14dp" android:paddingEnd="14dp" android:paddingTop="8dp" android:paddingBottom="8dp" android:textSize="16sp" android:singleLine="true" android:ellipsize="start" android:textColor="?attr/colorLabel" android:background="?attr/colorKeyAction"/>
+  <juloo.keyboard2.SignPickerView android:id="@+id/sign_picker" android:layout_width="match_parent" android:layout_height="wrap_content" android:visibility="gone"/>
   <juloo.keyboard2.Keyboard2View android:id="@+id/keyboard_view" android:layout_width="match_parent" android:layout_height="wrap_content"/>
   <juloo.keyboard2.FloatingResizeView android:id="@+id/floating_resize" android:layout_width="match_parent" android:layout_height="22dp" android:visibility="gone"/>
 </LinearLayout>

@@ -28,6 +28,7 @@ public final class KeyValue implements Comparable<KeyValue>
     CHANGE_DICTIONARY,
     TOGGLE_FLOATING,
     TEXT_EDITOR,
+    SIGN_PICKER,
   }
 
   // Must be evaluated in the reverse order of their values.
@@ -691,6 +692,7 @@ public final class KeyValue implements Comparable<KeyValue>
       case "change_dictionary": return eventKey(0xE01D, Event.CHANGE_DICTIONARY, 0);
       case "toggle_floating": return eventKey(0xE229, Event.TOGGLE_FLOATING, 0);
       case "text_editor": return eventKey(0xE22D, Event.TEXT_EDITOR, 0);
+      case "sign_picker": return eventKey(0xE22E, Event.SIGN_PICKER, 0);
 
       /* Key events */
       case "esc": return keyeventKey("Esc", KeyEvent.KEYCODE_ESCAPE, FLAG_SMALLER_FONT);

@@ -230,6 +230,11 @@ public class Keyboard2 extends InputMethodService
     dock_resize.setOnTouchListener(_dockedStripTouchListener);
   }
 
+  SignPickerView sign_picker()
+  {
+    return (SignPickerView)_keyboard_container_view.findViewById(R.id.sign_picker);
+  }
+
   InputMethodManager get_imm()
   {
     return (InputMethodManager)getSystemService(INPUT_METHOD_SERVICE);
@@ -861,6 +866,7 @@ public class Keyboard2 extends InputMethodService
   {
     super.onFinishInputView(finishingInput);
     _ghost_cursor.cancel();
+    sign_picker().close();
     _keyboard_layout_view.reset();
   }
 
@@ -1033,7 +1039,24 @@ public class Keyboard2 extends InputMethodService
               || ((android.os.UserManager)getSystemService(USER_SERVICE)).isUserUnlocked())
             juloo.keyboard2.editor.MiniEditor.toggle(Keyboard2.this);
           break;
+
+        case SIGN_PICKER:
+          if (sign_picker().is_open())
+            sign_picker().close();
+          else
+          {
+            _keyeventhandler.find_close();
+            sign_picker().open(new SignPickerView.Callback() {
+              public void insert_sign(String s) { _keyeventhandler.send_text(s); }
+            });
+          }
+          break;
       }
+    }
+
+    public boolean sign_picker_key(KeyValue key)
+    {
+      return _keyboard_container_view != null && sign_picker().handle_key(key);
     }
 
     public void set_shift_state(boolean state, boolean lock)

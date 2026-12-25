@@ -223,6 +223,9 @@
     <string name="dictionaries_download_failed">Download failed: Please allow internet access</string>
     <string name="candidates_status_click_to_install">Click to install a dictionary for %s</string>
     <string name="dictionary_switcher_title">Change language</string>
+    <string name="signs_hint">Type to search: king, ankh, water, mizu, star…</string>
+    <string name="signs_recent">Recent</string>
+    <string name="signs_close">Close the signs</string>
     <string name="find_hint">Type to find in this text… (tap here to close)</string>
     <string name="find_no_match">no match</string>
     <string name="find_no_text">This app doesn\'t let keyboards search its text</string>

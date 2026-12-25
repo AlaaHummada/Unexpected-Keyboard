@@ -31,6 +31,8 @@ final class EditorPanel extends LinearLayout
     void save_file_as(String name);
     void share(String text);
     void add_to_home();
+    /** Only for the small window. */
+    void hide_to_edge();
   }
 
   static final int AUTOSAVE_MS = 700;
@@ -448,6 +450,10 @@ final class EditorPanel extends LinearLayout
       item(l, str(R.string.editor_save_to, _store.prefs.getString("name_" + _id, "")),
           new Runnable() { public void run() { hide_sheet(); save_to_file(); } })
         .setTextColor(_s.accent);
+    if (_mini)
+      item(l, str(R.string.editor_hide), new Runnable() {
+        public void run() { hide_sheet(); _host.hide_to_edge(); }
+      });
     option(l, R.string.editor_wrap, "wrap");
     option(l, R.string.editor_numbers, "numbers");
     option(l, R.string.editor_mono, "mono");

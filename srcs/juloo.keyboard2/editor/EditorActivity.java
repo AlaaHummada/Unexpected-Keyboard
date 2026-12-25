@@ -220,5 +220,7 @@ public final class EditorActivity extends Activity implements EditorPanel.Host
     return Intent.createChooser(i, null);
   }
 
+  public void hide_to_edge() {}
+
   public void add_to_home() { MiniEditor.add_to_home(this); }
 }

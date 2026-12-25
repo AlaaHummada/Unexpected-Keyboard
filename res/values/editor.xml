@@ -18,6 +18,8 @@
   <string name="editor_menu">Menu</string>
   <string name="editor_fullscreen">Fullscreen</string>
   <string name="editor_mini">Small window</string>
+  <string name="editor_hide">Hide on the edge (or drag the window there)</string>
+  <string name="editor_unhide">Show the text editor</string>
   <string name="editor_resize">Resize</string>
   <string name="editor_new_note">New note</string>
   <string name="editor_open_file">Open a file…</string>

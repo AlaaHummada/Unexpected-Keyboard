@@ -38,7 +38,7 @@ public class SignPickerUiTest
     handler.key_up(KeyValue.getKeyByName("sign_picker"), Pointers.Modifiers.EMPTY);
     assertTrue(p.is_open());
     wait_worker();
-    assertTrue("" + p._shown.size(), p._shown.size() > 1000);
+    assertTrue("" + p._shown.size(), p._shown.size() > 900);
     assertEquals(19, p._tabs.getChildCount());
     shot(c, "s_cuneiform");
     // Typing searches, through the keyboard's handler

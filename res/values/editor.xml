@@ -28,7 +28,11 @@
   <string name="editor_wrap">Wrap long lines</string>
   <string name="editor_numbers">Line numbers</string>
   <string name="editor_mono">Code font (same width letters)</string>
-  <string name="editor_font">Calligraphy font…</string>
+  <string name="editor_font">Font…</string>
+  <string name="editor_font_selection">Font of the selected text</string>
+  <string name="editor_font_note">Font of the whole note. Select some text first to change only that part</string>
+  <string name="editor_save_pdf">Save as PDF (keeps the fonts)</string>
+  <string name="editor_share_pdf">Share as PDF (keeps the fonts)</string>
   <string name="editor_font_default">Default font</string>
   <string name="editor_size">Text size: %d</string>
   <string name="editor_share">Share the text</string>

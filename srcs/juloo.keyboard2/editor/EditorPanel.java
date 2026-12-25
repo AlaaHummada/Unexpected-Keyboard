@@ -4,6 +4,7 @@ import android.content.Context;
 import android.net.Uri;
 import android.os.Handler;
 import android.os.Looper;
+import android.text.Editable;
 import android.text.format.DateUtils;
 import android.view.Gravity;
 import android.view.View;
@@ -31,6 +32,9 @@ final class EditorPanel extends LinearLayout
     void open_file();
     void save_file_as(String name);
     void share(String text);
+    void share_file(Uri uri, String type);
+    void save_pdf_as(String name);
+    void import_font();
     void add_to_home();
     /** Only for the small window. */
     void hide_to_edge();
@@ -74,6 +78,8 @@ final class EditorPanel extends LinearLayout
     bar.addView(_title, new LayoutParams(0, _s.dp(44), 1f));
     _undo_btn = icon(bar, "↩\uFE0E", R.string.designer_undo, new Runnable() { public void run() { _text.undo(); } });
     _redo_btn = icon(bar, "↪\uFE0E", R.string.designer_redo, new Runnable() { public void run() { _text.redo(); } });
+    if (!mini) // No room in the small window, it's in the menu too
+      icon(bar, "Aa", R.string.editor_font, new Runnable() { public void run() { show_fonts(); } });
     icon(bar, "⋮", R.string.editor_menu, new Runnable() { public void run() { show_menu(); } });
     icon(bar, mini ? "⛶" : "❐", mini ? R.string.editor_fullscreen : R.string.editor_mini,
         new Runnable() { public void run() { _host.toggle_mini(); } });
@@ -151,7 +157,9 @@ final class EditorPanel extends LinearLayout
     }
     _id = id;
     _store.prefs.edit().putString("current", id).apply();
-    _text.load(text, _store.prefs.getInt("sel_" + id, 0));
+    _text.load(text, _store.prefs.getInt("sel_" + id, 0),
+        _store.prefs.getString("fonts_" + id, null));
+    apply_options(); // Notes have their own font
     _unsaved = false;
     update();
   }
@@ -169,11 +177,15 @@ final class EditorPanel extends LinearLayout
     // Don't keep empty notes
     if (t.length() == 0 && !_store.prefs.contains("uri_" + _id))
     {
-      _store.file(_id).delete();
+      _store.delete(_id);
       _unsaved = false;
     }
     else if (_store.write(_id, t))
+    {
+      _store.prefs.edit()
+        .putString("fonts_" + _id, FontSpan.save(_text.getText())).apply();
       _unsaved = false;
+    }
     else
       toast(R.string.editor_failed);
   }
@@ -185,7 +197,7 @@ final class EditorPanel extends LinearLayout
     open(_store.create());
     if (text.length() > 0)
     {
-      _text.load(text, 0);
+      _text.load(text, 0, null);
       _unsaved = true;
       flush();
     }
@@ -343,38 +355,138 @@ final class EditorPanel extends LinearLayout
         _store.prefs.getInt("size", 15));
   }
 
+  /** Font of the whole note, empty for the default. */
+  String font_id()
+  {
+    // "font" is from the version where all the notes had the same font
+    return _store.prefs.getString("font_" + _id, _store.prefs.getString("font", ""));
+  }
+
   private android.graphics.Typeface typeface()
   {
-    android.graphics.Typeface t = Fonts.get(getContext(), _store.prefs.getString("font", ""));
+    android.graphics.Typeface t = Fonts.get(getContext(), font_id());
     if (t != null)
       return t;
     return _store.prefs.getBoolean("mono", true)
       ? android.graphics.Typeface.MONOSPACE : android.graphics.Typeface.DEFAULT;
   }
 
+  /** Choose the font of the selected text, or of the whole note if there's no
+      selection. */
   void show_fonts()
   {
+    if (_sheet.getVisibility() == VISIBLE && "fonts".equals(_sheet.getTag()))
+    {
+      hide_sheet();
+      return;
+    }
+    int a = Math.max(0, _text.getSelectionStart());
+    int b = Math.max(0, _text.getSelectionEnd());
+    final int start = Math.min(a, b), end = Math.max(a, b);
     LinearLayout l = open_sheet();
     _sheet.setTag("fonts");
-    String cur = _store.prefs.getString("font", "");
-    font_item(l, "", str(R.string.editor_font_default), null, cur);
+    TextView t = _s.text(str(start < end ? R.string.editor_font_selection
+          : R.string.editor_font_note), 13, _s.sub);
+    t.setPadding(_s.dp(8), _s.dp(8), _s.dp(8), _s.dp(4));
+    l.addView(t);
+    String cur = font_id();
+    if (start < end)
+    {
+      FontSpan[] f = _text.getText().getSpans(start, end, FontSpan.class);
+      if (f.length > 0)
+        cur = f[f.length - 1].id;
+    }
+    font_item(l, "", str(R.string.editor_font_default), null, cur, start, end);
     for (Fonts.Font f : Fonts.list(getContext()))
       font_item(l, f.id, juloo.keyboard2.art.PictureTextView.label(getContext(), f),
-          f.sample == null ? Fonts.get(getContext(), f.id) : null, cur);
+          f.sample == null ? Fonts.get(getContext(), f.id) : null, cur, start, end);
+    item(l, "＋  " + str(R.string.picture_add_font), new Runnable() {
+      public void run() { hide_sheet(); _host.import_font(); }
+    }).setTextColor(_s.accent);
   }
 
   private void font_item(LinearLayout l, final String id, CharSequence name,
-      android.graphics.Typeface font, String cur)
+      android.graphics.Typeface font, String cur, final int start, final int end)
   {
     TextView t = item(l, "", new Runnable() { public void run() {
-      _store.prefs.edit().putString("font", id).apply();
-      apply_options();
+      set_font(id, start, end);
       hide_sheet();
     }});
     t.setText(name);
     t.setTypeface(font);
     if (id.equals(cur))
       t.setTextColor(_s.accent);
+  }
+
+  void set_font(String id, int start, int end)
+  {
+    Editable text = _text.getText();
+    end = Math.min(end, text.length());
+    if (start < end)
+      FontSpan.apply(getContext(), text, start, end, id.equals(font_id()) ? null : id);
+    else
+    {
+      _store.prefs.edit().putString("font_" + _id, id).remove("font").apply();
+      FontSpan.apply(getContext(), text, 0, text.length(), null);
+      apply_options();
+    }
+    // The text didn't change but the fonts must be saved
+    _unsaved = true;
+    _handler.removeCallbacks(_autosave);
+    _handler.postDelayed(_autosave, AUTOSAVE_MS);
+  }
+
+  /** PDF, the only way to keep the fonts out of this app. */
+
+  NotePdf pdf()
+  {
+    return new NotePdf(new android.text.SpannedString(_text.getText()), typeface(),
+        _store.prefs.getInt("size", 15) * 0.9f);
+  }
+
+  String pdf_name() { return file_name().replaceAll("\\.[^.]{1,5}$", "") + ".pdf"; }
+
+  void save_pdf(final Uri uri)
+  {
+    final Context app = getContext().getApplicationContext();
+    final NotePdf p = pdf();
+    new Thread() {
+      public void run()
+      {
+        boolean ok = false;
+        try
+        {
+          OutputStream out = app.getContentResolver().openOutputStream(uri, "w");
+          try { p.write(out); }
+          finally { out.close(); }
+          ok = true;
+        }
+        catch (Exception _e) {}
+        final int msg = ok ? R.string.editor_saved : R.string.editor_failed;
+        _handler.post(new Runnable() { public void run() { toast(msg); }});
+      }
+    }.start();
+  }
+
+  void share_pdf()
+  {
+    try
+    {
+      java.io.File d = new java.io.File(getContext().getCacheDir(), "pictures/pdf");
+      d.mkdirs();
+      java.io.File[] old = d.listFiles();
+      if (old != null)
+        for (java.io.File f : old)
+          if (f.lastModified() < System.currentTimeMillis() - 86400000)
+            f.delete();
+      java.io.File f = new java.io.File(d, pdf_name());
+      OutputStream out = new java.io.FileOutputStream(f);
+      try { pdf().write(out); }
+      finally { out.close(); }
+      _host.share_file(androidx.core.content.FileProvider.getUriForFile(getContext(),
+            getContext().getPackageName() + ".pictures", f), "application/pdf");
+    }
+    catch (Exception _e) { toast(R.string.editor_failed); }
   }
 
   boolean hide_sheet()
@@ -508,6 +620,12 @@ final class EditorPanel extends LinearLayout
     l.addView(r, p);
     item(l, str(R.string.editor_save_as), new Runnable() {
       public void run() { hide_sheet(); flush(); _host.save_file_as(file_name()); }
+    });
+    item(l, str(R.string.editor_save_pdf), new Runnable() {
+      public void run() { hide_sheet(); flush(); _host.save_pdf_as(pdf_name()); }
+    });
+    item(l, str(R.string.editor_share_pdf), new Runnable() {
+      public void run() { hide_sheet(); flush(); share_pdf(); }
     });
     item(l, str(R.string.editor_share), new Runnable() {
       public void run() { hide_sheet(); flush(); _host.share(_text.getText().toString()); }

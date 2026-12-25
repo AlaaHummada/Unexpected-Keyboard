@@ -107,12 +107,14 @@ public final class CodeEditText extends EditText implements TextWatcher
 
   /** Loading */
 
-  void load(String text, int cursor)
+  /** [fonts] is from [FontSpan.save]. */
+  void load(String text, int cursor, String fonts)
   {
     Listener l = _listener;
     _listener = null; // Not an edit
     _quiet = true;
     setText(text);
+    FontSpan.load(getContext(), getText(), fonts);
     _quiet = false;
     _history.clear();
     _lines.update(getText());

@@ -268,7 +268,7 @@ public class Keyboard2 extends InputMethodService
           {
             android.widget.Toast.makeText(Keyboard2.this,
                 R.string.picture_share_instead, android.widget.Toast.LENGTH_SHORT).show();
-            PictureTextView.share(Keyboard2.this, uri);
+            PictureTextView.share(Keyboard2.this, uri, "image/png");
           }
         }
         catch (Exception e)

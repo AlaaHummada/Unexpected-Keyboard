@@ -15,10 +15,11 @@ import juloo.keyboard2.R;
 /** The text editor, fullscreen. */
 public final class EditorActivity extends Activity implements EditorPanel.Host
 {
-  static final int REQ_OPEN = 1, REQ_SAVE = 2;
+  static final int REQ_OPEN = 1, REQ_SAVE = 2, REQ_PDF = 3;
   /** Actions asked by the small window, which can't start them. */
   static final String EXTRA_DO = "do";
-  static final String DO_OPEN = "open", DO_SAVE = "save", DO_MINI = "mini";
+  static final String DO_OPEN = "open", DO_SAVE = "save", DO_MINI = "mini", DO_PDF = "pdf",
+    DO_FONT = "font";
 
   EditorPanel _panel;
   /** Waiting for the user to allow the small window. */
@@ -78,6 +79,8 @@ public final class EditorActivity extends Activity implements EditorPanel.Host
     if (DO_OPEN.equals(d)) open_file();
     else if (DO_SAVE.equals(d)) save_file_as(_panel.file_name());
     else if (DO_MINI.equals(d)) toggle_mini();
+    else if (DO_PDF.equals(d)) save_pdf_as(_panel.pdf_name());
+    else if (DO_FONT.equals(d)) import_font();
   }
 
   void open(Uri uri, int flags)
@@ -126,6 +129,8 @@ public final class EditorActivity extends Activity implements EditorPanel.Host
       return;
     if (req == REQ_OPEN)
       open(data.getData(), data.getFlags());
+    else if (req == REQ_PDF)
+      _panel.save_pdf(data.getData());
     else if (req == REQ_SAVE)
     {
       persist(data.getData(), data.getFlags());
@@ -199,6 +204,25 @@ public final class EditorActivity extends Activity implements EditorPanel.Host
     i.setType(name.endsWith(".txt") ? "text/plain" : "application/octet-stream");
     i.putExtra(Intent.EXTRA_TITLE, name);
     start(i, REQ_SAVE);
+  }
+
+  public void save_pdf_as(String name)
+  {
+    Intent i = new Intent(Intent.ACTION_CREATE_DOCUMENT);
+    i.addCategory(Intent.CATEGORY_OPENABLE);
+    i.setType("application/pdf");
+    i.putExtra(Intent.EXTRA_TITLE, name);
+    start(i, REQ_PDF);
+  }
+
+  public void share_file(Uri uri, String type)
+  {
+    juloo.keyboard2.art.PictureTextView.share(this, uri, type);
+  }
+
+  public void import_font()
+  {
+    startActivity(new Intent(this, juloo.keyboard2.art.FontImportActivity.class));
   }
 
   private void start(Intent i, int req)

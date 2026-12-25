@@ -105,7 +105,9 @@ final class TextPicture
   {
     File d = new File(ctx.getCacheDir(), "pictures");
     d.mkdirs();
-    File[] old = d.listFiles();
+    File[] old = d.listFiles(new java.io.FileFilter() {
+      public boolean accept(File f) { return f.isFile(); }
+    });
     if (old != null && old.length > 20)
     {
       Arrays.sort(old); // By date

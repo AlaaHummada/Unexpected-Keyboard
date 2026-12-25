@@ -323,11 +323,11 @@ public final class PictureTextView extends LinearLayout
     return t;
   }
 
-  /** Send a picture with the app that the user chooses. */
-  public static void share(Context ctx, android.net.Uri uri)
+  /** Send a file with the app that the user chooses. */
+  public static void share(Context ctx, android.net.Uri uri, String type)
   {
     Intent i = new Intent(Intent.ACTION_SEND);
-    i.setType("image/png");
+    i.setType(type);
     i.putExtra(Intent.EXTRA_STREAM, uri);
     i.setClipData(android.content.ClipData.newRawUri(null, uri));
     i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);

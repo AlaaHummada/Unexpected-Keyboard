@@ -347,6 +347,15 @@ public final class MiniEditor extends Dialog implements EditorPanel.Host
   public void open_file() { leave(EditorActivity.DO_OPEN); }
   public void save_file_as(String _name) { leave(EditorActivity.DO_SAVE); }
 
+  public void save_pdf_as(String _name) { leave(EditorActivity.DO_PDF); }
+  public void import_font() { leave(EditorActivity.DO_FONT); }
+
+  public void share_file(android.net.Uri uri, String type)
+  {
+    set_focusable(false);
+    juloo.keyboard2.art.PictureTextView.share(_app, uri, type);
+  }
+
   private void leave(String action)
   {
     dismiss();

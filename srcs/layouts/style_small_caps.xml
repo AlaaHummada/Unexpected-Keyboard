@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Small capitals, Shift gives normal capitals. Same keys as latn_qwerty_en_tr. -->
+<!-- Small capitals, Shift gives normal capitals. Same keys as latn_qwerty_en_tr, without the Turkish letters. -->
 <keyboard name="Small Caps Aʙᴄ" script="latin" locale_extra_keys="false">
   <modmap>
     <shift a="ᴀ" b="A"/>
@@ -28,13 +28,6 @@
     <shift a="x" b="X"/>
     <shift a="ʏ" b="Y"/>
     <shift a="ᴢ" b="Z"/>
-    <shift a="ᴜ̈" b="Ü"/>
-    <shift a="ᴏ̈" b="Ö"/>
-    <shift a="ɢ̆" b="Ğ"/>
-    <shift a="ꜱ̧" b="Ş"/>
-    <shift a="ᴄ̧" b="Ç"/>
-    <shift a="ᴀ̂" b="Â"/>
-    <shift a="ı" b="I"/>
   </modmap>
   <row>
     <key c="ǫ" ne="1" se="loc esc"/>
@@ -43,17 +36,17 @@
     <key c="ʀ" ne="4" sw="$"/>
     <key c="ᴛ" ne="5" sw="%"/>
     <key c="ʏ" ne="6" sw="^"/>
-    <key c="ᴜ" n="ᴜ̈" ne="7" sw="&amp;"/>
-    <key c="ɪ" n="ı" ne="İ" nw="8" sw="*"/>
-    <key c="ᴏ" n="ᴏ̈" ne="9" sw="(" se=")"/>
+    <key c="ᴜ" ne="7" sw="&amp;"/>
+    <key c="ɪ" nw="8" sw="*"/>
+    <key c="ᴏ" ne="9" sw="(" se=")"/>
     <key c="ᴘ" ne="0"/>
   </row>
   <row>
-    <key shift="0.5" c="ᴀ" n="ᴀ̂" nw="loc tab" ne="`"/>
-    <key c="ꜱ" n="ꜱ̧"/>
+    <key shift="0.5" c="ᴀ" nw="loc tab" ne="`"/>
+    <key c="ꜱ"/>
     <key c="ᴅ"/>
     <key c="ꜰ"/>
-    <key c="ɢ" n="ɢ̆" ne="-" sw="_"/>
+    <key c="ɢ" ne="-" sw="_"/>
     <key c="ʜ" ne="=" sw="+"/>
     <key c="ᴊ" sw="{" se="}"/>
     <key c="ᴋ" sw="[" se="]"/>
@@ -63,7 +56,7 @@
     <key role="action" c="shift" n="loc capslock"/>
     <key c="ᴢ"/>
     <key c="x"/>
-    <key c="ᴄ" n="ᴄ̧" ne="&lt;" sw="."/>
+    <key c="ᴄ" ne="&lt;" sw="."/>
     <key c="ᴠ" ne="&gt;" sw=","/>
     <key c="ʙ" ne="\?" sw="/"/>
     <key c="ɴ" ne=":" sw=";"/>

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- German Fraktur letters, with the long s. Same keys as latn_qwerty_en_tr. -->
+<!-- German Fraktur letters, with the long s. Same keys as latn_qwerty_en_tr, without the Turkish letters. -->
 <keyboard name="Fraktur 𝔄𝔟𝔠" script="latin" locale_extra_keys="false">
   <modmap>
     <shift a="𝔞" b="𝔄"/>
@@ -28,13 +28,6 @@
     <shift a="𝔵" b="𝔛"/>
     <shift a="𝔶" b="𝔜"/>
     <shift a="𝔷" b="ℨ"/>
-    <shift a="𝔲̈" b="𝔘̈"/>
-    <shift a="𝔬̈" b="𝔒̈"/>
-    <shift a="𝔤̆" b="𝔊̆"/>
-    <shift a="𝔰̧" b="𝔖̧"/>
-    <shift a="𝔠̧" b="ℭ̧"/>
-    <shift a="𝔞̂" b="𝔄̂"/>
-    <shift a="ı" b="ℑ"/>
   </modmap>
   <row>
     <key c="𝔮" ne="1" se="loc esc"/>
@@ -43,17 +36,17 @@
     <key c="𝔯" ne="4" sw="$"/>
     <key c="𝔱" ne="5" sw="%"/>
     <key c="𝔶" ne="6" sw="^"/>
-    <key c="𝔲" n="𝔲̈" ne="7" sw="&amp;"/>
-    <key c="𝔦" n="ı" ne="ℑ̇" nw="8" sw="*"/>
-    <key c="𝔬" n="𝔬̈" ne="9" sw="(" se=")"/>
+    <key c="𝔲" ne="7" sw="&amp;"/>
+    <key c="𝔦" nw="8" sw="*"/>
+    <key c="𝔬" ne="9" sw="(" se=")"/>
     <key c="𝔭" ne="0"/>
   </row>
   <row>
-    <key shift="0.5" c="𝔞" n="𝔞̂" nw="loc tab" ne="`"/>
-    <key c="𝔰" n="𝔰̧" ne="ſ" se="ß"/>
+    <key shift="0.5" c="𝔞" nw="loc tab" ne="`"/>
+    <key c="𝔰" ne="ſ" se="ß"/>
     <key c="𝔡"/>
     <key c="𝔣"/>
-    <key c="𝔤" n="𝔤̆" ne="-" sw="_"/>
+    <key c="𝔤" ne="-" sw="_"/>
     <key c="𝔥" ne="=" sw="+"/>
     <key c="𝔧" sw="{" se="}"/>
     <key c="𝔨" sw="[" se="]"/>
@@ -63,7 +56,7 @@
     <key role="action" c="shift" n="loc capslock"/>
     <key c="𝔷"/>
     <key c="𝔵"/>
-    <key c="𝔠" n="𝔠̧" ne="&lt;" sw="."/>
+    <key c="𝔠" ne="&lt;" sw="."/>
     <key c="𝔳" ne="&gt;" sw=","/>
     <key c="𝔟" ne="\?" sw="/"/>
     <key c="𝔫" ne=":" sw=";"/>

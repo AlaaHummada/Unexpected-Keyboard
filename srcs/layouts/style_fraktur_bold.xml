@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Bold blackletter, with the long s. Same keys as latn_qwerty_en_tr. -->
+<!-- Bold blackletter, with the long s. Same keys as latn_qwerty_en_tr, without the Turkish letters. -->
 <keyboard name="Gothic Bold 𝕬𝖇𝖈" script="latin" locale_extra_keys="false">
   <modmap>
     <shift a="𝖆" b="𝕬"/>
@@ -28,13 +28,6 @@
     <shift a="𝖝" b="𝖃"/>
     <shift a="𝖞" b="𝖄"/>
     <shift a="𝖟" b="𝖅"/>
-    <shift a="𝖚̈" b="𝖀̈"/>
-    <shift a="𝖔̈" b="𝕺̈"/>
-    <shift a="𝖌̆" b="𝕲̆"/>
-    <shift a="𝖘̧" b="𝕾̧"/>
-    <shift a="𝖈̧" b="𝕮̧"/>
-    <shift a="𝖆̂" b="𝕬̂"/>
-    <shift a="ı" b="𝕴"/>
   </modmap>
   <row>
     <key c="𝖖" ne="1" se="loc esc"/>
@@ -43,17 +36,17 @@
     <key c="𝖗" ne="4" sw="$"/>
     <key c="𝖙" ne="5" sw="%"/>
     <key c="𝖞" ne="6" sw="^"/>
-    <key c="𝖚" n="𝖚̈" ne="7" sw="&amp;"/>
-    <key c="𝖎" n="ı" ne="𝕴̇" nw="8" sw="*"/>
-    <key c="𝖔" n="𝖔̈" ne="9" sw="(" se=")"/>
+    <key c="𝖚" ne="7" sw="&amp;"/>
+    <key c="𝖎" nw="8" sw="*"/>
+    <key c="𝖔" ne="9" sw="(" se=")"/>
     <key c="𝖕" ne="0"/>
   </row>
   <row>
-    <key shift="0.5" c="𝖆" n="𝖆̂" nw="loc tab" ne="`"/>
-    <key c="𝖘" n="𝖘̧" ne="ſ" se="ß"/>
+    <key shift="0.5" c="𝖆" nw="loc tab" ne="`"/>
+    <key c="𝖘" ne="ſ" se="ß"/>
     <key c="𝖉"/>
     <key c="𝖋"/>
-    <key c="𝖌" n="𝖌̆" ne="-" sw="_"/>
+    <key c="𝖌" ne="-" sw="_"/>
     <key c="𝖍" ne="=" sw="+"/>
     <key c="𝖏" sw="{" se="}"/>
     <key c="𝖐" sw="[" se="]"/>
@@ -63,7 +56,7 @@
     <key role="action" c="shift" n="loc capslock"/>
     <key c="𝖟"/>
     <key c="𝖝"/>
-    <key c="𝖈" n="𝖈̧" ne="&lt;" sw="."/>
+    <key c="𝖈" ne="&lt;" sw="."/>
     <key c="𝖛" ne="&gt;" sw=","/>
     <key c="𝖇" ne="\?" sw="/"/>
     <key c="𝖓" ne=":" sw=";"/>

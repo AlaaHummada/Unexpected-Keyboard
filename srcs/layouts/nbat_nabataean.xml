@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Nabataean, the ancestor of the Arabic alphabet, placed like the Arabic keyboard. Final forms and numbers are on the top swipes. -->
+<keyboard name="Nabataean 𐢁𐢃𐢄" script="nabataean" locale_extra_keys="false">
+  <row>
+    <key width="1.25" c="𐢙" n="𐢧" ne="1" indication="ṣ ص"/>
+    <key width="1.25" c="𐢚" n="𐢨" ne="2" indication="q ق"/>
+    <key width="1.25" c="𐢘" n="𐢩" ne="3" indication="p ف"/>
+    <key width="1.25" c="𐢗" n="𐢪" ne="4" indication="ʿ ع"/>
+    <key width="1.25" c="𐢇" n="𐢆" ne="5" indication="h ه"/>
+    <key width="1.25" c="𐢊" n="𐢭" ne="6" indication="ḥ ح"/>
+    <key width="1.25" c="𐢄" n="𐢬" ne="7" indication="g ج"/>
+    <key width="1.25" c="𐢅" n="𐢮" ne="8" indication="d د"/>
+  </row>
+  <row>
+    <key width="1.25" c="𐢝" n="𐢜" ne="9" indication="š ش"/>
+    <key width="1.25" c="𐢍" n="𐢌" ne="0" indication="y ي"/>
+    <key width="1.25" c="𐢃" n="𐢂" indication="b ب"/>
+    <key width="1.25" c="𐢑" n="𐢐" indication="l ل"/>
+    <key width="1.25" c="𐢁" n="𐢀" indication="ʾ ا"/>
+    <key width="1.25" c="𐢞" indication="t ت"/>
+    <key width="1.25" c="𐢕" n="𐢔" indication="n ن"/>
+    <key width="1.25" c="𐢓" n="𐢒" indication="m م"/>
+  </row>
+  <row>
+    <key width="1.333" c="𐢏" nw="." n="𐢎" ne="," indication="k ك"/>
+    <key width="1.333" c="𐢋" nw="\?" ne="!" indication="ṭ ط"/>
+    <key width="1.333" c="𐢛" nw=":" n="𐢯" ne="-" indication="r ر"/>
+    <key width="1.333" c="𐢈" nw="(" ne=")" indication="w و"/>
+    <key width="1.333" c="𐢉" nw="'" ne="&quot;" indication="z ز"/>
+    <key width="1.333" c="𐢖" nw="/" ne=";" indication="s س"/>
+    <key width="2.002" role="action" c="backspace" n="delete"/>
+  </row>
+</keyboard>

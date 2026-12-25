@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Egyptian hieroglyphs. The letter keys are the Egyptian alphabet, placed like QWERTY, with common signs on the top swipes. The top row has famous word signs. Numbers from 1 to a million are on the bottom-left swipes of the last row. -->
+<keyboard name="Hieroglyphs 𓀀𓂀𓋹" script="egyptian" locale_extra_keys="false">
+  <row>
+    <key c="𓋹" nw="𓏭" n="𓏤" ne="𓏥" indication="life"/>
+    <key c="𓇳" nw="𓇯" n="𓇹" ne="𓇼" indication="sun"/>
+    <key c="𓂀" n="𓁹" ne="𓁿" indication="eye of Horus"/>
+    <key c="𓆣" n="𓆤" indication="scarab"/>
+    <key c="𓄤" n="𓄟" indication="beautiful"/>
+    <key c="𓊹" n="𓁨" ne="𓊸" indication="god"/>
+    <key c="𓀀" nw="𓀁" n="𓁐" ne="𓀭" indication="man"/>
+    <key c="𓅃" n="𓅜" ne="𓅽" indication="Horus"/>
+    <key c="𓍷" n="𓍸" ne="𓍹" indication="name"/>
+    <key c="𓊽" n="𓌀" ne="𓊵" indication="stable"/>
+  </row>
+  <row>
+    <key c="𓈎" indication="q"/>
+    <key c="𓅱" n="𓏲" indication="w"/>
+    <key c="𓂝" n="𓉻" indication="ꜥ"/>
+    <key c="𓂋" n="𓁷" indication="r"/>
+    <key c="𓏏" n="𓇾" ne="𓇿" indication="t"/>
+    <key c="𓇋𓇋" indication="y"/>
+    <key c="𓏲" n="𓇓" ne="𓆤" indication="u"/>
+    <key c="𓇋" n="𓏎" indication="i"/>
+    <key c="𓍯" n="𓆼" ne="𓎟" indication="wꜣ"/>
+    <key c="𓊪" n="𓉐" ne="𓅯" indication="p"/>
+  </row>
+  <row>
+    <key width="1.111" c="𓄿" indication="ꜣ a"/>
+    <key width="1.111" c="𓋴" nw="𓍉" n="𓊃" ne="𓅭" indication="s"/>
+    <key width="1.111" c="𓂧" n="𓏙" indication="d"/>
+    <key width="1.111" c="𓆑" indication="f"/>
+    <key width="1.111" c="𓎼" n="𓅠" indication="g"/>
+    <key width="1.111" c="𓉔" indication="h"/>
+    <key width="1.111" c="𓆓" n="𓉺" indication="ḏ j"/>
+    <key width="1.111" c="𓎡" n="𓂓" indication="k"/>
+    <key width="1.112" c="𓃭" n="𓃠" ne="𓃥" indication="l"/>
+  </row>
+  <row>
+    <key width="1.111" c="𓊃" sw="𓏤" indication="z"/>
+    <key width="1.111" c="𓍿" sw="𓎆" se="." indication="ṯ"/>
+    <key width="1.111" c="𓈙" n="𓆷" sw="𓍢" se="," indication="š"/>
+    <key width="1.111" c="𓐍" n="𓄡" sw="𓆼" indication="ḫ"/>
+    <key width="1.111" c="𓎛" n="𓊵" sw="𓂭" indication="ḥ"/>
+    <key width="1.111" c="𓃀" n="𓅡" sw="𓆐" indication="b"/>
+    <key width="1.111" c="𓈖" n="𓋔" ne="𓈗" sw="𓁨" indication="n"/>
+    <key width="1.111" c="𓅓" nw="𓏠" n="𓐝" ne="𓌸" indication="m"/>
+    <key width="1.112" role="action" c="backspace" n="delete"/>
+  </row>
+</keyboard>

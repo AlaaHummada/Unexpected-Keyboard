@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Gothic alphabet of the Wulfila Bible, placed like QWERTY. -->
+<keyboard name="Gothic (Wulfila) 𐌰𐌱𐌲" script="gothic" locale_extra_keys="false">
+  <row>
+    <key c="𐌵" ne="1" indication="q"/>
+    <key c="𐍅" ne="2" indication="w"/>
+    <key c="𐌴" ne="3" indication="e"/>
+    <key c="𐍂" ne="4" indication="r"/>
+    <key c="𐍄" ne="5" indication="t"/>
+    <key c="𐌸" ne="6" indication="þ"/>
+    <key c="𐌿" ne="7" indication="u"/>
+    <key c="𐌹" ne="8" indication="i"/>
+    <key c="𐍉" ne="9" indication="o"/>
+    <key c="𐍀" ne="0" indication="p"/>
+  </row>
+  <row>
+    <key width="1.111" c="𐌰" indication="a"/>
+    <key width="1.111" c="𐍃" indication="s"/>
+    <key width="1.111" c="𐌳" indication="d"/>
+    <key width="1.111" c="𐍆" indication="f"/>
+    <key width="1.111" c="𐌲" indication="g"/>
+    <key width="1.111" c="𐌷" indication="h"/>
+    <key width="1.111" c="𐌾" indication="j"/>
+    <key width="1.111" c="𐌺" indication="k"/>
+    <key width="1.112" c="𐌻" indication="l"/>
+  </row>
+  <row>
+    <key width="1.176" c="𐌶" nw="." ne="," indication="z"/>
+    <key width="1.176" c="𐍇" nw="\?" ne="!" indication="x"/>
+    <key width="1.176" c="𐍈" nw=":" ne="-" indication="ƕ"/>
+    <key width="1.176" c="𐌱" nw="(" ne=")" indication="b"/>
+    <key width="1.176" c="𐌽" nw="'" ne="&quot;" indication="n"/>
+    <key width="1.176" c="𐌼" nw="/" ne=";" indication="m"/>
+    <key width="1.176" c="𐍁" n="𐍊" indication="90"/>
+    <key width="1.768" role="action" c="backspace" n="delete"/>
+  </row>
+</keyboard>

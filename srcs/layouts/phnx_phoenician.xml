@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Phoenician, placed like the Arabic keyboard. The word separator and the Phoenician numbers are on the top swipes. -->
+<keyboard name="Phoenician 𐤀𐤁𐤂" script="phoenician" locale_extra_keys="false">
+  <row>
+    <key width="1.25" c="𐤑" n="𐤖" ne="1" indication="ṣ ص"/>
+    <key width="1.25" c="𐤒" n="𐤚" ne="2" indication="q ق"/>
+    <key width="1.25" c="𐤐" n="𐤛" ne="3" indication="p ف"/>
+    <key width="1.25" c="𐤏" n="𐤗" ne="4" indication="ʿ ع"/>
+    <key width="1.25" c="𐤄" n="𐤘" ne="5" indication="h ه"/>
+    <key width="1.25" c="𐤇" n="𐤙" ne="6" indication="ḥ ح"/>
+    <key width="1.25" c="𐤂" ne="7" indication="g ج"/>
+    <key width="1.25" c="𐤃" ne="8" indication="d د"/>
+  </row>
+  <row>
+    <key width="1.25" c="𐤔" n="𐤟" ne="9" indication="š ش"/>
+    <key width="1.25" c="𐤉" ne="0" indication="y ي"/>
+    <key width="1.25" c="𐤁" indication="b ب"/>
+    <key width="1.25" c="𐤋" indication="l ل"/>
+    <key width="1.25" c="𐤀" indication="ʾ ا"/>
+    <key width="1.25" c="𐤕" indication="t ت"/>
+    <key width="1.25" c="𐤍" indication="n ن"/>
+    <key width="1.25" c="𐤌" indication="m م"/>
+  </row>
+  <row>
+    <key width="1.333" c="𐤊" nw="." ne="," indication="k ك"/>
+    <key width="1.333" c="𐤈" nw="\?" ne="!" indication="ṭ ط"/>
+    <key width="1.333" c="𐤓" nw=":" ne="-" indication="r ر"/>
+    <key width="1.333" c="𐤅" nw="(" ne=")" indication="w و"/>
+    <key width="1.333" c="𐤆" nw="'" ne="&quot;" indication="z ز"/>
+    <key width="1.333" c="𐤎" nw="/" ne=";" indication="s س"/>
+    <key width="2.002" role="action" c="backspace" n="delete"/>
+  </row>
+</keyboard>

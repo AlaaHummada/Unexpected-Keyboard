@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- German Fraktur letters, with the long s. Same keys as latn_qwerty_en_tr. -->
+<keyboard name="Fraktur 𝔄𝔟𝔠" script="latin" locale_extra_keys="false">
+  <modmap>
+    <shift a="𝔞" b="𝔄"/>
+    <shift a="𝔟" b="𝔅"/>
+    <shift a="𝔠" b="ℭ"/>
+    <shift a="𝔡" b="𝔇"/>
+    <shift a="𝔢" b="𝔈"/>
+    <shift a="𝔣" b="𝔉"/>
+    <shift a="𝔤" b="𝔊"/>
+    <shift a="𝔥" b="ℌ"/>
+    <shift a="𝔦" b="ℑ"/>
+    <shift a="𝔧" b="𝔍"/>
+    <shift a="𝔨" b="𝔎"/>
+    <shift a="𝔩" b="𝔏"/>
+    <shift a="𝔪" b="𝔐"/>
+    <shift a="𝔫" b="𝔑"/>
+    <shift a="𝔬" b="𝔒"/>
+    <shift a="𝔭" b="𝔓"/>
+    <shift a="𝔮" b="𝔔"/>
+    <shift a="𝔯" b="ℜ"/>
+    <shift a="𝔰" b="𝔖"/>
+    <shift a="𝔱" b="𝔗"/>
+    <shift a="𝔲" b="𝔘"/>
+    <shift a="𝔳" b="𝔙"/>
+    <shift a="𝔴" b="𝔚"/>
+    <shift a="𝔵" b="𝔛"/>
+    <shift a="𝔶" b="𝔜"/>
+    <shift a="𝔷" b="ℨ"/>
+    <shift a="𝔲̈" b="𝔘̈"/>
+    <shift a="𝔬̈" b="𝔒̈"/>
+    <shift a="𝔤̆" b="𝔊̆"/>
+    <shift a="𝔰̧" b="𝔖̧"/>
+    <shift a="𝔠̧" b="ℭ̧"/>
+    <shift a="𝔞̂" b="𝔄̂"/>
+    <shift a="ı" b="ℑ"/>
+  </modmap>
+  <row>
+    <key c="𝔮" ne="1" se="loc esc"/>
+    <key c="𝔴" nw="~" ne="2" sw="\@"/>
+    <key c="𝔢" nw="!" ne="3" sw="\#"/>
+    <key c="𝔯" ne="4" sw="$"/>
+    <key c="𝔱" ne="5" sw="%"/>
+    <key c="𝔶" ne="6" sw="^"/>
+    <key c="𝔲" n="𝔲̈" ne="7" sw="&amp;"/>
+    <key c="𝔦" n="ı" ne="ℑ̇" nw="8" sw="*"/>
+    <key c="𝔬" n="𝔬̈" ne="9" sw="(" se=")"/>
+    <key c="𝔭" ne="0"/>
+  </row>
+  <row>
+    <key shift="0.5" c="𝔞" n="𝔞̂" nw="loc tab" ne="`"/>
+    <key c="𝔰" n="𝔰̧" ne="ſ" se="ß"/>
+    <key c="𝔡"/>
+    <key c="𝔣"/>
+    <key c="𝔤" n="𝔤̆" ne="-" sw="_"/>
+    <key c="𝔥" ne="=" sw="+"/>
+    <key c="𝔧" sw="{" se="}"/>
+    <key c="𝔨" sw="[" se="]"/>
+    <key c="𝔩" ne="|" sw="\\"/>
+  </row>
+  <row>
+    <key role="action" c="shift" n="loc capslock"/>
+    <key c="𝔷"/>
+    <key c="𝔵"/>
+    <key c="𝔠" n="𝔠̧" ne="&lt;" sw="."/>
+    <key c="𝔳" ne="&gt;" sw=","/>
+    <key c="𝔟" ne="\?" sw="/"/>
+    <key c="𝔫" ne=":" sw=";"/>
+    <key c="𝔪" ne="&quot;" sw="'"/>
+    <key role="action" c="shift"/>
+    <key role="action" c="backspace" n="delete"/>
+  </row>
+</keyboard>

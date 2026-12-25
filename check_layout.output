@@ -5,6 +5,7 @@ arab_pc_ckb: Layout includes some ASCII punctuation but not all, missing: ", %, 
 arab_pc_ckb_fa: Layout includes some ASCII punctuation but not all, missing: ", #, $, %, &, ', ,, /, ;, ?, @, \, ^, `, |, ~
 arab_pc_hindu: Layout includes some ASCII punctuation but not all, missing: !, ', +, ;, ?, \, |
 arab_pc_ir: Layout includes some ASCII punctuation but not all, missing: ", %, ', ,, /, ;, <, =, >, ?, [, \, ], `, {, |, }
+armi_aramaic: Layout includes some ASCII punctuation but not all, missing: #, $, %, &, *, +, <, =, >, @, [, \, ], ^, _, `, {, |, }, ~
 armn_cpbsmo: Layout includes some ASCII punctuation but not all, missing: !, ", #, $, %, &, ', *, +, <, =, >, ?, @, [, ], ^, `, {, }, ~
 armn_kvertc: Layout includes some ASCII punctuation but not all, missing: !, ", #, $, %, &, ', *, +, <, =, >, ?, @, [, ], ^, `, {, }, ~
 beng_assamese: Layout includes some ASCII punctuation but not all, missing: #, $, %, &, ', *, +, -, /, :, ;, <, =, >, ?, [, \, ], ^, _, `, {, |, }, ~
@@ -18,8 +19,13 @@ cyrl_yawerty: Layout includes some ASCII punctuation but not all, missing: #, $,
 cyrl_yxukeng_os: Layout includes some ASCII punctuation but not all, missing: ", #, $, &, ', @, [, ], ~
 deva_alt: Layout includes some ASCII punctuation but not all, missing: #, $, %, &, ', (, ), *, +, ., /, :, <, =, >, [, \, ], ^, _, `, {, |, }, ~
 deva_inscript: Layout includes some ASCII punctuation but not all, missing: ", $, ', ^, _, `, |
+egyp_hieroglyphs: Duplicate keys: 𓁨, 𓆤, 𓆼, 𓊃, 𓊵, 𓏤, 𓏲
+egyp_hieroglyphs: Layout includes some ASCII punctuation but not all, missing: !, ", #, $, %, &, ', (, ), *, +, -, /, :, ;, <, =, >, ?, @, [, \, ], ^, _, `, {, |, }, ~
+goth_gothic: Layout includes some ASCII punctuation but not all, missing: #, $, %, &, *, +, <, =, >, @, [, \, ], ^, _, `, {, |, }, ~
 hebr_1_il: Layout includes some ASCII punctuation but not all, missing: (, ), <, >, [, ], {, }
 hebr_2_il: Layout includes some ASCII punctuation but not all, missing: (, ), <, >, [, ], {, }
+hebr_biblical: Layout includes some ASCII punctuation but not all, missing: ", #, $, %, &, *, +, /, ;, <, =, >, @, [, \, ], ^, _, `, {, |, }, ~
+ital_etruscan: Layout includes some ASCII punctuation but not all, missing: #, $, %, &, *, +, <, =, >, @, [, \, ], ^, _, `, {, |, }, ~
 kann_kannada: Layout includes some ASCII punctuation but not all, missing: #, $, %, (, ), *, +, /, <, =, >, [, \, ], ^, `, {, |, }, ~
 latin_kbdtuf_tr: Layout includes some ASCII punctuation but not all, missing: $
 latin_kbdtuf_tr: These keys are now added automatically, unexpected: f11_placeholder, f12_placeholder
@@ -31,4 +37,24 @@ latn_qwerty_en_tr: Duplicate keys: shift
 latn_qwertz_cz_multifunctional: Layout includes some ASCII punctuation but not all, missing: `
 latn_qwertz_sk: Layout includes some ASCII punctuation but not all, missing: `
 latn_qzerty_it: Layout includes some ASCII punctuation but not all, missing: #, $, \, `, ~
+narb_north_arabian: Layout includes some ASCII punctuation but not all, missing: #, $, %, &, *, +, <, =, >, @, [, \, ], ^, _, `, {, |, }, ~
+nbat_nabataean: Layout includes some ASCII punctuation but not all, missing: #, $, %, &, *, +, <, =, >, @, [, \, ], ^, _, `, {, |, }, ~
+ogam_ogham: Layout includes some ASCII punctuation but not all, missing: !, ", #, $, %, &, ', (, ), *, +, -, /, :, ;, <, =, >, ?, @, [, \, ], ^, _, `, {, |, }, ~
+orkh_old_turkic: Layout includes some ASCII punctuation but not all, missing: !, ", #, $, %, &, ', (, ), *, +, /, ;, <, =, >, @, [, \, ], ^, _, `, {, |, }, ~
+phnx_phoenician: Layout includes some ASCII punctuation but not all, missing: #, $, %, &, *, +, <, =, >, @, [, \, ], ^, _, `, {, |, }, ~
+runr_runes: Layout includes some ASCII punctuation but not all, missing: !, ", #, $, %, &, ', (, ), *, +, -, /, :, ;, <, =, >, ?, @, [, \, ], ^, _, `, {, |, }, ~
+sarb_musnad: Layout includes some ASCII punctuation but not all, missing: #, $, %, &, *, +, <, =, >, @, [, \, ], ^, _, `, {, |, }, ~
+style_double: Duplicate keys: shift
+style_fraktur: Duplicate keys: shift
+style_fraktur_bold: Duplicate keys: shift
+style_roman_bold: Duplicate keys: shift
+style_roman_bold_italic: Duplicate keys: shift
+style_roman_italic: Duplicate keys: shift
+style_script: Duplicate keys: shift
+style_script_bold: Duplicate keys: shift
+style_small_caps: Duplicate keys: shift
+style_typewriter: Duplicate keys: shift
+syrc_syriac: Layout includes some ASCII punctuation but not all, missing: #, $, %, &, *, +, ,, ;, <, =, >, ?, @, [, \, ], ^, _, `, {, |, }, ~
+ugar_ugaritic: Layout includes some ASCII punctuation but not all, missing: #, $, %, &, *, +, /, ;, <, =, >, @, [, \, ], ^, _, `, {, |, }, ~
 urdu_phonetic_ur: Layout includes some ASCII punctuation but not all, missing: <, >, ?, `, |, ~
+xsux_cuneiform: Duplicate keys: 𒀭, 𒌋

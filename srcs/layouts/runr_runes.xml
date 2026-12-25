@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Germanic runes, placed like QWERTY. The keys are the Elder Futhark, the swipes have the Anglo-Saxon, Viking and medieval variants. -->
+<keyboard name="Germanic Runes ᚠᚢᚦᚨᚱᚲ" script="runic" locale_extra_keys="false">
+  <row>
+    <key c="ᚹ" n="ᚥ" ne="1" indication="w"/>
+    <key c="ᛖ" n="ᛂ" ne="2" sw="ᛶ" indication="e"/>
+    <key c="ᚱ" ne="3" indication="r"/>
+    <key c="ᛏ" n="ᛐ" ne="4" indication="t"/>
+    <key c="ᚦ" n="ᚧ" ne="5" indication="þ"/>
+    <key c="ᚣ" nw="ᛨ" n="ᚤ" ne="6" sw="ᛦ" se="ᛧ" indication="y"/>
+    <key c="ᚢ" n="ᚡ" ne="7" indication="u"/>
+    <key c="ᛁ" n="ᛇ" ne="8" sw="ᛵ" indication="i"/>
+    <key c="ᛟ" nw="ᚮ" n="ᚩ" ne="9" w="ᚯ" e="ᚰ" sw="ᚬ" se="ᚭ" indication="o"/>
+    <key c="ᛈ" n="ᛔ" ne="0" sw="ᛕ" indication="p"/>
+  </row>
+  <row>
+    <key c="ᚨ" nw="ᛆ" n="ᚫ" w="ᛷ" e="ᛸ" sw="ᚪ" se="ᛅ" indication="a"/>
+    <key c="ᛊ" nw="ᛥ" n="ᛋ" sw="ᛌ" se="ᛲ" indication="s"/>
+    <key c="ᛞ" n="ᛑ" indication="d"/>
+    <key c="ᚠ" indication="f"/>
+    <key c="ᚷ" n="ᚵ" sw="ᚸ" indication="g"/>
+    <key c="ᚺ" n="ᚻ" sw="ᚼ" se="ᚽ" indication="h"/>
+    <key c="ᛃ" n="ᛄ" sw="ᛡ" indication="j"/>
+    <key c="ᚲ" nw="ᛤ" n="ᚴ" w="ᛱ" e="ᛍ" sw="ᚳ" se="ᛣ" indication="k"/>
+    <key c="ᛚ" n="ᛛ" indication="l"/>
+    <key c="ᛴ" n="ᛳ" indication="os"/>
+  </row>
+  <row>
+    <key width="1.176" c="ᛉ" n="ᛎ" sw="ᛪ" indication="z"/>
+    <key width="1.176" c="ᛜ" n="ᛝ" sw="ᚶ" indication="ŋ"/>
+    <key width="1.176" c="ᛠ" n="ᛢ" sw="ᛩ" indication="ea"/>
+    <key width="1.176" c="ᛒ" n="ᛓ" indication="b"/>
+    <key width="1.176" c="ᚾ" n="ᚿ" sw="ᛀ" indication="n"/>
+    <key width="1.176" c="ᛗ" n="ᛘ" sw="ᛙ" indication="m"/>
+    <key width="1.176" c="᛫" nw="." n="᛬" ne="᛭" w="," sw="ᛮ" s="ᛯ" se="ᛰ"/>
+    <key width="1.768" role="action" c="backspace" n="delete"/>
+  </row>
+</keyboard>

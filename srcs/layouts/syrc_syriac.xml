@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Syriac (Christian Aramaic), placed like the Arabic keyboard. Vowels are on the second row: above on the top swipe, below on the bottom-left swipe. -->
+<keyboard name="Syriac Aramaic ܐܒܓ" script="syriac" locale_extra_keys="false">
+  <row>
+    <key width="1.25" c="ܨ" n="܀" ne="1" indication="ṣ ص"/>
+    <key width="1.25" c="ܩ" n="܁" ne="2" indication="q ق"/>
+    <key width="1.25" c="ܦ" n="܂" ne="3" indication="p ف"/>
+    <key width="1.25" c="ܥ" n="܃" ne="4" indication="ʿ ع"/>
+    <key width="1.25" c="ܗ" n="܄" ne="5" indication="h ه"/>
+    <key width="1.25" c="ܚ" n="◌ܑ:'ܑ'" ne="6" indication="ḥ ح"/>
+    <key width="1.25" c="ܓ" n="ܔ" ne="7" indication="g ج"/>
+    <key width="1.25" c="ܕ" n="ܖ" ne="8" indication="d د"/>
+  </row>
+  <row>
+    <key width="1.25" c="ܫ" n="◌ܰ:'ܰ'" ne="9" sw="◌ܱ:'ܱ'" indication="š ش"/>
+    <key width="1.25" c="ܝ" n="◌ܺ:'ܺ'" ne="0" sw="◌ܻ:'ܻ'" indication="y ي"/>
+    <key width="1.25" c="ܒ" n="◌ܳ:'ܳ'" sw="◌ܴ:'ܴ'" indication="b ب"/>
+    <key width="1.25" c="ܠ" n="◌ܶ:'ܶ'" sw="◌ܷ:'ܷ'" indication="l ل"/>
+    <key width="1.25" c="ܐ" n="◌ܽ:'ܽ'" sw="◌ܾ:'ܾ'" indication="ʾ ا"/>
+    <key width="1.25" c="ܬ" n="◌ܲ:'ܲ'" sw="◌ܵ:'ܵ'" indication="t ت"/>
+    <key width="1.25" c="ܢ" n="◌ܸ:'ܸ'" sw="◌ܹ:'ܹ'" indication="n ن"/>
+    <key width="1.25" c="ܡ" n="◌ܼ:'ܼ'" sw="◌ܿ:'ܿ'" indication="m م"/>
+  </row>
+  <row>
+    <key width="1.333" c="ܟ" nw="." n="◌݁:'݁'" ne="،" sw="◌݂:'݂'" indication="k ك"/>
+    <key width="1.333" c="ܛ" nw="؟" n="◌݀:'݀'" ne="!" sw="◌݇:'݇'" indication="ṭ ط"/>
+    <key width="1.333" c="ܪ" nw=":" n="◌݅:'݅'" ne="-" sw="◌݆:'݆'" indication="r ر"/>
+    <key width="1.333" c="ܘ" nw="(" n="◌̈:'̈'" ne=")" indication="w و"/>
+    <key width="1.333" c="ܙ" nw="'" ne="&quot;" indication="z ز"/>
+    <key width="1.333" c="ܣ" nw="/" ne="؛" indication="s س"/>
+    <key width="2.002" role="action" c="backspace" n="delete"/>
+  </row>
+</keyboard>

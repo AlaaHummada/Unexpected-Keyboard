@@ -46,6 +46,15 @@
     <string name="pref_long_timeout_title">Long press timeout</string>
     <string name="pref_long_interval_title">Key repeat interval</string>
     <string name="pref_keyrepeat_enabled">Key repeat on long press</string>
+    <string name="layout_group_compact">Compact and extended</string>
+    <string name="layout_group_english">English and programming</string>
+    <string name="layout_group_style">Decorative letters</string>
+    <string name="layout_group_ancient">Ancient scripts</string>
+    <string name="layout_group_arabic">Arabic, Persian, Kurdish, Urdu</string>
+    <string name="layout_group_latin">Other languages in Latin letters</string>
+    <string name="layout_group_cyrillic">Cyrillic and Greek</string>
+    <string name="layout_group_indic">Indic scripts</string>
+    <string name="layout_group_other">Other scripts</string>
     <string name="pref_trackpad_ghost_title">Floating cursor on the trackpad</string>
     <string name="pref_trackpad_ghost_summary">While holding space, a shadow cursor follows your finger and the real one goes to the closest letter</string>
     <string name="pref_lock_double_tap_title">Double tap on shift for caps lock</string>

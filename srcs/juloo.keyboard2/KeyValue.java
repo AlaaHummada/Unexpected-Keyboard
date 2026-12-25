@@ -512,7 +512,22 @@ public final class KeyValue implements Comparable<KeyValue>
     if (str.length() == 1)
       return new KeyValue(str, Kind.Char, str.charAt(0), flags);
     else
-      return new KeyValue(str, Kind.String, 0, flags | FLAG_SMALLER_FONT);
+      return new KeyValue(str, Kind.String, 0,
+          is_single_letter(str) ? flags : flags | FLAG_SMALLER_FONT);
+  }
+
+  /** Whether [str] looks like a single letter although it's made of several
+      [char]: letters outside of the BMP (ancient scripts, mathematical
+      letters), possibly followed by combining marks. */
+  static boolean is_single_letter(String str)
+  {
+    if (str.length() < 2 || !Character.isHighSurrogate(str.charAt(0)))
+      return false;
+    int i = Character.charCount(str.codePointAt(0));
+    while (i < str.length()
+        && Character.getType(str.charAt(i)) == Character.NON_SPACING_MARK)
+      i++;
+    return i == str.length();
   }
 
   public static KeyValue makeMacro(String symbol, KeyValue[] keys, int flags)

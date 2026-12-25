@@ -22,7 +22,8 @@ import juloo.keyboard2.R;
 
 /** The text editor in a small window above other apps. It can be moved and
     resized, and the app behind can still be used: touching outside gives the
-    keyboard back to it. */
+    keyboard back to it. Dragged to the left or right edge of the screen, it
+    hides and leaves a small tab, see [EdgeTab]. */
 public final class MiniEditor extends Dialog implements EditorPanel.Host
 {
   static MiniEditor _shown = null;
@@ -31,6 +32,9 @@ public final class MiniEditor extends Dialog implements EditorPanel.Host
   final SharedPreferences _prefs;
   final Context _app;
   final int _min_w, _min_h;
+  /** Shown instead of the window when it's hidden, [null] otherwise. */
+  EdgeTab _tab = null;
+  View _root;
 
   static boolean allowed(Context ctx)
   {
@@ -48,7 +52,10 @@ public final class MiniEditor extends Dialog implements EditorPanel.Host
   {
     if (_shown != null)
     {
-      dismiss_shown();
+      if (_shown._tab != null)
+        _shown.unhide();
+      else
+        dismiss_shown();
       return;
     }
     boolean mini = ctx.getSharedPreferences("editor", Context.MODE_PRIVATE)
@@ -111,7 +118,8 @@ public final class MiniEditor extends Dialog implements EditorPanel.Host
     _panel = new EditorPanel(getContext(), true, this);
     _min_w = _panel._s.dp(260);
     _min_h = _panel._s.dp(180);
-    setContentView(build());
+    _root = build();
+    setContentView(_root);
     place();
   }
 
@@ -150,6 +158,8 @@ public final class MiniEditor extends Dialog implements EditorPanel.Host
     final boolean _resize;
     float _x, _y;
     int _a, _b;
+    /** Edge where the window will hide when released: -1 left, 1 right. */
+    int _edge = 0;
     Drag(boolean resize) { _resize = resize; }
 
     public boolean onTouch(View _v, MotionEvent ev)
@@ -168,16 +178,79 @@ public final class MiniEditor extends Dialog implements EditorPanel.Host
           if (_resize)
             set_geometry(p.x, p.y, a, b);
           else
+          {
             set_geometry(a, b, p.width, p.height);
+            // Slide the content past the edge
+            _root.setTranslationX(a - getWindow().getAttributes().x);
+            int edge = edge_at(_x, ev.getRawX(),
+                _app.getResources().getDisplayMetrics().widthPixels,
+                _panel._s.density);
+            if (edge != _edge)
+            {
+              _edge = edge;
+              _root.setAlpha(edge == 0 ? 1f : 0.5f);
+              if (edge != 0)
+                _root.performHapticFeedback(android.view.HapticFeedbackConstants.VIRTUAL_KEY);
+            }
+          }
           return true;
         case MotionEvent.ACTION_UP:
         case MotionEvent.ACTION_CANCEL:
+          int e = (ev.getActionMasked() == MotionEvent.ACTION_UP) ? _edge : 0;
+          _edge = 0;
+          _root.setTranslationX(0);
+          _root.setAlpha(1f);
           _prefs.edit().putInt("x", p.x).putInt("y", p.y).putInt("w", p.width)
             .putInt("h", p.height).apply();
+          if (e != 0)
+            hide_at(e, (int)ev.getRawY());
           return true;
       }
       return false;
     }
+  }
+
+  /** Edge reached by a finger that was dragged from [from] to [x]. */
+  static int edge_at(float from, float x, int screen_w, float density)
+  {
+    if (Math.abs(x - from) < 32 * density) // Not on purpose
+      return 0;
+    if (x < 28 * density && x < from) return -1;
+    if (x > screen_w - 28 * density && x > from) return 1;
+    return 0;
+  }
+
+  public void hide_to_edge()
+  {
+    WindowManager.LayoutParams p = getWindow().getAttributes();
+    hide_at(_prefs.getInt("tab_side", 1), p.y + _panel._s.dp(60));
+  }
+
+  /** Hide the window, leaving a tab on the left (-1) or right (1) edge. [y]
+      is the center of the tab. */
+  void hide_at(int side, int y)
+  {
+    if (_tab != null)
+      return;
+    set_focusable(false);
+    _panel.flush();
+    EdgeTab tab = new EdgeTab(this, side);
+    if (!tab.attach(y))
+      return;
+    _tab = tab;
+    _prefs.edit().putInt("tab_side", side).apply();
+    hide();
+  }
+
+  /** The app behind keeps the keyboard until the window is touched. */
+  void unhide()
+  {
+    if (_tab == null)
+      return;
+    _tab.detach();
+    _tab = null;
+    place(); // The screen might have been rotated
+    show();
   }
 
   void place()
@@ -219,7 +292,7 @@ public final class MiniEditor extends Dialog implements EditorPanel.Host
       getWindow().clearFlags(flag);
       // The keyboard can only open once the window has the focus
       _panel.postDelayed(new Runnable() { public void run() {
-        if (!isShowing() || _panel._sheet.getVisibility() == View.VISIBLE)
+        if (!isShowing() || _tab != null || _panel._sheet.getVisibility() == View.VISIBLE)
           return;
         _panel._text.requestFocus();
         ((InputMethodManager)_app.getSystemService(Context.INPUT_METHOD_SERVICE))
@@ -259,6 +332,9 @@ public final class MiniEditor extends Dialog implements EditorPanel.Host
     super.onStop();
     _panel._handler.removeCallbacksAndMessages(null);
     _panel.flush();
+    if (_tab != null)
+      _tab.detach();
+    _tab = null;
     if (_shown == this)
       _shown = null;
   }

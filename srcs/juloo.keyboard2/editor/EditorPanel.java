@@ -106,6 +106,26 @@ final class EditorPanel extends LinearLayout
     apply_options();
     String cur = _store.prefs.getString("current", null);
     open(cur != null && _store.file(cur).exists() ? cur : _store.create());
+    // Next to copy and paste when some text is selected
+    _text.setCustomSelectionActionModeCallback(new android.view.ActionMode.Callback() {
+      public boolean onCreateActionMode(android.view.ActionMode m, android.view.Menu menu)
+      {
+        menu.add(0, R.string.editor_font, 50, "Aa")
+          .setShowAsAction(android.view.MenuItem.SHOW_AS_ACTION_IF_ROOM);
+        return true;
+      }
+      public boolean onPrepareActionMode(android.view.ActionMode m, android.view.Menu menu) { return false; }
+      public boolean onActionItemClicked(android.view.ActionMode m, android.view.MenuItem i)
+      {
+        if (i.getItemId() != R.string.editor_font)
+          return false;
+        int a = _text.getSelectionStart(), b = _text.getSelectionEnd();
+        build_fonts(Math.min(a, b), Math.max(a, b), false);
+        m.finish(); // Hides the menu, which would be over the list
+        return true;
+      }
+      public void onDestroyActionMode(android.view.ActionMode m) {}
+    });
     _text._listener = new CodeEditText.Listener() {
       public void on_edited(boolean text_changed)
       {
@@ -373,8 +393,8 @@ final class EditorPanel extends LinearLayout
       ? android.graphics.Typeface.MONOSPACE : android.graphics.Typeface.DEFAULT;
   }
 
-  /** Choose the font of the selected text, or of the whole note if there's no
-      selection. */
+  /** Choose the font of the selected text, or of what will be typed next if
+      there's no selection. */
   void show_fonts()
   {
     if (_sheet.getVisibility() == VISIBLE && "fonts".equals(_sheet.getTag()))
@@ -384,34 +404,46 @@ final class EditorPanel extends LinearLayout
     }
     int a = Math.max(0, _text.getSelectionStart());
     int b = Math.max(0, _text.getSelectionEnd());
-    final int start = Math.min(a, b), end = Math.max(a, b);
+    build_fonts(Math.min(a, b), Math.max(a, b), false);
+  }
+
+  /** [whole] to change the font of the whole note. */
+  void build_fonts(int start, int end, final boolean whole)
+  {
     LinearLayout l = open_sheet();
     _sheet.setTag("fonts");
-    TextView t = _s.text(str(start < end ? R.string.editor_font_selection
-          : R.string.editor_font_note), 13, _s.sub);
+    _sheet.scrollTo(0, 0);
+    TextView t = _s.text(str(whole ? R.string.editor_font_note
+          : start < end ? R.string.editor_font_selection
+          : R.string.editor_font_next), 13, _s.sub);
     t.setPadding(_s.dp(8), _s.dp(8), _s.dp(8), _s.dp(4));
     l.addView(t);
-    String cur = font_id();
-    if (start < end)
-    {
-      FontSpan[] f = _text.getText().getSpans(start, end, FontSpan.class);
-      if (f.length > 0)
-        cur = f[f.length - 1].id;
-    }
-    font_item(l, "", str(R.string.editor_font_default), null, cur, start, end);
+    if (!whole)
+      item(l, str(R.string.editor_font_whole), new Runnable() {
+        public void run() { build_fonts(0, 0, true); }
+      }).setTextColor(_s.accent);
+    String cur = whole ? null : start < end
+      ? FontSpan.typing(_text.getText(), start, end) : _text.typing_font();
+    if (cur == null)
+      cur = font_id();
+    font_item(l, "", str(R.string.editor_font_default), null, cur, start, end, whole);
     for (Fonts.Font f : Fonts.list(getContext()))
       font_item(l, f.id, juloo.keyboard2.art.PictureTextView.label(getContext(), f),
-          f.sample == null ? Fonts.get(getContext(), f.id) : null, cur, start, end);
+          f.sample == null ? Fonts.get(getContext(), f.id) : null, cur, start, end, whole);
     item(l, "＋  " + str(R.string.picture_add_font), new Runnable() {
       public void run() { hide_sheet(); _host.import_font(); }
     }).setTextColor(_s.accent);
   }
 
   private void font_item(LinearLayout l, final String id, CharSequence name,
-      android.graphics.Typeface font, String cur, final int start, final int end)
+      android.graphics.Typeface font, String cur, final int start, final int end,
+      final boolean whole)
   {
     TextView t = item(l, "", new Runnable() { public void run() {
-      set_font(id, start, end);
+      if (whole || start < end)
+        set_font(id, start, end);
+      else
+        set_next_font(id);
       hide_sheet();
     }});
     t.setText(name);
@@ -420,6 +452,13 @@ final class EditorPanel extends LinearLayout
       t.setTextColor(_s.accent);
   }
 
+  void set_next_font(String id)
+  {
+    _text.set_next_font(id.equals(font_id()) ? null : id);
+    update();
+  }
+
+  /** Font of a part of the text, or of the whole note if [start == end]. */
   void set_font(String id, int start, int end)
   {
     Editable text = _text.getText();

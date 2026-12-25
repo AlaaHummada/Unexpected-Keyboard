@@ -92,7 +92,8 @@ public final class MiniEditor extends Dialog implements EditorPanel.Host
 
   MiniEditor(Context app)
   {
-    super(new ContextThemeWrapper(app, R.style.miniEditorTheme));
+    super(new ContextThemeWrapper(app, R.style.miniEditorTheme),
+        R.style.miniEditorTheme);
     _app = app;
     _prefs = app.getSharedPreferences("editor", Context.MODE_PRIVATE);
     Window w = getWindow();
@@ -256,6 +257,7 @@ public final class MiniEditor extends Dialog implements EditorPanel.Host
   protected void onStop()
   {
     super.onStop();
+    _panel._handler.removeCallbacksAndMessages(null);
     _panel.flush();
     if (_shown == this)
       _shown = null;

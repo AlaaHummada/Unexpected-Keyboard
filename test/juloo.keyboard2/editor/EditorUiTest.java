@@ -44,6 +44,9 @@ public class EditorUiTest
     DesignerUiTest.shot(root(a), "a_wrap");
     p._store.prefs.edit().putBoolean("wrap", false).apply(); p.apply_options();
     DesignerUiTest.shot(root(a), "b_nowrap");
+    android.text.Layout l = p._text.getLayout();
+    int ar = l.getLineForOffset(CODE.indexOf("مرحبا"));
+    assertTrue("" + l.getLineLeft(ar), l.getLineLeft(ar) < 5);
     p._text.scrollTo(200, 0);
     DesignerUiTest.shot(root(a), "c_nowrap_scrolled");
     p.show_menu(); DesignerUiTest.shot(root(a), "d_menu");

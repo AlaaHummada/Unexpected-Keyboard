@@ -87,8 +87,7 @@ public final class CodeEditText extends EditText implements TextWatcher
     setTypeface(mono ? Typeface.MONOSPACE : Typeface.DEFAULT);
     setTextSize(TypedValue.COMPLEX_UNIT_SP, size);
     setHorizontallyScrolling(!wrap);
-    // Without wrapping, a line is as wide as needed: aligning Arabic to the
-    // right would put it very far away.
+    // Makes the text view call [getTextDirectionHeuristic]
     setTextDirection(wrap ? TEXT_DIRECTION_FIRST_STRONG : TEXT_DIRECTION_LTR);
     if (wrap)
       scrollTo(0, getScrollY());
@@ -96,10 +95,22 @@ public final class CodeEditText extends EditText implements TextWatcher
     invalidate();
   }
 
+  /** Without wrapping, a line is as wide as needed: aligning Arabic to the
+      right would put it very far away. The app doesn't declare that it
+      supports right-to-left layouts, [setTextDirection] has no effect. */
+  @Override
+  public android.text.TextDirectionHeuristic getTextDirectionHeuristic()
+  {
+    return _wrap ? android.text.TextDirectionHeuristics.FIRSTSTRONG_LTR
+      : android.text.TextDirectionHeuristics.LTR;
+  }
+
   /** Loading */
 
   void load(String text, int cursor)
   {
+    Listener l = _listener;
+    _listener = null; // Not an edit
     _quiet = true;
     setText(text);
     _quiet = false;
@@ -107,6 +118,7 @@ public final class CodeEditText extends EditText implements TextWatcher
     _lines.update(getText());
     update_gutter();
     setSelection(Math.max(0, Math.min(cursor, length())));
+    _listener = l;
   }
 
   /** Undo */

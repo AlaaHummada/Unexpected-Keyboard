@@ -11,8 +11,8 @@ import xml.etree.ElementTree as XML
 # its id or a prefix of it (ending with '_'). Layouts are listed in the same
 # order as here, then by name.
 GROUPS = [
-    ("compact", [ "latn_qwerty_en_tr", "arab_extended", "arab_minimal",
-                 "arab_decorative",
+    ("compact", [ "latn_qwerty_en_tr", "arab_extended",
+                 "arab_extended_full", "arab_minimal", "arab_decorative",
                  "latn_minimal", "latn_qwerty_minimal",
                  "jpan_hiragana_minimal" ]),
     ("english", [ "latn_qwerty_us", "latn_qwerty_gb", "latn_colemak",

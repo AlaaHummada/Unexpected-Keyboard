@@ -5,6 +5,7 @@
     <item>system</item>
     <item>latn_qwerty_en_tr</item>
     <item>arab_extended</item>
+    <item>arab_extended_full</item>
     <item>arab_minimal</item>
     <item>arab_decorative</item>
     <item>latn_minimal</item>
@@ -130,7 +131,8 @@
   <string-array name="pref_layout_entries">
     <item>@string/pref_layout_e_system</item>
     <item>English Turkish</item>
-    <item>Arabic Extended</item>
+    <item>Arabic Extended (basic)</item>
+    <item>Arabic Extended (full) ڭ ڤ ڄ ښ ڱ</item>
     <item>Arabic Minimal</item>
     <item>Arabic Decorative ڪـــ</item>
     <item>Latin Minimal</item>
@@ -262,6 +264,7 @@
     <item>@string/layout_group_compact</item>
     <item>@string/layout_group_compact</item>
     <item>@string/layout_group_compact</item>
+    <item>@string/layout_group_compact</item>
     <item>@string/layout_group_english</item>
     <item>@string/layout_group_english</item>
     <item>@string/layout_group_english</item>
@@ -383,6 +386,7 @@
     <item>-1</item>
     <item>@xml/latn_qwerty_en_tr</item>
     <item>@xml/arab_extended</item>
+    <item>@xml/arab_extended_full</item>
     <item>@xml/arab_minimal</item>
     <item>@xml/arab_decorative</item>
     <item>@xml/latn_minimal</item>

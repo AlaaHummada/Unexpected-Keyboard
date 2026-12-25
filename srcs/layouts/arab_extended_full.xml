@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Arabic letters with the letters of Persian, Urdu, Pashto, Sindhi,
+     Kurdish, Uyghur, Ottoman, Jawi and Maghrebi Arabic, on the swipes of the
+     letter they look like. Shift gives less common ones, also on the swipes.
+     Harakat are on the bottom-left swipe of the second row. -->
+<keyboard name="Arabic Extended (full) ڭ ڤ ڄ ښ ڱ" script="arabic">
+  <modmap>
+    <shift a="ص" b="ڝ"/>
+    <shift a="ش" b="ڜ"/>
+    <shift a="س" b="ڛ"/>
+    <shift a="ق" b="ٯ"/>
+    <shift a="ف" b="ڡ"/>
+    <shift a="ه" b="ە"/>
+    <shift a="ج" b="ڇ"/>
+    <shift a="د" b="ڍ"/>
+    <shift a="ي" b="ێ"/>
+    <shift a="ب" b="ٮ"/>
+    <shift a="ت" b="ٿ"/>
+    <shift a="ن" b="ڽ"/>
+    <shift a="ك" b="ڪ"/>
+    <shift a="ر" b="ڔ"/>
+    <shift a="و" b="ۏ"/>
+    <shift a="گ" b="ڳ"/>
+    <shift a="ڭ" b="ڱ"/>
+    <shift a="ک" b="ݢ"/>
+    <shift a="ڤ" b="ڥ"/>
+    <shift a="ے" b="ۓ"/>
+    <shift a="ہ" b="ۂ"/>
+    <shift a="ل" b="ڷ"/>
+  </modmap>
+  <row>
+    <key c="ض" ne="1" sw="ۻ"/>
+    <key c="ص" ne="2" se="ڞ"/>
+    <key c="ث" ne="3" sw="ٽ"/>
+    <key c="ق" ne="4" sw="ڨ" se="ڧ"/>
+    <key c="ف" ne="5" sw="ڤ" se="ڢ"/>
+    <key c="غ" ne="6" sw="ڠ" se="ۼ"/>
+    <key c="ع" ne="7" sw="ݝ"/>
+    <key c="ه" ne="8" nw="ۀ" sw="ہ" se="ھ"/>
+    <key c="خ" ne="9" sw="ځ" se="څ"/>
+    <key c="ح" ne="0" sw="ڂ" se="ڿ"/>
+    <key c="ج" ne="-" nw="ڃ" sw="چ" se="ڄ"/>
+    <key c="د" ne="=" nw="ڌ" sw="ڈ" se="ډ"/>
+  </row>
+  <row>
+    <key c="ذ" nw="ڏ" ne="ڎ" se="ڊ" sw="َ"/>
+    <key c="ش" nw="ښ" sw="ُ"/>
+    <key c="س" nw="ݭ" sw="ِ"/>
+    <key c="ي" nw="ئ" ne="ی" se="ې" sw="ْ"/>
+    <key c="ب" nw="ٻ" ne="ڀ" se="پ" sw="ّ"/>
+    <key c="ل" nw="ڵ" ne="ڶ" se="ڸ" sw="ً"/>
+    <key c="ا" nw="أ" ne="إ" w="آ" se="ٱ" sw="ٌ"/>
+    <key c="ت" nw="ٹ" ne="ټ" n="ـ" se="ٺ" sw="ٍ"/>
+    <key c="ن" nw="ں" ne="ڻ" se="ڼ" sw="ٰ"/>
+    <key c="م" ne="/" nw="۾" se="\?" sw="ٓ"/>
+    <key c="ك" nw="ک" ne="ڭ" se="گ" sw="ګ"/>
+    <key c="ط" ne="'" se="&quot;" nw=":" sw="ڟ"/>
+  </row>
+  <row>
+    <key width="1.5" role="action" c="shift" n="loc capslock"/>
+    <key c="ء" nw="ٴ" ne="!"/>
+    <key c="ؤ" nw="ۇ" ne="ۆ" sw="ۈ"/>
+    <key c="ر" nw="ڑ" ne="ړ" sw="ڕ"/>
+    <key c="لا" nw="لأ" ne="لإ" w="لآ"/>
+    <key c="ى" nw="ے" ne="ۍ" sw="ۑ"/>
+    <key c="ة" nw="ۃ" ne="(" se=")"/>
+    <key c="و" nw="ۋ" ne="،" sw="ۉ" se=","/>
+    <key c="ز" nw="ږ" ne="." sw="ژ" se="ڙ"/>
+    <key c="ظ" ne="؟" se="؛" nw="«" sw="»"/>
+    <key width="1.5" role="action" c="backspace" n="delete"/>
+  </row>
+</keyboard>

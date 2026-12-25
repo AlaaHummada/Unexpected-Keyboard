@@ -1,6 +1,7 @@
 arab_alt: Layout includes some ASCII punctuation but not all, missing: !, ", ', +, -, /, :, ;, <, =, >, ?, [, \, ], _, |, ~
 arab_decorative: Layout includes some ASCII punctuation but not all, missing: ", #, $, %, &, ', (, ), *, +, ,, -, /, ;, <, =, >, ?, @, [, \, ], ^, _, `, {, |, }, ~
 arab_decorative: Layout contains unknown keys: بـــ, تـــ, ثـــ, جـــ, حـــ, خـــ, ســـ, شـــ, صـــ, ضـــ, طـــ, ظـــ, عـــ, غـــ, فـــ, قـــ, لـــ, مـــ, نـــ, هـــ, يـــ, ڪـــ
+arab_extended_full: Layout includes some ASCII punctuation but not all, missing: #, $, %, &, *, +, ;, <, >, @, [, \, ], ^, _, `, {, |, }, ~
 arab_hamvaj_tly: Layout includes some ASCII punctuation but not all, missing: ", %, ', ,, /, ;, <, =, >, ?, [, \, ], _, `, {, |, }
 arab_pc: Layout includes some ASCII punctuation but not all, missing: !, ', +, ;, ?, \, |
 arab_pc_ckb: Layout includes some ASCII punctuation but not all, missing: ", %, ', +, ,, ;, <, =, >, ?, `, |, ~

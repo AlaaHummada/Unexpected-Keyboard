@@ -5,6 +5,9 @@
      Harakat are on the bottom-left swipe of the second row. -->
 <keyboard name="Arabic Extended (full) ڭ ڤ ڄ ښ ڱ" script="arabic">
   <modmap>
+    <shift a="ص" b="ڝ"/>
+    <shift a="ش" b="ڜ"/>
+    <shift a="س" b="ڛ"/>
     <shift a="ق" b="ٯ"/>
     <shift a="ف" b="ڡ"/>
     <shift a="ه" b="ە"/>
@@ -27,7 +30,7 @@
   </modmap>
   <row>
     <key c="ض" ne="1" sw="ۻ"/>
-    <key c="ص" ne="2" sw="ڝ" se="ڞ"/>
+    <key c="ص" ne="2" se="ڞ"/>
     <key c="ث" ne="3" sw="ٽ"/>
     <key c="ق" ne="4" sw="ڨ" se="ڧ"/>
     <key c="ف" ne="5" sw="ڤ" se="ڢ"/>
@@ -41,8 +44,8 @@
   </row>
   <row>
     <key c="ذ" nw="ڏ" ne="ڎ" se="ڊ" sw="َ"/>
-    <key c="ش" nw="ښ" ne="ڜ" sw="ُ"/>
-    <key c="س" nw="ݭ" ne="ڛ" sw="ِ"/>
+    <key c="ش" nw="ښ" sw="ُ"/>
+    <key c="س" nw="ݭ" sw="ِ"/>
     <key c="ي" nw="ئ" ne="ی" se="ې" sw="ْ"/>
     <key c="ب" nw="ٻ" ne="ڀ" se="پ" sw="ّ"/>
     <key c="ل" nw="ڵ" ne="ڶ" se="ڸ" sw="ً"/>

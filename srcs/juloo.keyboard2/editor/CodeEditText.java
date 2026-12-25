@@ -43,6 +43,9 @@ public final class CodeEditText extends EditText implements TextWatcher
   /** Text about to be replaced. */
   String _removed = "";
   java.util.List<EditHistory.Font> _removed_fonts = null;
+  /** Text just typed, must be in the font [_typed_font]. */
+  int _typed_start = 0, _typed_end = 0;
+  String _typed_font = null;
   /** Offset after a new line that was just typed, -1 otherwise. */
   int _indent_at = -1;
   boolean _joined = false;
@@ -223,6 +226,9 @@ public final class CodeEditText extends EditText implements TextWatcher
     _removed = s.subSequence(start, start + count).toString();
     _removed_fonts = (count > 0 && s instanceof android.text.Spanned)
       ? FontSpan.list((android.text.Spanned)s, start, start + count) : null;
+    _typed_start = start;
+    _typed_end = start + after;
+    _typed_font = FontSpan.typing(getText(), start, start + count);
   }
 
   // Also declared by TextView, which calls it from its constructor.
@@ -241,6 +247,15 @@ public final class CodeEditText extends EditText implements TextWatcher
   @Override
   public void afterTextChanged(Editable s)
   {
+    // Typing over the beginning of a part would lose its font
+    if (!_quiet && _typed_start < _typed_end)
+    {
+      int a = _typed_start, b = Math.min(_typed_end, s.length());
+      _typed_end = a;
+      String f = a < b ? FontSpan.typing(s, a, b) : _typed_font;
+      if (f == null ? _typed_font != null : !f.equals(_typed_font))
+        FontSpan.apply(getContext(), s, a, b, _typed_font);
+    }
     _lines.update(s);
     update_gutter();
     if (_indent_at >= 0 && !_quiet)

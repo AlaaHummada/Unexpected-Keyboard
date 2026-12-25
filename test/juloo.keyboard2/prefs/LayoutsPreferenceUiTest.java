@@ -98,7 +98,7 @@ public class LayoutsPreferenceUiTest
     int titles = 0, first = -1, last = -1;
     for (int i = 0; i < a.getCount(); i++) if (a._lines.get(i).layout < 0) { titles++; if (first < 0) first = i; last = i; }
     assertEquals(9, titles);
-    assertEquals(2 + 9 + 6 + 16, a.getCount()); // Two sections are open
+    assertEquals(2 + 9 + 6 + 14, a.getCount()); // Two sections are open
     int n = a.getCount();
     assertNull(a.click(first)); assertEquals(n - 6, a.getCount());
     assertNull(a.click(first)); assertEquals(n, a.getCount());

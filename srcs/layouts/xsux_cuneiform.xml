@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Akkadian and Sumerian cuneiform. A key is a consonant followed by a. Swipe right for the other vowels: up e, middle i, down u (be bi bu). Swipe left for the vowel first: up a, middle i, down u (ab ib ub), and straight up for e (en) or, on z, for the sign zum. The top row has word signs with numbers above. -->
 <keyboard name="Akkadian Cuneiform 𒀀𒁀𒂵" script="cuneiform" locale_extra_keys="false">
-  <row>
+  <row height="0.85">
     <key c="𒀭" n="𒁹" ne="𒑰" indication="god"/>
     <key c="𒈗" n="𒈫" ne="𒑱" indication="king"/>
     <key c="𒇽" n="𒐈" ne="𒑲" indication="man"/>
@@ -13,32 +13,34 @@
     <key c="𒄑" n="𒐎" indication="wood"/>
     <key c="𒄞" n="𒌋" indication="ox"/>
   </row>
-  <row>
-    <key c="𒋡" e="𒆥" se="𒄣" indication="qa"/>
-    <key c="𒉿" indication="wa"/>
-    <key c="𒂊" indication="e"/>
-    <key c="𒊏" nw="𒅈" w="𒅕" e="𒊑" sw="𒌨" se="𒊒" indication="ra"/>
-    <key c="𒋫" ne="𒋼" e="𒋾" se="𒌅" indication="ta"/>
-    <key c="𒅀" indication="ya"/>
-    <key c="𒌑" nw="𒌋" indication="u"/>
-    <key c="𒄿" indication="i"/>
-    <key c="𒄩" nw="𒄴" ne="𒃶" e="𒄭" se="𒄷" indication="ḫa"/>
-    <key c="𒉺" indication="pa"/>
+  <row height="0.85">
+    <key width="1.25" c="𒀀" indication="a"/>
+    <key width="1.25" c="𒂊" indication="e"/>
+    <key width="1.25" c="𒄿" indication="i"/>
+    <key width="1.25" c="𒌑" nw="𒌋" indication="u"/>
+    <key width="1.25" c="𒅀" indication="ya"/>
+    <key width="1.25" c="𒉿" indication="wa"/>
+    <key width="1.25" c="𒉺" indication="pa"/>
+    <key width="1.25" c="𒋡" e="𒆥" se="𒄣" indication="qa"/>
   </row>
   <row>
-    <key width="1.429" c="𒀀" indication="a"/>
-    <key width="1.429" c="𒊓" e="𒋛" se="𒋢" indication="sa"/>
-    <key width="1.429" c="𒁕" nw="𒀜" w="𒀉" e="𒁲" sw="𒌓" se="𒁺" indication="da"/>
-    <key width="1.429" c="𒊭" nw="𒀸" n="𒌍" ne="𒊺" w="𒅖" e="𒅆" sw="𒍑" se="𒋗" indication="ša"/>
-    <key width="1.429" c="𒂵" nw="𒀝" w="𒅅" e="𒄀" sw="𒊌" se="𒄖" indication="ga"/>
-    <key width="1.429" c="𒅗" e="𒆠" se="𒆪" indication="ka"/>
-    <key width="1.426" c="𒆷" nw="𒀠" n="𒂖" w="𒅋" e="𒇷" sw="𒌌" se="𒇻" indication="la"/>
+    <key width="2" c="𒊏" nw="𒅈" w="𒅕" e="𒊑" sw="𒌨" se="𒊒" indication="ra"/>
+    <key width="2" c="𒋫" ne="𒋼" e="𒋾" se="𒌅" indication="ta"/>
+    <key width="2" c="𒁕" nw="𒀜" w="𒀉" e="𒁲" sw="𒌓" se="𒁺" indication="da"/>
+    <key width="2" c="𒊭" nw="𒀸" n="𒌍" ne="𒊺" w="𒅖" e="𒅆" sw="𒍑" se="𒋗" indication="ša"/>
+    <key width="2" c="𒂵" nw="𒀝" w="𒅅" e="𒄀" sw="𒊌" se="𒄖" indication="ga"/>
   </row>
   <row>
+    <key width="2" c="𒅗" e="𒆠" se="𒆪" indication="ka"/>
+    <key width="2" c="𒆷" nw="𒀠" n="𒂖" w="𒅋" e="𒇷" sw="𒌌" se="𒇻" indication="la"/>
+    <key width="2" c="𒄩" nw="𒄴" ne="𒃶" e="𒄭" se="𒄷" indication="ḫa"/>
+    <key width="2" c="𒊓" e="𒋛" se="𒋢" indication="sa"/>
     <key width="2" c="𒍝" nw="𒊍" n="𒍮" e="𒍣" sw="𒊺𒄷" se="𒍪" indication="za ṣa"/>
-    <key width="2" c="𒁀" nw="𒀊" ne="𒁁" w="𒅁" e="𒁉" sw="𒌒" se="𒁍" indication="ba"/>
-    <key width="2" c="𒈾" nw="𒀭" n="𒂗" ne="𒉈" w="𒅔" e="𒉌" sw="𒌦" se="𒉡" indication="na"/>
-    <key width="2" c="𒈠" nw="𒄠" ne="𒈨" w="𒅎" e="𒈪" sw="𒌝" se="𒈬" indication="ma"/>
-    <key width="2" role="action" c="backspace" n="delete"/>
+  </row>
+  <row>
+    <key width="2.5" c="𒁀" nw="𒀊" ne="𒁁" w="𒅁" e="𒁉" sw="𒌒" se="𒁍" indication="ba"/>
+    <key width="2.5" c="𒈾" nw="𒀭" n="𒂗" ne="𒉈" w="𒅔" e="𒉌" sw="𒌦" se="𒉡" indication="na"/>
+    <key width="2.5" c="𒈠" nw="𒄠" ne="𒈨" w="𒅎" e="𒈪" sw="𒌝" se="𒈬" indication="ma"/>
+    <key width="2.5" role="action" c="backspace" n="delete"/>
   </row>
 </keyboard>

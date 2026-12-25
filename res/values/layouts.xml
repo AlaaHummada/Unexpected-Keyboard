@@ -32,9 +32,7 @@
     <item>armi_aramaic</item>
     <item>syrc_syriac</item>
     <item>hebr_biblical</item>
-    <item>nbat_nabataean</item>
     <item>sarb_musnad</item>
-    <item>narb_north_arabian</item>
     <item>egyp_hieroglyphs</item>
     <item>xsux_cuneiform</item>
     <item>ugar_ugaritic</item>
@@ -158,9 +156,7 @@
     <item>Imperial Aramaic 𐡀𐡁𐡂</item>
     <item>Syriac Aramaic ܐܒܓ</item>
     <item>Biblical Hebrew בְּרֵאשִׁית</item>
-    <item>Nabataean 𐢁𐢃𐢄</item>
     <item>South Arabian Musnad 𐩱𐩨𐩴</item>
-    <item>North Arabian 𐪑𐪈𐪔</item>
     <item>Hieroglyphs 𓀀𓂀𓋹</item>
     <item>Akkadian Cuneiform 𒀀𒁀𒂵</item>
     <item>Ugaritic 𐎀𐎁𐎂</item>
@@ -294,8 +290,6 @@
     <item>@string/layout_group_ancient</item>
     <item>@string/layout_group_ancient</item>
     <item>@string/layout_group_ancient</item>
-    <item>@string/layout_group_ancient</item>
-    <item>@string/layout_group_ancient</item>
     <item>@string/layout_group_arabic</item>
     <item>@string/layout_group_arabic</item>
     <item>@string/layout_group_arabic</item>
@@ -410,9 +404,7 @@
     <item>@xml/armi_aramaic</item>
     <item>@xml/syrc_syriac</item>
     <item>@xml/hebr_biblical</item>
-    <item>@xml/nbat_nabataean</item>
     <item>@xml/sarb_musnad</item>
-    <item>@xml/narb_north_arabian</item>
     <item>@xml/egyp_hieroglyphs</item>
     <item>@xml/xsux_cuneiform</item>
     <item>@xml/ugar_ugaritic</item>

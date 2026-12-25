@@ -31,7 +31,7 @@ public class ScriptShotTest
         // Every key types text, except for the usual special keys
         boolean txt = kv.getKind() == KeyValue.Kind.Char || kv.getKind() == KeyValue.Kind.String;
         if (txt && !paint.hasGlyph(kv.getString()) && kv.getString().codePointCount(0, kv.getString().length()) == 1)
-          tofu.add(ids[i]);
+          tofu.add(ids[i] + ":" + kv.getString());
       }
       if (st)
       {
@@ -59,8 +59,8 @@ public class ScriptShotTest
       v.layout(0, 0, v.getMeasuredWidth(), v.getMeasuredHeight());
       juloo.keyboard2.designer.DesignerUiTest.shot(v, "k_" + ids[i]);
     }
-    System.out.println("TOFU " + tofu);
-    assertEquals(26, n);
+    assertEquals("", tofu.toString().replace("[]", ""));
+    assertEquals(24, n);
     // Labels: whole marks, and the marks are typed without the dotted circle
     KeyboardData h = juloo.keyboard2.prefs.LayoutsPreference.layout_of_string(k.getResources(), "hebr_biblical");
     Set<String> typed = new HashSet<String>();

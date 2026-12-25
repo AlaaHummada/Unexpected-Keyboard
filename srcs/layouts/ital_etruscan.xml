@@ -2,16 +2,15 @@
 <!-- Etruscan and the other Old Italic alphabets, placed like QWERTY. Numerals are on the bottom row. -->
 <keyboard name="Etruscan Old Italic 𐌀𐌁𐌂" script="old_italic" locale_extra_keys="false">
   <row>
-    <key c="𐌒" ne="1" indication="q"/>
-    <key c="𐌅" ne="2" indication="v w"/>
-    <key c="𐌄" ne="3" indication="e"/>
-    <key c="𐌓" n="𐌛" ne="4" indication="r"/>
-    <key c="𐌕" n="𐌈" ne="5" indication="t"/>
-    <key c="𐌭" ne="6" indication="y"/>
-    <key c="𐌖" n="𐌞" ne="7" indication="u"/>
-    <key c="𐌉" n="𐌝" ne="8" indication="i"/>
-    <key c="𐌏" ne="9" indication="o"/>
-    <key c="𐌐" n="𐌘" ne="0" indication="p"/>
+    <key width="1.111" c="𐌒" ne="1" indication="q"/>
+    <key width="1.111" c="𐌅" ne="2" indication="v w"/>
+    <key width="1.111" c="𐌄" ne="3" indication="e"/>
+    <key width="1.111" c="𐌓" n="𐌛" ne="4" indication="r"/>
+    <key width="1.111" c="𐌕" n="𐌈" ne="5" indication="t"/>
+    <key width="1.111" c="𐌖" n="𐌞" ne="6" indication="u"/>
+    <key width="1.111" c="𐌉" n="𐌝" ne="7" indication="i"/>
+    <key width="1.111" c="𐌏" ne="8" indication="o"/>
+    <key width="1.112" c="𐌐" n="𐌘" ne="9" indication="p"/>
   </row>
   <row>
     <key width="1.111" c="𐌀" indication="a"/>
@@ -25,8 +24,8 @@
     <key width="1.112" c="𐌋" indication="l"/>
   </row>
   <row>
-    <key width="1.333" c="𐌆" nw="." n="𐌮" ne="," sw="𐌯" indication="z"/>
-    <key width="1.333" c="𐌗" nw="\?" n="𐌟" ne="!" indication="x"/>
+    <key width="1.333" c="𐌆" nw="." ne="," indication="z"/>
+    <key width="1.333" c="𐌗" nw="\?" ne="!" indication="x"/>
     <key width="1.333" c="𐌁" nw=":" n="𐌠" ne="-" indication="b"/>
     <key width="1.333" c="𐌍" nw="(" n="𐌡" ne=")" indication="n"/>
     <key width="1.333" c="𐌌" nw="'" n="𐌢" ne="&quot;" indication="m"/>

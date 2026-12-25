@@ -26,6 +26,7 @@ hebr_1_il: Layout includes some ASCII punctuation but not all, missing: (, ), <,
 hebr_2_il: Layout includes some ASCII punctuation but not all, missing: (, ), <, >, [, ], {, }
 hebr_biblical: Layout includes some ASCII punctuation but not all, missing: ", #, $, %, &, *, +, /, ;, <, =, >, @, [, \, ], ^, _, `, {, |, }, ~
 ital_etruscan: Layout includes some ASCII punctuation but not all, missing: #, $, %, &, *, +, <, =, >, @, [, \, ], ^, _, `, {, |, }, ~
+ital_etruscan: Layout includes some digits but not all, missing: 0
 kann_kannada: Layout includes some ASCII punctuation but not all, missing: #, $, %, (, ), *, +, /, <, =, >, [, \, ], ^, `, {, |, }, ~
 latin_kbdtuf_tr: Layout includes some ASCII punctuation but not all, missing: $
 latin_kbdtuf_tr: These keys are now added automatically, unexpected: f11_placeholder, f12_placeholder
@@ -37,8 +38,6 @@ latn_qwerty_en_tr: Duplicate keys: shift
 latn_qwertz_cz_multifunctional: Layout includes some ASCII punctuation but not all, missing: `
 latn_qwertz_sk: Layout includes some ASCII punctuation but not all, missing: `
 latn_qzerty_it: Layout includes some ASCII punctuation but not all, missing: #, $, \, `, ~
-narb_north_arabian: Layout includes some ASCII punctuation but not all, missing: #, $, %, &, *, +, <, =, >, @, [, \, ], ^, _, `, {, |, }, ~
-nbat_nabataean: Layout includes some ASCII punctuation but not all, missing: #, $, %, &, *, +, <, =, >, @, [, \, ], ^, _, `, {, |, }, ~
 ogam_ogham: Layout includes some ASCII punctuation but not all, missing: !, ", #, $, %, &, ', (, ), *, +, -, /, :, ;, <, =, >, ?, @, [, \, ], ^, _, `, {, |, }, ~
 orkh_old_turkic: Layout includes some ASCII punctuation but not all, missing: !, ", #, $, %, &, ', (, ), *, +, /, ;, <, =, >, @, [, \, ], ^, _, `, {, |, }, ~
 phnx_phoenician: Layout includes some ASCII punctuation but not all, missing: #, $, %, &, *, +, <, =, >, @, [, \, ], ^, _, `, {, |, }, ~

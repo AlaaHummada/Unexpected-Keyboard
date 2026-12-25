@@ -3,27 +3,26 @@
 <keyboard name="Germanic Runes ᚠᚢᚦᚨᚱᚲ" script="runic" locale_extra_keys="false">
   <row>
     <key c="ᚹ" n="ᚥ" ne="1" indication="w"/>
-    <key c="ᛖ" n="ᛂ" ne="2" sw="ᛶ" indication="e"/>
+    <key c="ᛖ" n="ᛂ" ne="2" indication="e"/>
     <key c="ᚱ" ne="3" indication="r"/>
     <key c="ᛏ" n="ᛐ" ne="4" indication="t"/>
     <key c="ᚦ" n="ᚧ" ne="5" indication="þ"/>
     <key c="ᚣ" nw="ᛨ" n="ᚤ" ne="6" sw="ᛦ" se="ᛧ" indication="y"/>
     <key c="ᚢ" n="ᚡ" ne="7" indication="u"/>
-    <key c="ᛁ" n="ᛇ" ne="8" sw="ᛵ" indication="i"/>
+    <key c="ᛁ" n="ᛇ" ne="8" indication="i"/>
     <key c="ᛟ" nw="ᚮ" n="ᚩ" ne="9" w="ᚯ" e="ᚰ" sw="ᚬ" se="ᚭ" indication="o"/>
     <key c="ᛈ" n="ᛔ" ne="0" sw="ᛕ" indication="p"/>
   </row>
   <row>
-    <key c="ᚨ" nw="ᛆ" n="ᚫ" w="ᛷ" e="ᛸ" sw="ᚪ" se="ᛅ" indication="a"/>
-    <key c="ᛊ" nw="ᛥ" n="ᛋ" sw="ᛌ" se="ᛲ" indication="s"/>
-    <key c="ᛞ" n="ᛑ" indication="d"/>
-    <key c="ᚠ" indication="f"/>
-    <key c="ᚷ" n="ᚵ" sw="ᚸ" indication="g"/>
-    <key c="ᚺ" n="ᚻ" sw="ᚼ" se="ᚽ" indication="h"/>
-    <key c="ᛃ" n="ᛄ" sw="ᛡ" indication="j"/>
-    <key c="ᚲ" nw="ᛤ" n="ᚴ" w="ᛱ" e="ᛍ" sw="ᚳ" se="ᛣ" indication="k"/>
-    <key c="ᛚ" n="ᛛ" indication="l"/>
-    <key c="ᛴ" n="ᛳ" indication="os"/>
+    <key width="1.111" c="ᚨ" nw="ᛆ" n="ᚫ" sw="ᚪ" se="ᛅ" indication="a"/>
+    <key width="1.111" c="ᛊ" n="ᛋ" sw="ᛌ" se="ᛥ" indication="s"/>
+    <key width="1.111" c="ᛞ" n="ᛑ" indication="d"/>
+    <key width="1.111" c="ᚠ" indication="f"/>
+    <key width="1.111" c="ᚷ" n="ᚵ" sw="ᚸ" indication="g"/>
+    <key width="1.111" c="ᚺ" n="ᚻ" sw="ᚼ" se="ᚽ" indication="h"/>
+    <key width="1.111" c="ᛃ" n="ᛄ" sw="ᛡ" indication="j"/>
+    <key width="1.111" c="ᚲ" nw="ᛤ" n="ᚴ" w="ᛍ" sw="ᚳ" se="ᛣ" indication="k"/>
+    <key width="1.112" c="ᛚ" n="ᛛ" indication="l"/>
   </row>
   <row>
     <key width="1.176" c="ᛉ" n="ᛎ" sw="ᛪ" indication="z"/>

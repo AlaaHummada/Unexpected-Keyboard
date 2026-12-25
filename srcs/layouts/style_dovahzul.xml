@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The 34 runes of the dragon language, for the fonts made by fans where the runes of two letters are the digits: aa is 1, ei 2, ii 3, ah 4, uu 5, ur 6, ir 7, oo 8, ey 9. Add such a font in the calligraphy panel to see the runes. -->
+<keyboard name="Dovahzul (Dragon)" script="latin" locale_extra_keys="false">
+  <row>
+    <key width="1.111" c="1" indication="aa"/>
+    <key width="1.111" c="2" indication="ei"/>
+    <key width="1.111" c="3" indication="ii"/>
+    <key width="1.111" c="4" indication="ah"/>
+    <key width="1.111" c="5" indication="uu"/>
+    <key width="1.111" c="6" indication="ur"/>
+    <key width="1.111" c="7" indication="ir"/>
+    <key width="1.111" c="8" indication="oo"/>
+    <key width="1.112" c="9" indication="ey"/>
+  </row>
+  <row>
+    <key c="q" nw="." ne=","/>
+    <key c="w" nw="\?" ne="!"/>
+    <key c="e" nw=":" ne="-"/>
+    <key c="r" nw="'" ne="&quot;"/>
+    <key c="t"/>
+    <key c="y"/>
+    <key c="u"/>
+    <key c="i"/>
+    <key c="o"/>
+    <key c="p"/>
+  </row>
+  <row>
+    <key width="1.111" c="a"/>
+    <key width="1.111" c="s"/>
+    <key width="1.111" c="d"/>
+    <key width="1.111" c="f"/>
+    <key width="1.111" c="g"/>
+    <key width="1.111" c="h"/>
+    <key width="1.111" c="j"/>
+    <key width="1.111" c="k"/>
+    <key width="1.112" c="l"/>
+  </row>
+  <row>
+    <key width="1.333" c="z"/>
+    <key width="1.333" c="x"/>
+    <key width="1.333" c="v"/>
+    <key width="1.333" c="b"/>
+    <key width="1.333" c="n"/>
+    <key width="1.333" c="m"/>
+    <key width="2.002" role="action" c="backspace" n="delete"/>
+  </row>
+</keyboard>

@@ -20,6 +20,7 @@
     <item>latn_qwerty_apl</item>
     <item>latn_qwerty_bqn</item>
     <item>style_double</item>
+    <item>style_dovahzul</item>
     <item>style_fraktur</item>
     <item>style_fraktur_bold</item>
     <item>style_roman_bold_italic</item>
@@ -145,6 +146,7 @@
     <item>QWERTY (APL)</item>
     <item>QWERTY (BQN)</item>
     <item>Double-Struck 𝔸𝕓𝕔</item>
+    <item>Dovahzul (Dragon)</item>
     <item>Fraktur 𝔄𝔟𝔠</item>
     <item>Gothic Bold 𝕬𝖇𝖈</item>
     <item>Roman Bold Italic 𝑨𝒃𝒄</item>
@@ -279,6 +281,7 @@
     <item>@string/layout_group_style</item>
     <item>@string/layout_group_style</item>
     <item>@string/layout_group_style</item>
+    <item>@string/layout_group_style</item>
     <item>@string/layout_group_ancient</item>
     <item>@string/layout_group_ancient</item>
     <item>@string/layout_group_ancient</item>
@@ -395,6 +398,7 @@
     <item>@xml/latn_qwerty_apl</item>
     <item>@xml/latn_qwerty_bqn</item>
     <item>@xml/style_double</item>
+    <item>@xml/style_dovahzul</item>
     <item>@xml/style_fraktur</item>
     <item>@xml/style_fraktur_bold</item>
     <item>@xml/style_roman_bold_italic</item>

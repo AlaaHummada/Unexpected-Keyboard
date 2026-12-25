@@ -357,19 +357,22 @@ final class EditorPanel extends LinearLayout
     LinearLayout l = open_sheet();
     _sheet.setTag("fonts");
     String cur = _store.prefs.getString("font", "");
-    font_item(l, "", str(R.string.editor_font_default), cur);
+    font_item(l, "", str(R.string.editor_font_default), null, cur);
     for (Fonts.Font f : Fonts.list(getContext()))
-      font_item(l, f.id, f.name, cur);
+      font_item(l, f.id, juloo.keyboard2.art.PictureTextView.label(getContext(), f),
+          f.sample == null ? Fonts.get(getContext(), f.id) : null, cur);
   }
 
-  private void font_item(LinearLayout l, final String id, String name, String cur)
+  private void font_item(LinearLayout l, final String id, CharSequence name,
+      android.graphics.Typeface font, String cur)
   {
-    TextView t = item(l, name, new Runnable() { public void run() {
+    TextView t = item(l, "", new Runnable() { public void run() {
       _store.prefs.edit().putString("font", id).apply();
       apply_options();
       hide_sheet();
     }});
-    t.setTypeface(Fonts.get(getContext(), id));
+    t.setText(name);
+    t.setTypeface(font);
     if (id.equals(cur))
       t.setTextColor(_s.accent);
   }

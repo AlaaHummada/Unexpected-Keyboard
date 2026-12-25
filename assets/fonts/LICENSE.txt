@@ -1,5 +1,5 @@
 The fonts in this directory are under the SIL Open Font License, Version 1.1,
-and are included unmodified.
+and are included unmodified unless said otherwise.
 
 == amiri
 Copyright 2010-2022 The Amiri Project Authors (https://github.com/aliftype/amiri).
@@ -28,6 +28,22 @@ Copyright 2019 The Blaka Project Authors (https://github.com/Gue3bara/Blaka)
 == unifrakturmaguntia
 Copyright (c) 2010, j. 'mach' wust, with Reserved Font Name UnifrakturMaguntia.
 Copyright (c) 2009, Peter Wiegel.
+
+== Tengwar.ttf
+Letters rearranged from Alcarin Tengwar, which has the Reserved Font Name "Alcarin".
+Copyright (c) 1 January 2022, Toshi Omagari (https://tosche.net|tosche@mac.com)
+
+== Cirth.ttf
+Letters rearranged from Constructium.
+Copyright (c) 2008-2020 Kreative Software. Based on Gentium, Copyright (c) SIL International.
+
+== Dni.ttf, Gargoyle.ttf, Klingon.ttf, StandardGalactic.ttf, Voynich.ttf
+Letters rearranged from Fairfax HD.
+Copyright (c) 2017-2020 Kreative Software.
+
+These are made by srcs/fantasy_fonts/gen_fantasy.py. The fonts whose name has
+"AF" are by AurekFonts (https://aurekfonts.github.io) and are in the
+public domain (CC0).
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

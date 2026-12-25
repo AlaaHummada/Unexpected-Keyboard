@@ -231,7 +231,7 @@
     <string name="picture_add_font">Add a font file</string>
     <string name="picture_delete_font">Delete?</string>
     <string name="picture_font_added">Font added, open the calligraphy panel again</string>
-    <string name="picture_font_failed">This isn\'t a font file (.ttf or .otf)</string>
+    <string name="picture_font_failed">This isn\'t a font file (.ttf, .otf, or a .zip that has one)</string>
     <string name="picture_share_instead">This app doesn\'t take pictures from keyboards, sharing it instead</string>
     <string name="picture_failed">Couldn\'t send the picture</string>
     <string name="signs_hint">Type to search: king, ankh, water, mizu, star…</string>

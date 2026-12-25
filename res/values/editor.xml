@@ -30,7 +30,9 @@
   <string name="editor_mono">Code font (same width letters)</string>
   <string name="editor_font">Font…</string>
   <string name="editor_font_selection">Font of the selected text</string>
-  <string name="editor_font_note">Font of the whole note. Select some text first to change only that part</string>
+  <string name="editor_font_note">Font of the whole note, replaces all its fonts</string>
+  <string name="editor_font_next">Font of what you write next. To change text you already wrote, select it first</string>
+  <string name="editor_font_whole">Whole note…</string>
   <string name="editor_save_pdf">Save as PDF (keeps the fonts)</string>
   <string name="editor_share_pdf">Share as PDF (keeps the fonts)</string>
   <string name="editor_font_default">Default font</string>

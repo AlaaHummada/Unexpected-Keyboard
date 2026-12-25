@@ -51,6 +51,10 @@ public final class CodeEditText extends EditText implements TextWatcher
   boolean _joined = false;
   /** Font of the text that isn't in a [FontSpan]. */
   String _note_font = "";
+  /** Font chosen for what will be typed at [_next_at], [null] for the note's
+      font. [_next_at] is -1 if there's none. */
+  String _next_font = null;
+  int _next_at = -1;
   final Scroller _scroller;
   final GestureDetector _gestures;
 
@@ -113,11 +117,31 @@ public final class CodeEditText extends EditText implements TextWatcher
       : android.text.TextDirectionHeuristics.LTR;
   }
 
+  /** Font of what will be typed at the cursor, [null] for the note's font. */
+  String typing_font()
+  {
+    int a = Math.max(0, getSelectionStart()), b = Math.max(0, getSelectionEnd());
+    return typing_font(Math.min(a, b), Math.max(a, b));
+  }
+
+  private String typing_font(int a, int b)
+  {
+    return (a == b && a == _next_at) ? _next_font : FontSpan.typing(getText(), a, b);
+  }
+
+  /** What's typed next is in this font, until the cursor is moved. */
+  void set_next_font(String id)
+  {
+    _next_at = Math.max(0, getSelectionEnd());
+    _next_font = id;
+    if (hasSelection())
+      setSelection(_next_at);
+  }
+
   /** The keys of the keyboard are drawn in the font at the cursor. */
   void update_keys_font()
   {
-    int a = Math.max(0, getSelectionStart()), b = Math.max(0, getSelectionEnd());
-    String id = FontSpan.typing(getText(), Math.min(a, b), Math.max(a, b));
+    String id = typing_font();
     KeysFont.set(id == null ? _note_font : id);
   }
 
@@ -136,6 +160,7 @@ public final class CodeEditText extends EditText implements TextWatcher
     Listener l = _listener;
     _listener = null; // Not an edit
     _quiet = true;
+    _next_at = -1;
     setText(text);
     FontSpan.load(getContext(), getText(), fonts);
     _quiet = false;
@@ -228,7 +253,7 @@ public final class CodeEditText extends EditText implements TextWatcher
       ? FontSpan.list((android.text.Spanned)s, start, start + count) : null;
     _typed_start = start;
     _typed_end = start + after;
-    _typed_font = FontSpan.typing(getText(), start, start + count);
+    _typed_font = typing_font(start, start + count);
   }
 
   // Also declared by TextView, which calls it from its constructor.
@@ -252,8 +277,7 @@ public final class CodeEditText extends EditText implements TextWatcher
     {
       int a = _typed_start, b = Math.min(_typed_end, s.length());
       _typed_end = a;
-      String f = a < b ? FontSpan.typing(s, a, b) : _typed_font;
-      if (f == null ? _typed_font != null : !f.equals(_typed_font))
+      if (a < b && !FontSpan.is(s, a, b, _typed_font))
         FontSpan.apply(getContext(), s, a, b, _typed_font);
     }
     _lines.update(s);
@@ -288,6 +312,8 @@ public final class CodeEditText extends EditText implements TextWatcher
   protected void onSelectionChanged(int a, int b)
   {
     super.onSelectionChanged(a, b);
+    if (a != b || a != _next_at)
+      _next_at = -1;
     if (_listener != null)
       _listener.on_edited(false);
   }

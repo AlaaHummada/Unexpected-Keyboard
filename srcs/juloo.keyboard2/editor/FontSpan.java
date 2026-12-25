@@ -66,13 +66,32 @@ final class FontSpan extends MetricAffectingSpan
       font. */
   static String typing(Spanned s, int start, int end)
   {
+    String id = null;
     for (FontSpan f : s.getSpans(start, end, FontSpan.class))
     {
       int a = s.getSpanStart(f), b = s.getSpanEnd(f);
-      if (start < end ? (a <= start && b > start) : (b >= start && (a < start || a == b)))
-        return f.id;
+      if (start == end && a == b && a == start)
+        return f.id; // The text was just deleted, it might be a correction
+      if (start < end ? (a <= start && b > start) : (a < start && b >= start))
+        id = f.id;
     }
-    return null;
+    return id;
+  }
+
+  /** Whether [start, end] is entirely in this font and no other. */
+  static boolean is(Spanned s, int start, int end, String id)
+  {
+    int n = 0;
+    for (FontSpan f : s.getSpans(start, end, FontSpan.class))
+    {
+      int a = s.getSpanStart(f), b = s.getSpanEnd(f);
+      if (a >= end || b <= start)
+        continue;
+      if (!f.id.equals(id) || a > start || b < end)
+        return false;
+      n++;
+    }
+    return n == (id == null ? 0 : 1);
   }
 
   /** What's typed at the end is in the same font. */

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Old Persian cuneiform, placed like QWERTY. Each key is a consonant with a, its top swipe with i and its bottom-left swipe with u. The last keys have the word divider and the signs for whole words: king, god, country, earth, Ahuramazda. -->
+<keyboard name="Old Persian Cuneiform 𐎠𐎲𐎼" script="old_persian" locale_extra_keys="false">
+  <row>
+    <key c="𐎰" ne="1" indication="θa"/>
+    <key c="𐎺" n="𐎻" ne="2" indication="va"/>
+    <key c="𐏂" ne="3" indication="ça"/>
+    <key c="𐎼" ne="4" sw="𐎽" indication="ra"/>
+    <key c="𐎫" ne="5" sw="𐎬" indication="ta"/>
+    <key c="𐎹" ne="6" indication="ya"/>
+    <key c="𐎢" ne="7" indication="u"/>
+    <key c="𐎡" ne="8" indication="i"/>
+    <key c="𐎧" ne="9" indication="xa"/>
+    <key c="𐎱" ne="0" indication="pa"/>
+  </row>
+  <row>
+    <key width="1.111" c="𐎠" indication="a"/>
+    <key width="1.111" c="𐎿" indication="sa"/>
+    <key width="1.111" c="𐎭" n="𐎮" sw="𐎯" indication="da"/>
+    <key width="1.111" c="𐎳" indication="fa"/>
+    <key width="1.111" c="𐎥" sw="𐎦" indication="ga"/>
+    <key width="1.111" c="𐏃" indication="ha"/>
+    <key width="1.111" c="𐎩" n="𐎪" indication="ja"/>
+    <key width="1.111" c="𐎣" sw="𐎤" indication="ka"/>
+    <key width="1.112" c="𐎾" indication="la"/>
+  </row>
+  <row>
+    <key width="0.952" c="𐏀" n="𐏑" ne="𐏒" indication="za"/>
+    <key width="0.952" c="𐏁" n="𐏓" ne="𐏔" indication="ša"/>
+    <key width="0.952" c="𐎨" n="𐏕" indication="ca"/>
+    <key width="0.952" c="𐎲" indication="ba"/>
+    <key width="0.952" c="𐎴" sw="𐎵" indication="na"/>
+    <key width="0.952" c="𐎶" n="𐎷" sw="𐎸" indication="ma"/>
+    <key width="0.952" c="𐏐" nw="𐏋" ne="𐏎" indication="king god"/>
+    <key width="0.952" c="𐏌" nw="𐏍" ne="𐏏" indication="country"/>
+    <key width="0.952" c="𐏈" nw="𐏉" ne="𐏊" indication="Ahuramazda"/>
+    <key width="1.432" role="action" c="backspace" n="delete"/>
+  </row>
+</keyboard>

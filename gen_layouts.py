@@ -7,9 +7,26 @@ import itertools as it
 import sys, os, glob
 import xml.etree.ElementTree as XML
 
-# Layouts first in the list (these are the programming layouts). Other layouts
-# are sorted alphabetically.
-FIRST_LAYOUTS = [ "latn_qwerty_us", "latn_colemak", "latn_dvorak" ]
+# Sections of the list, in order. A layout goes into the first section that has
+# its id or a prefix of it (ending with '_'). Layouts are listed in the same
+# order as here, then by name.
+GROUPS = [
+    ("compact", [ "latn_qwerty_en_tr", "arab_extended", "arab_minimal",
+                 "latn_minimal", "latn_qwerty_minimal",
+                 "jpan_hiragana_minimal" ]),
+    ("english", [ "latn_qwerty_us", "latn_qwerty_gb", "latn_colemak",
+                 "latn_dvorak", "latn_workman_us", "latn_neo2", "latn_bone",
+                 "latn_qwerty_apl", "latn_qwerty_bqn" ]),
+    ("style", [ "style_" ]),
+    ("ancient", [ "phnx_", "armi_", "syrc_", "hebr_biblical",
+                 "sarb_", "egyp_", "xsux_", "ugar_", "xpeo_",
+                 "orkh_", "runr_", "goth_", "ital_", "ogam_" ]),
+    ("arabic", [ "arab_", "urdu_" ]),
+    ("latin", [ "latn_", "latin_" ]),
+    ("cyrillic", [ "cyrl_", "grek_" ]),
+    ("indic", [ "beng_", "deva_", "guj_", "kann_", "sinhala_", "tamil_" ]),
+    ("other", [ "" ]),
+]
 
 # Read a layout from a file. Returns [None] if [fname] is not a layout.
 def read_layout(fname):
@@ -30,13 +47,23 @@ def read_layouts(files):
         else:
             yield (layout_id, layout["name"])
 
-# Sort layouts alphabetically, except for layouts in FIRST_LAYOUTS, which are
-# placed at the top.
+# Position of a layout in the list: index of its group, index in the group.
+def position(layout_id):
+    for g, (_, ids) in enumerate(GROUPS):
+        for i, prefix in enumerate(ids):
+            if layout_id == prefix or (prefix.endswith("_") or prefix == "") \
+                    and layout_id.startswith(prefix):
+                return g, i
+    raise Exception("No group for layout %s" % layout_id)
+
 # Returns a list. 'layouts' can be an iterator.
 def sort_layouts(layouts):
-    layouts = dict(layouts)
-    head = [ (lid, layouts.pop(lid)) for lid in FIRST_LAYOUTS ]
-    return head + sorted(layouts.items())
+    return sorted(layouts, key=lambda l: (position(l[0]), l[1], l[0]))
+
+def group_name(layout_id):
+    if layout_id in ["system", "custom"]:
+        return ""
+    return "@string/layout_group_" + GROUPS[position(layout_id)[0]][0]
 
 # Write the XML arrays used in the preferences.
 def generate_arrays(out, layouts):
@@ -55,6 +82,7 @@ def generate_arrays(out, layouts):
     root.append(XML.Comment(text=" DO NOT EDIT. This file is generated, run 'gradle genLayoutsList'. "))
     root.append(mk_array("string-array", "pref_layout_values", values_items))
     root.append(mk_array("string-array", "pref_layout_entries", entries_items))
+    root.append(mk_array("string-array", "pref_layout_groups", map(group_name, values_items)))
     root.append(mk_array("integer-array", "layout_ids", ids_items))
     XML.indent(root)
     XML.ElementTree(element=root).write(out, encoding="utf-8", xml_declaration=True)

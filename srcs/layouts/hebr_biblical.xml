@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Biblical Hebrew with every vowel point and accent. The top row has the vowels. The accents (teamim) are on the top corners of the letters: the separating ones on the first row of letters, the joining ones on the second. -->
+<keyboard name="Biblical Hebrew בְּרֵאשִׁית" script="hebrew" locale_extra_keys="false">
+  <row height="0.85">
+    <key c="◌ְ:'ְ'" n="◌֯:'֯'" indication="sheva"/>
+    <key c="◌ַ:'ַ'" n="◌ֲ:'ֲ'" indication="a"/>
+    <key c="◌ָ:'ָ'" n="◌ֳ:'ֳ'" ne="◌ׇ:'ׇ'" indication="ā"/>
+    <key c="◌ֶ:'ֶ'" n="◌ֱ:'ֱ'" indication="e"/>
+    <key c="◌ֵ:'ֵ'" indication="ē"/>
+    <key c="◌ִ:'ִ'" indication="i"/>
+    <key c="◌ֹ:'ֹ'" n="◌ֺ:'ֺ'" indication="o"/>
+    <key c="◌ֻ:'ֻ'" indication="u"/>
+    <key c="◌ּ:'ּ'" n="◌ֿ:'ֿ'" indication="dagesh"/>
+    <key c="◌ֽ:'ֽ'" nw="׃" n="־" ne="׀" indication="meteg"/>
+  </row>
+  <row>
+    <key width="1.25" c="ק" nw="◌֑:'֑'" n="◌֡:'֡'" ne="◌֒:'֒'"/>
+    <key width="1.25" c="ר" nw="◌֓:'֓'" n="◌֫:'֫'" ne="◌֔:'֔'"/>
+    <key width="1.25" c="א" nw="◌֕:'֕'" n="◌֭:'֭'" ne="◌֖:'֖'"/>
+    <key width="1.25" c="ט" nw="◌֗:'֗'" n="◌֮:'֮'" ne="◌֘:'֘'"/>
+    <key width="1.25" c="ו" nw="◌֙:'֙'" ne="◌֚:'֚'"/>
+    <key width="1.25" c="ן" nw="◌֛:'֛'" ne="◌֜:'֜'"/>
+    <key width="1.25" c="ם" nw="◌֝:'֝'" ne="◌֞:'֞'"/>
+    <key width="1.25" c="פ" nw="◌֟:'֟'" ne="◌֠:'֠'"/>
+  </row>
+  <row>
+    <key c="ש" ne="◌֣:'֣'" sw="◌ׂ:'ׂ'" se="◌ׁ:'ׁ'"/>
+    <key c="ד" n="◌ׄ:'ׄ'" ne="◌֤:'֤'"/>
+    <key c="ג" n="◌ׅ:'ׅ'" ne="◌֥:'֥'"/>
+    <key c="כ" n="׆" ne="◌֦:'֦'"/>
+    <key c="ע" n="׳" ne="◌֧:'֧'"/>
+    <key c="י" n="״" ne="◌֨:'֨'"/>
+    <key c="ח" ne="◌֩:'֩'"/>
+    <key c="ל" ne="◌֪:'֪'"/>
+    <key c="ך" ne="◌֬:'֬'"/>
+    <key c="ף" ne="◌֢:'֢'"/>
+  </row>
+  <row>
+    <key c="ז" ne="1" sw="."/>
+    <key c="ס" ne="2" sw=","/>
+    <key c="ב" ne="3" sw="\?"/>
+    <key c="ה" ne="4" sw="!"/>
+    <key c="נ" ne="5" sw=":"/>
+    <key c="מ" ne="6" sw="-"/>
+    <key c="צ" ne="7" sw="("/>
+    <key c="ת" ne="8" sw=")"/>
+    <key c="ץ" n="0" ne="9" sw="'"/>
+    <key role="action" c="backspace" n="delete"/>
+  </row>
+</keyboard>

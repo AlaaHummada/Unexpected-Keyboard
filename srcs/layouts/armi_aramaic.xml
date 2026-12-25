@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Imperial Aramaic, placed like the Arabic keyboard. The section sign and the Aramaic numbers are on the top swipes. -->
+<keyboard name="Imperial Aramaic 𐡀𐡁𐡂" script="aramaic" locale_extra_keys="false">
+  <row>
+    <key width="1.25" c="𐡑" n="𐡘" ne="1" indication="ص"/>
+    <key width="1.25" c="𐡒" n="𐡙" ne="2" indication="ق"/>
+    <key width="1.25" c="𐡐" n="𐡚" ne="3" indication="ف"/>
+    <key width="1.25" c="𐡏" n="𐡛" ne="4" indication="ع"/>
+    <key width="1.25" c="𐡄" n="𐡜" ne="5" indication="ه"/>
+    <key width="1.25" c="𐡇" n="𐡝" ne="6" indication="ح"/>
+    <key width="1.25" c="𐡂" n="𐡞" ne="7" indication="ج"/>
+    <key width="1.25" c="𐡃" n="𐡟" ne="8" indication="د"/>
+  </row>
+  <row>
+    <key width="1.25" c="𐡔" n="𐡗" ne="9" indication="ش"/>
+    <key width="1.25" c="𐡉" ne="0" indication="ي"/>
+    <key width="1.25" c="𐡁" indication="ب"/>
+    <key width="1.25" c="𐡋" indication="ل"/>
+    <key width="1.25" c="𐡀" indication="ا"/>
+    <key width="1.25" c="𐡕" indication="ت"/>
+    <key width="1.25" c="𐡍" indication="ن"/>
+    <key width="1.25" c="𐡌" indication="م"/>
+  </row>
+  <row>
+    <key width="1.333" c="𐡊" nw="." ne="," indication="ك"/>
+    <key width="1.333" c="𐡈" nw="\?" ne="!" indication="ط"/>
+    <key width="1.333" c="𐡓" nw=":" ne="-" indication="ر"/>
+    <key width="1.333" c="𐡅" nw="(" ne=")" indication="و"/>
+    <key width="1.333" c="𐡆" nw="'" ne="&quot;" indication="ز"/>
+    <key width="1.333" c="𐡎" nw="/" ne=";" indication="س"/>
+    <key width="2.002" role="action" c="backspace" n="delete"/>
+  </row>
+</keyboard>

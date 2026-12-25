@@ -8,7 +8,6 @@ import android.content.res.Resources;
 import android.content.res.TypedArray;
 import android.util.AttributeSet;
 import android.view.View;
-import android.widget.ArrayAdapter;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -166,7 +165,8 @@ public class LayoutsPreference extends ListGroupPreference<LayoutsPreference.Lay
             }}));
     header.add(new HeaderButton(ctx.getString(R.string.designer_new),
           new Runnable() { public void run() { design_new(callback); }}));
-    layout_list_dialog(null, header, true, new LayoutPicked() {
+    layout_list_dialog(null, header, true, (prev instanceof NamedLayout)
+        ? ((NamedLayout)prev).name : null, new LayoutPicked() {
       public void on_picked(String name) { on_layout_picked(callback, name); }
     });
   }
@@ -183,7 +183,7 @@ public class LayoutsPreference extends ListGroupPreference<LayoutsPreference.Lay
             open_designer(callback, m, true);
           }}));
     layout_list_dialog(ctx.getString(R.string.designer_start_title), header,
-        false, new LayoutPicked() {
+        false, null, new LayoutPicked() {
           public void on_picked(String name) { design_copy(callback, name); }
         });
   }
@@ -229,16 +229,16 @@ public class LayoutsPreference extends ListGroupPreference<LayoutsPreference.Lay
 
   /** List of layouts with a search box on top. [header] are buttons shown
       above the list. [special] is whether to show the "system" and "custom"
-      entries. */
+      entries. [current] is highlighted, it might be [null]. */
   void layout_list_dialog(String title, List<HeaderButton> header,
-      final boolean special, final LayoutPicked picked)
+      boolean special, String current, final LayoutPicked picked)
   {
     final Context ctx = getContext();
     final AlertDialog[] dialog = new AlertDialog[1];
-    final List<Integer> shown = new ArrayList<Integer>();
-    final List<String> shown_names = new ArrayList<String>();
-    final ArrayAdapter<String> layouts = new ArrayAdapter<String>(ctx,
-        android.R.layout.simple_list_item_1, shown_names);
+    final LayoutListAdapter layouts = new LayoutListAdapter(ctx,
+        get_layout_names(ctx.getResources()), _layout_display_names,
+        ctx.getResources().getStringArray(R.array.pref_layout_groups),
+        special, current);
     float d = ctx.getResources().getDisplayMetrics().density;
     android.widget.LinearLayout box = new android.widget.LinearLayout(ctx);
     box.setOrientation(android.widget.LinearLayout.VERTICAL);
@@ -264,47 +264,29 @@ public class LayoutsPreference extends ListGroupPreference<LayoutsPreference.Lay
       box.addView(b, bp);
     }
     box.addView(search, lp);
-    android.widget.ListView list = new android.widget.ListView(ctx);
+    final android.widget.ListView list = new android.widget.ListView(ctx);
     list.setAdapter(layouts);
+    list.setDivider(null);
     box.addView(list, new android.widget.LinearLayout.LayoutParams(-1, -1));
-    // Match every word of the query against the display name and the id.
-    final List<String> ids = get_layout_names(ctx.getResources());
-    final Runnable refresh = new Runnable() {
-      public void run()
-      {
-        String[] words = search.getText().toString().toLowerCase()
-          .trim().split("\\s+");
-        shown.clear();
-        shown_names.clear();
-        for (int i = 0; i < _layout_display_names.length; i++)
-        {
-          String hay = (_layout_display_names[i] + " " + ids.get(i)).toLowerCase();
-          boolean ok = special
-            || !(ids.get(i).equals("system") || ids.get(i).equals("custom"));
-          for (String w : words)
-            if (w.length() > 0 && !hay.contains(w)) { ok = false; break; }
-          if (ok)
-          {
-            shown.add(i);
-            shown_names.add(_layout_display_names[i]);
-          }
-        }
-        layouts.notifyDataSetChanged();
-      }
-    };
-    refresh.run();
     search.addTextChangedListener(new android.text.TextWatcher() {
       public void beforeTextChanged(CharSequence s, int a, int b, int c) {}
       public void onTextChanged(CharSequence s, int a, int b, int c) {}
-      public void afterTextChanged(android.text.Editable s) { refresh.run(); }
+      public void afterTextChanged(android.text.Editable s)
+      {
+        layouts.search(s.toString());
+        list.setSelection(0);
+      }
     });
     dialog[0] = new AlertDialog.Builder(ctx).setTitle(title).setView(box).create();
     list.setOnItemClickListener(new android.widget.AdapterView.OnItemClickListener() {
       public void onItemClick(android.widget.AdapterView<?> parent, View v,
           int pos, long id)
       {
+        String name = layouts.click(pos);
+        if (name == null) // A section was opened or closed
+          return;
         dialog[0].dismiss();
-        picked.on_picked(ids.get(shown.get(pos)));
+        picked.on_picked(name);
       }
     });
     dialog[0].show();

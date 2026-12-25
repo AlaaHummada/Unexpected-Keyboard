@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ogham, in its traditional order: each row is one of the four groups of letters. The later letters are above the vowels. -->
+<keyboard name="Irish Ogham ᚁᚂᚃ" script="ogham" locale_extra_keys="false">
+  <row>
+    <key width="2" c="ᚁ" n="ᚚ" ne="1" indication="b"/>
+    <key width="2" c="ᚂ" ne="2" indication="l"/>
+    <key width="2" c="ᚃ" ne="3" indication="f"/>
+    <key width="2" c="ᚄ" ne="4" indication="s"/>
+    <key width="2" c="ᚅ" ne="5" indication="n"/>
+  </row>
+  <row>
+    <key width="2" c="ᚆ" ne="6" indication="h"/>
+    <key width="2" c="ᚇ" ne="7" indication="d"/>
+    <key width="2" c="ᚈ" ne="8" indication="t"/>
+    <key width="2" c="ᚉ" ne="9" indication="c"/>
+    <key width="2" c="ᚊ" ne="0" indication="q"/>
+  </row>
+  <row>
+    <key width="2" c="ᚋ" indication="m"/>
+    <key width="2" c="ᚌ" indication="g"/>
+    <key width="2" c="ᚍ" indication="ng"/>
+    <key width="2" c="ᚎ" indication="z"/>
+    <key width="2" c="ᚏ" indication="r"/>
+  </row>
+  <row>
+    <key width="1.25" c="ᚐ" n="ᚕ" indication="a"/>
+    <key width="1.25" c="ᚑ" n="ᚖ" indication="o"/>
+    <key width="1.25" c="ᚒ" n="ᚗ" indication="u"/>
+    <key width="1.25" c="ᚓ" n="ᚘ" indication="e"/>
+    <key width="1.25" c="ᚔ" n="ᚙ" indication="i"/>
+    <key width="1.25" c="᚛" nw="," n="᚜" ne="." indication="start"/>
+    <key width="1.25" c="␣:' '" indication="space"/>
+    <key width="1.25" role="action" c="backspace" n="delete"/>
+  </row>
+</keyboard>

@@ -3,302 +3,498 @@
   <!-- DO NOT EDIT. This file is generated, run 'gradle genLayoutsList'. -->
   <string-array name="pref_layout_values">
     <item>system</item>
+    <item>latn_qwerty_en_tr</item>
+    <item>arab_extended</item>
+    <item>arab_minimal</item>
+    <item>latn_minimal</item>
+    <item>latn_qwerty_minimal</item>
+    <item>jpan_hiragana_minimal</item>
     <item>latn_qwerty_us</item>
+    <item>latn_qwerty_gb</item>
     <item>latn_colemak</item>
     <item>latn_dvorak</item>
+    <item>latn_workman_us</item>
+    <item>latn_neo2</item>
+    <item>latn_bone</item>
+    <item>latn_qwerty_apl</item>
+    <item>latn_qwerty_bqn</item>
+    <item>style_double</item>
+    <item>style_fraktur</item>
+    <item>style_fraktur_bold</item>
+    <item>style_roman_bold_italic</item>
+    <item>style_roman_bold</item>
+    <item>style_roman_italic</item>
+    <item>style_script_bold</item>
+    <item>style_script</item>
+    <item>style_small_caps</item>
+    <item>style_typewriter</item>
+    <item>phnx_phoenician</item>
+    <item>armi_aramaic</item>
+    <item>syrc_syriac</item>
+    <item>hebr_biblical</item>
+    <item>sarb_musnad</item>
+    <item>egyp_hieroglyphs</item>
+    <item>xsux_cuneiform</item>
+    <item>ugar_ugaritic</item>
+    <item>xpeo_old_persian</item>
+    <item>orkh_old_turkic</item>
+    <item>runr_runes</item>
+    <item>goth_gothic</item>
+    <item>ital_etruscan</item>
+    <item>ogam_ogham</item>
     <item>arab_alt</item>
-    <item>arab_extended</item>
-    <item>arab_hamvaj_tly</item>
-    <item>arab_minimal</item>
     <item>arab_pc</item>
-    <item>arab_pc_ckb</item>
-    <item>arab_pc_ckb_fa</item>
     <item>arab_pc_hindu</item>
+    <item>arab_pc_ckb_fa</item>
+    <item>arab_pc_ckb</item>
     <item>arab_pc_ir</item>
-    <item>armn_cpbsmo</item>
-    <item>armn_kvertc</item>
-    <item>beng_assamese</item>
-    <item>beng_national</item>
-    <item>beng_provat</item>
-    <item>cyrl_fcuzhen_mn</item>
-    <item>cyrl_jcuken_as</item>
-    <item>cyrl_jcuken_kk</item>
-    <item>cyrl_jcuken_ru</item>
-    <item>cyrl_jcuken_uk</item>
-    <item>cyrl_jiuken</item>
-    <item>cyrl_lynyertdz_mk</item>
-    <item>cyrl_lynyertz_sr</item>
-    <item>cyrl_ueishsht</item>
-    <item>cyrl_yaverti</item>
-    <item>cyrl_yawerty</item>
-    <item>cyrl_yqukeng_tj</item>
-    <item>cyrl_yxukeng_os</item>
-    <item>deva_alt</item>
-    <item>deva_inscript</item>
-    <item>deva_phonetic_in</item>
-    <item>georgian_mes</item>
-    <item>georgian_qwerty</item>
-    <item>grek_qwerty</item>
-    <item>guj_phonetic_in</item>
-    <item>hang_dubeolsik_kr</item>
-    <item>hebr_1_il</item>
-    <item>hebr_2_il</item>
-    <item>jpan_hiragana_minimal</item>
-    <item>kann_kannada</item>
-    <item>latin_kbdtuf_tr</item>
+    <item>arab_hamvaj_tly</item>
+    <item>urdu_phonetic_ur</item>
     <item>latn_azerty_be</item>
     <item>latn_azerty_fr</item>
     <item>latn_bepo_fr</item>
-    <item>latn_bone</item>
-    <item>latn_minimal</item>
-    <item>latn_neo2</item>
-    <item>latn_qwerty_apl</item>
     <item>latn_qwerty_az</item>
-    <item>latn_qwerty_bqn</item>
     <item>latn_qwerty_br</item>
-    <item>latn_qwerty_cy</item>
     <item>latn_qwerty_cz</item>
     <item>latn_qwerty_da</item>
-    <item>latn_qwerty_en_tr</item>
     <item>latn_qwerty_es</item>
-    <item>latn_qwerty_et</item>
     <item>latn_qwerty_fi</item>
-    <item>latn_qwerty_ga</item>
-    <item>latn_qwerty_gb</item>
     <item>latn_qwerty_haw</item>
-    <item>latn_qwerty_hu</item>
-    <item>latn_qwerty_is</item>
+    <item>latn_qwerty_ga</item>
     <item>latn_qwerty_jp</item>
-    <item>latn_qwerty_kk</item>
-    <item>latn_qwerty_lt</item>
     <item>latn_qwerty_lv</item>
-    <item>latn_qwerty_minimal</item>
+    <item>latn_qwerty_lt</item>
+    <item>latn_qwerty_hu</item>
     <item>latn_qwerty_mt</item>
     <item>latn_qwerty_no</item>
+    <item>latn_qwerty_uz</item>
     <item>latn_qwerty_pl</item>
+    <item>latn_qwerty_kk</item>
     <item>latn_qwerty_ro</item>
-    <item>latn_qwerty_se</item>
     <item>latn_qwerty_sk</item>
     <item>latn_qwerty_sr</item>
+    <item>latn_qwerty_se</item>
     <item>latn_qwerty_tly</item>
     <item>latn_qwerty_tr</item>
-    <item>latn_qwerty_uz</item>
     <item>latn_qwerty_vi</item>
+    <item>latn_qwerty_cy</item>
+    <item>latn_qwerty_et</item>
+    <item>latn_qwerty_is</item>
     <item>latn_qwertz</item>
-    <item>latn_qwertz_cz</item>
+    <item>latn_qwertz_sq</item>
     <item>latn_qwertz_cz_diacritics</item>
-    <item>latn_qwertz_cz_multifunctional</item>
+    <item>latn_qwertz_cz</item>
     <item>latn_qwertz_de</item>
-    <item>latn_qwertz_fr_ch</item>
     <item>latn_qwertz_hu</item>
     <item>latn_qwertz_sk</item>
-    <item>latn_qwertz_sq</item>
+    <item>latn_qwertz_fr_ch</item>
+    <item>latn_qwertz_cz_multifunctional</item>
     <item>latn_qzerty_it</item>
-    <item>latn_workman_us</item>
-    <item>shaw_imperial_en</item>
+    <item>latin_kbdtuf_tr</item>
+    <item>cyrl_yxukeng_os</item>
+    <item>cyrl_yqukeng_tj</item>
+    <item>cyrl_jcuken_as</item>
+    <item>cyrl_lynyertdz_mk</item>
+    <item>cyrl_lynyertz_sr</item>
+    <item>cyrl_jiuken</item>
+    <item>cyrl_jcuken_ru</item>
+    <item>cyrl_jcuken_uk</item>
+    <item>cyrl_jcuken_kk</item>
+    <item>cyrl_ueishsht</item>
+    <item>cyrl_fcuzhen_mn</item>
+    <item>cyrl_yaverti</item>
+    <item>cyrl_yawerty</item>
+    <item>grek_qwerty</item>
+    <item>beng_assamese</item>
+    <item>beng_national</item>
+    <item>beng_provat</item>
+    <item>deva_inscript</item>
+    <item>deva_alt</item>
+    <item>deva_phonetic_in</item>
+    <item>guj_phonetic_in</item>
+    <item>kann_kannada</item>
     <item>sinhala_phonetic</item>
     <item>tamil_default</item>
-    <item>urdu_phonetic_ur</item>
+    <item>hebr_1_il</item>
+    <item>hebr_2_il</item>
+    <item>shaw_imperial_en</item>
+    <item>armn_cpbsmo</item>
+    <item>armn_kvertc</item>
+    <item>georgian_mes</item>
+    <item>georgian_qwerty</item>
+    <item>hang_dubeolsik_kr</item>
     <item>custom</item>
   </string-array>
   <string-array name="pref_layout_entries">
     <item>@string/pref_layout_e_system</item>
+    <item>English Turkish</item>
+    <item>Arabic Extended</item>
+    <item>Arabic Minimal</item>
+    <item>Latin Minimal</item>
+    <item>QWERTY Minimal</item>
+    <item>Hiragana Minimal</item>
     <item>QWERTY (US)</item>
+    <item>QWERTY (UK)</item>
     <item>Colemak</item>
     <item>Dvorak</item>
+    <item>WORKMAN (US)</item>
+    <item>Neo 2</item>
+    <item>Bone</item>
+    <item>QWERTY (APL)</item>
+    <item>QWERTY (BQN)</item>
+    <item>Double-Struck 𝔸𝕓𝕔</item>
+    <item>Fraktur 𝔄𝔟𝔠</item>
+    <item>Gothic Bold 𝕬𝖇𝖈</item>
+    <item>Roman Bold Italic 𝑨𝒃𝒄</item>
+    <item>Roman Bold 𝐀𝐛𝐜</item>
+    <item>Roman Italic 𝐴𝑏𝑐</item>
+    <item>Script Bold 𝓐𝓫𝓬</item>
+    <item>Script 𝒜𝒷𝒸</item>
+    <item>Small Caps Aʙᴄ</item>
+    <item>Typewriter 𝙰𝚋𝚌</item>
+    <item>Phoenician 𐤀𐤁𐤂</item>
+    <item>Imperial Aramaic 𐡀𐡁𐡂</item>
+    <item>Syriac Aramaic ܐܒܓ</item>
+    <item>Biblical Hebrew בְּרֵאשִׁית</item>
+    <item>South Arabian Musnad 𐩱𐩨𐩴</item>
+    <item>Hieroglyphs 𓀀𓂀𓋹</item>
+    <item>Akkadian Cuneiform 𒀀𒁀𒂵</item>
+    <item>Ugaritic 𐎀𐎁𐎂</item>
+    <item>Old Persian Cuneiform 𐎠𐎲𐎼</item>
+    <item>Orkhon Göktürk 𐱅𐰇𐰼𐰜</item>
+    <item>Germanic Runes ᚠᚢᚦᚨᚱᚲ</item>
+    <item>Gothic (Wulfila) 𐌰𐌱𐌲</item>
+    <item>Etruscan Old Italic 𐌀𐌁𐌂</item>
+    <item>Irish Ogham ᚁᚂᚃ</item>
     <item>Arabic Alt</item>
-    <item>Arabic Extended</item>
-    <item>Talysh (تالشی همواج)</item>
-    <item>Arabic Minimal</item>
     <item>Arabic PC</item>
-    <item>Kurdish (کوردی) QWERTY</item>
-    <item>Central Kurdish (سۆرانی) Persian Layout</item>
     <item>Arabic PC (Hindu numerals)</item>
+    <item>Central Kurdish (سۆرانی) Persian Layout</item>
+    <item>Kurdish (کوردی) QWERTY</item>
     <item>Persian PC</item>
-    <item>ՃՓԲՍՄՈ</item>
-    <item>ՔՎԸՐՏՃ</item>
-    <item>অসমীয়া (Assamese)</item>
-    <item>বাংলা (জাতীয়)</item>
-    <item>বাংলা (প্রভাত)</item>
-    <item>ФЦУЖЭН (Монгол)</item>
-    <item>ЈЦУКЕН (Всисловѣнск)</item>
-    <item>ЙЦУКЕН (Қазақша)</item>
-    <item>ЙЦУКЕН (Русский)</item>
-    <item>ЙЦУКЕН (Українська)</item>
-    <item>ЙІУКЕН</item>
-    <item>ЉЊЕРТЅ (Македонски)</item>
-    <item>ЉЊЕРТЗ (Српски)</item>
-    <item>УЕИШЩ (Български, БДС)</item>
-    <item>ЯВЕРТЪ</item>
-    <item>ЯВЕРТЫ</item>
-    <item>Tajiki Persian (Тоҷикӣ)</item>
-    <item>Old Church Slavonic (Црькъвьнословѣньскъ ѩзыкъ)</item>
-    <item>देवनागरी (हिंदी)-2</item>
-    <item>देवनागरी (हिंदी)-1</item>
-    <item>हिन्दी फोनेटिक - Hindi Phonetic</item>
-    <item>ქართული (MES)</item>
-    <item>ქართული (QWERTY)</item>
-    <item>QWERTY (Greek)</item>
-    <item>ગુજરાતી ફોનેટિક - Gujarati Phonetic</item>
-    <item>두벌식 (Korean)</item>
-    <item>Hebrew 1</item>
-    <item>Hebrew 2</item>
-    <item>Hiragana Minimal</item>
-    <item>ಕನ್ನಡ - Kannada</item>
-    <item>Turkish F</item>
+    <item>Talysh (تالشی همواج)</item>
+    <item>Urdu Phonetic</item>
     <item>AZERTY (Belgian)</item>
     <item>AZERTY (Français)</item>
     <item>BEPO (Français)</item>
-    <item>Bone</item>
-    <item>Latin Minimal</item>
-    <item>Neo 2</item>
-    <item>QWERTY (APL)</item>
     <item>QWERTY (Azərbaycanca)</item>
-    <item>QWERTY (BQN)</item>
     <item>QWERTY (Brasileiro)</item>
-    <item>QWERTY (Welsh)</item>
     <item>QWERTY (Czech)</item>
     <item>QWERTY (Danish)</item>
-    <item>English Turkish</item>
     <item>QWERTY (Español)</item>
-    <item>QWERTY (eesti)</item>
     <item>QWERTY (Finnish)</item>
-    <item>QWERTY (Irish)</item>
-    <item>QWERTY (UK)</item>
     <item>QWERTY (Hawaiian)</item>
-    <item>QWERTY (Magyar)</item>
-    <item>QWERTY (Íslenska)</item>
+    <item>QWERTY (Irish)</item>
     <item>QWERTY (Japan)</item>
-    <item>QWERTY (Qazaqşa)</item>
-    <item>QWERTY (Lietuviškai)</item>
     <item>QWERTY (Latvian)</item>
-    <item>QWERTY Minimal</item>
+    <item>QWERTY (Lietuviškai)</item>
+    <item>QWERTY (Magyar)</item>
     <item>QWERTY (Malti)</item>
     <item>QWERTY (Norwegian)</item>
+    <item>QWERTY (Oʻzbekcha)</item>
     <item>QWERTY (Polski)</item>
+    <item>QWERTY (Qazaqşa)</item>
     <item>QWERTY (Română)</item>
-    <item>QWERTY (Swedish)</item>
     <item>QWERTY (Slovak)</item>
     <item>QWERTY (Srpski, latinica)</item>
+    <item>QWERTY (Swedish)</item>
     <item>QWERTY (Talysh New Latin)</item>
     <item>QWERTY (Türkçe)</item>
-    <item>QWERTY (Oʻzbekcha)</item>
     <item>QWERTY (Vietnamese)</item>
+    <item>QWERTY (Welsh)</item>
+    <item>QWERTY (eesti)</item>
+    <item>QWERTY (Íslenska)</item>
     <item>QWERTZ</item>
-    <item>QWERTZ (Czech)</item>
+    <item>QWERTZ (Albanian)</item>
     <item>QWERTZ (Czech with diacritic keys)</item>
-    <item>QWERTZ Multifunctional (Czech)</item>
+    <item>QWERTZ (Czech)</item>
     <item>QWERTZ (Deutsch)</item>
-    <item>QWERTZ (Swiss French)</item>
     <item>QWERTZ (Magyar)</item>
     <item>QWERTZ (Slovak)</item>
-    <item>QWERTZ (Albanian)</item>
+    <item>QWERTZ (Swiss French)</item>
+    <item>QWERTZ Multifunctional (Czech)</item>
     <item>QZERTY (Italiano)</item>
-    <item>WORKMAN (US)</item>
-    <item>Shaw Imperial</item>
+    <item>Turkish F</item>
+    <item>Old Church Slavonic (Црькъвьнословѣньскъ ѩзыкъ)</item>
+    <item>Tajiki Persian (Тоҷикӣ)</item>
+    <item>ЈЦУКЕН (Всисловѣнск)</item>
+    <item>ЉЊЕРТЅ (Македонски)</item>
+    <item>ЉЊЕРТЗ (Српски)</item>
+    <item>ЙІУКЕН</item>
+    <item>ЙЦУКЕН (Русский)</item>
+    <item>ЙЦУКЕН (Українська)</item>
+    <item>ЙЦУКЕН (Қазақша)</item>
+    <item>УЕИШЩ (Български, БДС)</item>
+    <item>ФЦУЖЭН (Монгол)</item>
+    <item>ЯВЕРТЪ</item>
+    <item>ЯВЕРТЫ</item>
+    <item>QWERTY (Greek)</item>
+    <item>অসমীয়া (Assamese)</item>
+    <item>বাংলা (জাতীয়)</item>
+    <item>বাংলা (প্রভাত)</item>
+    <item>देवनागरी (हिंदी)-1</item>
+    <item>देवनागरी (हिंदी)-2</item>
+    <item>हिन्दी फोनेटिक - Hindi Phonetic</item>
+    <item>ગુજરાતી ફોનેટિક - Gujarati Phonetic</item>
+    <item>ಕನ್ನಡ - Kannada</item>
     <item>සිංහල</item>
     <item>தமிழ்</item>
-    <item>Urdu Phonetic</item>
+    <item>Hebrew 1</item>
+    <item>Hebrew 2</item>
+    <item>Shaw Imperial</item>
+    <item>ՃՓԲՍՄՈ</item>
+    <item>ՔՎԸՐՏՃ</item>
+    <item>ქართული (MES)</item>
+    <item>ქართული (QWERTY)</item>
+    <item>두벌식 (Korean)</item>
     <item>@string/pref_layout_e_custom</item>
+  </string-array>
+  <string-array name="pref_layout_groups">
+    <item />
+    <item>@string/layout_group_compact</item>
+    <item>@string/layout_group_compact</item>
+    <item>@string/layout_group_compact</item>
+    <item>@string/layout_group_compact</item>
+    <item>@string/layout_group_compact</item>
+    <item>@string/layout_group_compact</item>
+    <item>@string/layout_group_english</item>
+    <item>@string/layout_group_english</item>
+    <item>@string/layout_group_english</item>
+    <item>@string/layout_group_english</item>
+    <item>@string/layout_group_english</item>
+    <item>@string/layout_group_english</item>
+    <item>@string/layout_group_english</item>
+    <item>@string/layout_group_english</item>
+    <item>@string/layout_group_english</item>
+    <item>@string/layout_group_style</item>
+    <item>@string/layout_group_style</item>
+    <item>@string/layout_group_style</item>
+    <item>@string/layout_group_style</item>
+    <item>@string/layout_group_style</item>
+    <item>@string/layout_group_style</item>
+    <item>@string/layout_group_style</item>
+    <item>@string/layout_group_style</item>
+    <item>@string/layout_group_style</item>
+    <item>@string/layout_group_style</item>
+    <item>@string/layout_group_ancient</item>
+    <item>@string/layout_group_ancient</item>
+    <item>@string/layout_group_ancient</item>
+    <item>@string/layout_group_ancient</item>
+    <item>@string/layout_group_ancient</item>
+    <item>@string/layout_group_ancient</item>
+    <item>@string/layout_group_ancient</item>
+    <item>@string/layout_group_ancient</item>
+    <item>@string/layout_group_ancient</item>
+    <item>@string/layout_group_ancient</item>
+    <item>@string/layout_group_ancient</item>
+    <item>@string/layout_group_ancient</item>
+    <item>@string/layout_group_ancient</item>
+    <item>@string/layout_group_ancient</item>
+    <item>@string/layout_group_arabic</item>
+    <item>@string/layout_group_arabic</item>
+    <item>@string/layout_group_arabic</item>
+    <item>@string/layout_group_arabic</item>
+    <item>@string/layout_group_arabic</item>
+    <item>@string/layout_group_arabic</item>
+    <item>@string/layout_group_arabic</item>
+    <item>@string/layout_group_arabic</item>
+    <item>@string/layout_group_latin</item>
+    <item>@string/layout_group_latin</item>
+    <item>@string/layout_group_latin</item>
+    <item>@string/layout_group_latin</item>
+    <item>@string/layout_group_latin</item>
+    <item>@string/layout_group_latin</item>
+    <item>@string/layout_group_latin</item>
+    <item>@string/layout_group_latin</item>
+    <item>@string/layout_group_latin</item>
+    <item>@string/layout_group_latin</item>
+    <item>@string/layout_group_latin</item>
+    <item>@string/layout_group_latin</item>
+    <item>@string/layout_group_latin</item>
+    <item>@string/layout_group_latin</item>
+    <item>@string/layout_group_latin</item>
+    <item>@string/layout_group_latin</item>
+    <item>@string/layout_group_latin</item>
+    <item>@string/layout_group_latin</item>
+    <item>@string/layout_group_latin</item>
+    <item>@string/layout_group_latin</item>
+    <item>@string/layout_group_latin</item>
+    <item>@string/layout_group_latin</item>
+    <item>@string/layout_group_latin</item>
+    <item>@string/layout_group_latin</item>
+    <item>@string/layout_group_latin</item>
+    <item>@string/layout_group_latin</item>
+    <item>@string/layout_group_latin</item>
+    <item>@string/layout_group_latin</item>
+    <item>@string/layout_group_latin</item>
+    <item>@string/layout_group_latin</item>
+    <item>@string/layout_group_latin</item>
+    <item>@string/layout_group_latin</item>
+    <item>@string/layout_group_latin</item>
+    <item>@string/layout_group_latin</item>
+    <item>@string/layout_group_latin</item>
+    <item>@string/layout_group_latin</item>
+    <item>@string/layout_group_latin</item>
+    <item>@string/layout_group_latin</item>
+    <item>@string/layout_group_latin</item>
+    <item>@string/layout_group_latin</item>
+    <item>@string/layout_group_latin</item>
+    <item>@string/layout_group_cyrillic</item>
+    <item>@string/layout_group_cyrillic</item>
+    <item>@string/layout_group_cyrillic</item>
+    <item>@string/layout_group_cyrillic</item>
+    <item>@string/layout_group_cyrillic</item>
+    <item>@string/layout_group_cyrillic</item>
+    <item>@string/layout_group_cyrillic</item>
+    <item>@string/layout_group_cyrillic</item>
+    <item>@string/layout_group_cyrillic</item>
+    <item>@string/layout_group_cyrillic</item>
+    <item>@string/layout_group_cyrillic</item>
+    <item>@string/layout_group_cyrillic</item>
+    <item>@string/layout_group_cyrillic</item>
+    <item>@string/layout_group_cyrillic</item>
+    <item>@string/layout_group_indic</item>
+    <item>@string/layout_group_indic</item>
+    <item>@string/layout_group_indic</item>
+    <item>@string/layout_group_indic</item>
+    <item>@string/layout_group_indic</item>
+    <item>@string/layout_group_indic</item>
+    <item>@string/layout_group_indic</item>
+    <item>@string/layout_group_indic</item>
+    <item>@string/layout_group_indic</item>
+    <item>@string/layout_group_indic</item>
+    <item>@string/layout_group_other</item>
+    <item>@string/layout_group_other</item>
+    <item>@string/layout_group_other</item>
+    <item>@string/layout_group_other</item>
+    <item>@string/layout_group_other</item>
+    <item>@string/layout_group_other</item>
+    <item>@string/layout_group_other</item>
+    <item>@string/layout_group_other</item>
+    <item />
   </string-array>
   <integer-array name="layout_ids">
     <item>-1</item>
+    <item>@xml/latn_qwerty_en_tr</item>
+    <item>@xml/arab_extended</item>
+    <item>@xml/arab_minimal</item>
+    <item>@xml/latn_minimal</item>
+    <item>@xml/latn_qwerty_minimal</item>
+    <item>@xml/jpan_hiragana_minimal</item>
     <item>@xml/latn_qwerty_us</item>
+    <item>@xml/latn_qwerty_gb</item>
     <item>@xml/latn_colemak</item>
     <item>@xml/latn_dvorak</item>
+    <item>@xml/latn_workman_us</item>
+    <item>@xml/latn_neo2</item>
+    <item>@xml/latn_bone</item>
+    <item>@xml/latn_qwerty_apl</item>
+    <item>@xml/latn_qwerty_bqn</item>
+    <item>@xml/style_double</item>
+    <item>@xml/style_fraktur</item>
+    <item>@xml/style_fraktur_bold</item>
+    <item>@xml/style_roman_bold_italic</item>
+    <item>@xml/style_roman_bold</item>
+    <item>@xml/style_roman_italic</item>
+    <item>@xml/style_script_bold</item>
+    <item>@xml/style_script</item>
+    <item>@xml/style_small_caps</item>
+    <item>@xml/style_typewriter</item>
+    <item>@xml/phnx_phoenician</item>
+    <item>@xml/armi_aramaic</item>
+    <item>@xml/syrc_syriac</item>
+    <item>@xml/hebr_biblical</item>
+    <item>@xml/sarb_musnad</item>
+    <item>@xml/egyp_hieroglyphs</item>
+    <item>@xml/xsux_cuneiform</item>
+    <item>@xml/ugar_ugaritic</item>
+    <item>@xml/xpeo_old_persian</item>
+    <item>@xml/orkh_old_turkic</item>
+    <item>@xml/runr_runes</item>
+    <item>@xml/goth_gothic</item>
+    <item>@xml/ital_etruscan</item>
+    <item>@xml/ogam_ogham</item>
     <item>@xml/arab_alt</item>
-    <item>@xml/arab_extended</item>
-    <item>@xml/arab_hamvaj_tly</item>
-    <item>@xml/arab_minimal</item>
     <item>@xml/arab_pc</item>
-    <item>@xml/arab_pc_ckb</item>
-    <item>@xml/arab_pc_ckb_fa</item>
     <item>@xml/arab_pc_hindu</item>
+    <item>@xml/arab_pc_ckb_fa</item>
+    <item>@xml/arab_pc_ckb</item>
     <item>@xml/arab_pc_ir</item>
-    <item>@xml/armn_cpbsmo</item>
-    <item>@xml/armn_kvertc</item>
-    <item>@xml/beng_assamese</item>
-    <item>@xml/beng_national</item>
-    <item>@xml/beng_provat</item>
-    <item>@xml/cyrl_fcuzhen_mn</item>
-    <item>@xml/cyrl_jcuken_as</item>
-    <item>@xml/cyrl_jcuken_kk</item>
-    <item>@xml/cyrl_jcuken_ru</item>
-    <item>@xml/cyrl_jcuken_uk</item>
-    <item>@xml/cyrl_jiuken</item>
-    <item>@xml/cyrl_lynyertdz_mk</item>
-    <item>@xml/cyrl_lynyertz_sr</item>
-    <item>@xml/cyrl_ueishsht</item>
-    <item>@xml/cyrl_yaverti</item>
-    <item>@xml/cyrl_yawerty</item>
-    <item>@xml/cyrl_yqukeng_tj</item>
-    <item>@xml/cyrl_yxukeng_os</item>
-    <item>@xml/deva_alt</item>
-    <item>@xml/deva_inscript</item>
-    <item>@xml/deva_phonetic_in</item>
-    <item>@xml/georgian_mes</item>
-    <item>@xml/georgian_qwerty</item>
-    <item>@xml/grek_qwerty</item>
-    <item>@xml/guj_phonetic_in</item>
-    <item>@xml/hang_dubeolsik_kr</item>
-    <item>@xml/hebr_1_il</item>
-    <item>@xml/hebr_2_il</item>
-    <item>@xml/jpan_hiragana_minimal</item>
-    <item>@xml/kann_kannada</item>
-    <item>@xml/latin_kbdtuf_tr</item>
+    <item>@xml/arab_hamvaj_tly</item>
+    <item>@xml/urdu_phonetic_ur</item>
     <item>@xml/latn_azerty_be</item>
     <item>@xml/latn_azerty_fr</item>
     <item>@xml/latn_bepo_fr</item>
-    <item>@xml/latn_bone</item>
-    <item>@xml/latn_minimal</item>
-    <item>@xml/latn_neo2</item>
-    <item>@xml/latn_qwerty_apl</item>
     <item>@xml/latn_qwerty_az</item>
-    <item>@xml/latn_qwerty_bqn</item>
     <item>@xml/latn_qwerty_br</item>
-    <item>@xml/latn_qwerty_cy</item>
     <item>@xml/latn_qwerty_cz</item>
     <item>@xml/latn_qwerty_da</item>
-    <item>@xml/latn_qwerty_en_tr</item>
     <item>@xml/latn_qwerty_es</item>
-    <item>@xml/latn_qwerty_et</item>
     <item>@xml/latn_qwerty_fi</item>
-    <item>@xml/latn_qwerty_ga</item>
-    <item>@xml/latn_qwerty_gb</item>
     <item>@xml/latn_qwerty_haw</item>
-    <item>@xml/latn_qwerty_hu</item>
-    <item>@xml/latn_qwerty_is</item>
+    <item>@xml/latn_qwerty_ga</item>
     <item>@xml/latn_qwerty_jp</item>
-    <item>@xml/latn_qwerty_kk</item>
-    <item>@xml/latn_qwerty_lt</item>
     <item>@xml/latn_qwerty_lv</item>
-    <item>@xml/latn_qwerty_minimal</item>
+    <item>@xml/latn_qwerty_lt</item>
+    <item>@xml/latn_qwerty_hu</item>
     <item>@xml/latn_qwerty_mt</item>
     <item>@xml/latn_qwerty_no</item>
+    <item>@xml/latn_qwerty_uz</item>
     <item>@xml/latn_qwerty_pl</item>
+    <item>@xml/latn_qwerty_kk</item>
     <item>@xml/latn_qwerty_ro</item>
-    <item>@xml/latn_qwerty_se</item>
     <item>@xml/latn_qwerty_sk</item>
     <item>@xml/latn_qwerty_sr</item>
+    <item>@xml/latn_qwerty_se</item>
     <item>@xml/latn_qwerty_tly</item>
     <item>@xml/latn_qwerty_tr</item>
-    <item>@xml/latn_qwerty_uz</item>
     <item>@xml/latn_qwerty_vi</item>
+    <item>@xml/latn_qwerty_cy</item>
+    <item>@xml/latn_qwerty_et</item>
+    <item>@xml/latn_qwerty_is</item>
     <item>@xml/latn_qwertz</item>
-    <item>@xml/latn_qwertz_cz</item>
+    <item>@xml/latn_qwertz_sq</item>
     <item>@xml/latn_qwertz_cz_diacritics</item>
-    <item>@xml/latn_qwertz_cz_multifunctional</item>
+    <item>@xml/latn_qwertz_cz</item>
     <item>@xml/latn_qwertz_de</item>
-    <item>@xml/latn_qwertz_fr_ch</item>
     <item>@xml/latn_qwertz_hu</item>
     <item>@xml/latn_qwertz_sk</item>
-    <item>@xml/latn_qwertz_sq</item>
+    <item>@xml/latn_qwertz_fr_ch</item>
+    <item>@xml/latn_qwertz_cz_multifunctional</item>
     <item>@xml/latn_qzerty_it</item>
-    <item>@xml/latn_workman_us</item>
-    <item>@xml/shaw_imperial_en</item>
+    <item>@xml/latin_kbdtuf_tr</item>
+    <item>@xml/cyrl_yxukeng_os</item>
+    <item>@xml/cyrl_yqukeng_tj</item>
+    <item>@xml/cyrl_jcuken_as</item>
+    <item>@xml/cyrl_lynyertdz_mk</item>
+    <item>@xml/cyrl_lynyertz_sr</item>
+    <item>@xml/cyrl_jiuken</item>
+    <item>@xml/cyrl_jcuken_ru</item>
+    <item>@xml/cyrl_jcuken_uk</item>
+    <item>@xml/cyrl_jcuken_kk</item>
+    <item>@xml/cyrl_ueishsht</item>
+    <item>@xml/cyrl_fcuzhen_mn</item>
+    <item>@xml/cyrl_yaverti</item>
+    <item>@xml/cyrl_yawerty</item>
+    <item>@xml/grek_qwerty</item>
+    <item>@xml/beng_assamese</item>
+    <item>@xml/beng_national</item>
+    <item>@xml/beng_provat</item>
+    <item>@xml/deva_inscript</item>
+    <item>@xml/deva_alt</item>
+    <item>@xml/deva_phonetic_in</item>
+    <item>@xml/guj_phonetic_in</item>
+    <item>@xml/kann_kannada</item>
     <item>@xml/sinhala_phonetic</item>
     <item>@xml/tamil_default</item>
-    <item>@xml/urdu_phonetic_ur</item>
+    <item>@xml/hebr_1_il</item>
+    <item>@xml/hebr_2_il</item>
+    <item>@xml/shaw_imperial_en</item>
+    <item>@xml/armn_cpbsmo</item>
+    <item>@xml/armn_kvertc</item>
+    <item>@xml/georgian_mes</item>
+    <item>@xml/georgian_qwerty</item>
+    <item>@xml/hang_dubeolsik_kr</item>
     <item>-1</item>
   </integer-array>
 </resources>

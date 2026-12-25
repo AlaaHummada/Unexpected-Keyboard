@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Etruscan and the other Old Italic alphabets, placed like QWERTY. Numerals are on the bottom row. -->
+<keyboard name="Etruscan Old Italic 𐌀𐌁𐌂" script="old_italic" locale_extra_keys="false">
+  <row>
+    <key width="1.111" c="𐌒" ne="1" indication="q"/>
+    <key width="1.111" c="𐌅" ne="2" indication="v w"/>
+    <key width="1.111" c="𐌄" ne="3" indication="e"/>
+    <key width="1.111" c="𐌓" n="𐌛" ne="4" indication="r"/>
+    <key width="1.111" c="𐌕" n="𐌈" ne="5" indication="t"/>
+    <key width="1.111" c="𐌖" n="𐌞" ne="6" indication="u"/>
+    <key width="1.111" c="𐌉" n="𐌝" ne="7" indication="i"/>
+    <key width="1.111" c="𐌏" ne="8" indication="o"/>
+    <key width="1.112" c="𐌐" n="𐌘" ne="9" indication="p"/>
+  </row>
+  <row>
+    <key width="1.111" c="𐌀" ne="0" indication="a"/>
+    <key width="1.111" c="𐌔" n="𐌎" sw="𐌑" indication="s"/>
+    <key width="1.111" c="𐌃" indication="d"/>
+    <key width="1.111" c="𐌚" indication="f"/>
+    <key width="1.111" c="𐌂" indication="c g"/>
+    <key width="1.111" c="𐌇" indication="h"/>
+    <key width="1.111" c="𐌙" indication="kh"/>
+    <key width="1.111" c="𐌊" n="𐌜" indication="k"/>
+    <key width="1.112" c="𐌋" indication="l"/>
+  </row>
+  <row>
+    <key width="1.333" c="𐌆" nw="." ne="," indication="z"/>
+    <key width="1.333" c="𐌗" nw="\?" ne="!" indication="x"/>
+    <key width="1.333" c="𐌁" nw=":" n="𐌠" ne="-" indication="b"/>
+    <key width="1.333" c="𐌍" nw="(" n="𐌡" ne=")" indication="n"/>
+    <key width="1.333" c="𐌌" nw="'" n="𐌢" ne="&quot;" indication="m"/>
+    <key width="1.333" c="·" nw="/" n="𐌣" ne=";" indication="·"/>
+    <key width="2.002" role="action" c="backspace" n="delete"/>
+  </row>
+</keyboard>

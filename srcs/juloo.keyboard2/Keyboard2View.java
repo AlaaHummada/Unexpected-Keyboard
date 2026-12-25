@@ -784,7 +784,7 @@ public class Keyboard2View extends View
           continue;
         }
         if (k.keys[0] != null)
-          drawLabel(canvas, k.keys[0], keyW / 2f + x, y, keyH, isKeyDown, tc_key);
+          drawLabel(canvas, k.keys[0], keyW / 2f + x, y, keyW, keyH, isKeyDown, tc_key);
         for (int i = 1; i < 9; i++)
         {
           if (k.keys[i] != null)
@@ -858,14 +858,26 @@ public class Keyboard2View extends View
     return sublabel ? _theme.subLabelColor : _theme.labelColor;
   }
 
+  /** Letters of ancient scripts can be much wider than others: make them
+      smaller when they are wider than [max]. */
+  private static void fit_wide_letter(Paint p, String label, float max)
+  {
+    if (label.length() < 2 || !Character.isHighSurrogate(label.charAt(0)))
+      return;
+    float w = p.measureText(label);
+    if (w > max)
+      p.setTextSize(p.getTextSize() * max / w);
+  }
+
   private void drawLabel(Canvas canvas, KeyValue kv, float x, float y,
-      float keyH, boolean isKeyDown, Theme.Computed.Key tc)
+      float keyW, float keyH, boolean isKeyDown, Theme.Computed.Key tc)
   {
     kv = modifyKey(kv, _mods);
     if (kv == null)
       return;
     float textSize = scaleTextSize(kv, true);
     Paint p = tc.label_paint(kv.hasFlagsAny(KeyValue.FLAG_KEY_FONT), labelColor(kv, isKeyDown, false), textSize);
+    fit_wide_letter(p, kv.getString(), keyW * 0.5f);
     canvas.drawText(kv.getString(), x, (keyH - p.ascent() - p.descent()) / 2f + y, p);
   }
 
@@ -880,6 +892,8 @@ public class Keyboard2View extends View
       return;
     float textSize = scaleTextSize(kv, false);
     Paint p = tc.sublabel_paint(kv.hasFlagsAny(KeyValue.FLAG_KEY_FONT), labelColor(kv, isKeyDown, true), textSize, a);
+    String label = kv.getString();
+    fit_wide_letter(p, label, keyW * 0.29f);
     float subPadding = _config.keyPadding;
     if (v == Vertical.CENTER)
       y += (keyH - p.ascent() - p.descent()) / 2f;
@@ -889,10 +903,10 @@ public class Keyboard2View extends View
       x += keyW / 2f;
     else
       x += (a == Paint.Align.LEFT) ? subPadding : keyW - subPadding;
-    String label = kv.getString();
     int label_len = label.length();
     // Limit the label of string keys to 3 characters
-    if (label_len > 3 && kv.getKind() == KeyValue.Kind.String)
+    if (label_len > 3 && kv.getKind() == KeyValue.Kind.String
+        && !Character.isHighSurrogate(label.charAt(0)))
       label_len = 3;
     canvas.drawText(label, 0, label_len, x, y, p);
   }
@@ -904,6 +918,9 @@ public class Keyboard2View extends View
       return;
     Paint p = tc.indication_paint;
     p.setTextSize(_subLabelSize);
+    float w = p.measureText(k.indication);
+    if (w > keyW * 0.92f)
+      p.setTextSize(_subLabelSize * keyW * 0.92f / w);
     canvas.drawText(k.indication, 0, k.indication.length(),
         x + keyW / 2f, (keyH - p.ascent() - p.descent()) * 4/5 + y, p);
   }

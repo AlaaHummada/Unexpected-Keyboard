@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Old Turkic runes of the Orkhon inscriptions, placed like Turkish QWERTY. The key gives the letter for back vowels (a ı o u) and its top swipe the one for front vowels (e i ö ü). Yenisei variants are on the bottom swipes. -->
+<keyboard name="Orkhon Göktürk 𐱅𐰇𐰼𐰜" script="old_turkic" locale_extra_keys="false">
+  <row>
+    <key c="𐰴" nw="𐰸" n="𐰶" ne="1" w="𐰷" sw="𐰵" se="𐰹" indication="q"/>
+    <key c="𐰅" ne="2" sw="𐰂" indication="e"/>
+    <key c="𐰺" n="𐰼" ne="3" sw="𐰻" indication="r"/>
+    <key c="𐱃" nw="𐱇" n="𐱅" ne="4" sw="𐱄" se="𐱆" indication="t"/>
+    <key c="𐰖" n="𐰘" ne="5" sw="𐰗" se="𐰙" indication="y"/>
+    <key c="𐰆" ne="6" indication="u o"/>
+    <key c="𐰇" ne="7" sw="𐰈" indication="ü ö"/>
+    <key c="𐰃" ne="8" sw="𐰄" indication="ı i"/>
+    <key c="𐰭" ne="9" sw="𐰬" se="𐰮" indication="ŋ"/>
+    <key c="𐰯" n="𐰰" ne="0" indication="p"/>
+  </row>
+  <row>
+    <key width="1.111" c="𐰀" sw="𐰁" indication="a e"/>
+    <key width="1.111" c="𐰽" n="𐰾" indication="s"/>
+    <key width="1.111" c="𐰑" n="𐰓" sw="𐰒" indication="d"/>
+    <key width="1.111" c="𐰍" n="𐰏" sw="𐰎" se="𐰐" indication="ğ g"/>
+    <key width="1.111" c="𐰚" n="𐰜" sw="𐰛" se="𐰝" indication="k"/>
+    <key width="1.111" c="𐰞" nw="𐰡" n="𐰠" sw="𐰟" indication="l"/>
+    <key width="1.111" c="𐰨" sw="𐰩" indication="nç"/>
+    <key width="1.111" c="𐰦" sw="𐰧" indication="nt"/>
+    <key width="1.112" c="𐱁" n="𐰿" sw="𐱂" se="𐱀" indication="ş"/>
+  </row>
+  <row>
+    <key width="1.176" c="𐰔" sw="𐰕" indication="z"/>
+    <key width="1.176" c="𐰲" n="𐰱" sw="𐰳" indication="ç"/>
+    <key width="1.176" c="𐰉" nw="𐱈" n="𐰋" sw="𐰊" se="𐰌" indication="b"/>
+    <key width="1.176" c="𐰣" n="𐰤" se="𐰥" indication="n"/>
+    <key width="1.176" c="𐰪" sw="𐰫" indication="ny"/>
+    <key width="1.176" c="𐰢" indication="m"/>
+    <key width="1.176" c="⁚" nw="." n=":" w="," sw="\?" se="-" indication="⁚"/>
+    <key width="1.768" role="action" c="backspace" n="delete"/>
+  </row>
+</keyboard>

@@ -41,10 +41,6 @@ public class PictureTextTest
     assertTrue(b.getWidth() <= 1080 && b.getHeight() <= 2400);
     TextPicture.draw("supercalifragilisticexpialidocioussupercalifragilistic", null, 1);
     TextPicture.draw("x", null, 5);
-    Uri u = TextPicture.save(c, b);
-    assertEquals("content", u.getScheme());
-    assertTrue(u.toString(), u.getAuthority().endsWith(".pictures"));
-    for (int j = 0; j < 30; j++) TextPicture.save(c, b);
   }
 
   @Test public void import_fonts() throws Exception
@@ -57,7 +53,7 @@ public class PictureTextTest
     String id = Fonts.add(c, u, "../../Dovahzul_v2.ttf");
     assertNotNull(id);
     Fonts.Font f = Fonts.list(c).get(0);
-    assertTrue(f.imported); assertEquals(id, f.id); assertEquals(".. .. Dovahzul v2".replace(".. .. ", ""), f.name.replaceAll("^[. ]+", ""));
+    assertTrue(f.imported); assertEquals(id, f.id); assertEquals("Dovahzul v2", f.name);
     assertNotNull(Fonts.get(c, id));
     assertTrue(new File(c.getFilesDir(), "fonts").listFiles().length == 1);
     assertNull(Fonts.add(c, bad, "x.ttf"));
@@ -118,6 +114,10 @@ public class PictureTextTest
     for (char ch : "Dovah".toCharArray()) handler.key_up(KeyValue.getKeyByName("" + ch), Pointers.Modifiers.EMPTY);
     shadowOf(Looper.getMainLooper()).idle();
     DesignerUiTest.shot(c, "q_fraktur");
+    Uri u = TextPicture.save(RuntimeEnvironment.getApplication(), p._bitmap);
+    assertEquals("content", u.getScheme()); assertTrue(u.getAuthority().endsWith(".pictures"));
+    for (int j = 0; j < 30; j++) TextPicture.save(RuntimeEnvironment.getApplication(), p._bitmap);
+    assertTrue(new File(RuntimeEnvironment.getApplication().getCacheDir(), "pictures").listFiles().length <= 21);
     p.send();
     android.content.Intent i = shadowOf(RuntimeEnvironment.getApplication()).getNextStartedActivity();
     assertNotNull(i); assertEquals(android.content.Intent.ACTION_CHOOSER, i.getAction());

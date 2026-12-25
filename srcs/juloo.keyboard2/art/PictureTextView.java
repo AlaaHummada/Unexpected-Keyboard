@@ -79,13 +79,15 @@ public final class PictureTextView extends LinearLayout
     scroll.setHorizontalScrollBarEnabled(false);
     _fonts = new LinearLayout(ctx);
     _fonts.setPadding(dp(6), 0, dp(6), dp(4));
+    _fonts.setBaselineAligned(false);
     scroll.addView(_fonts);
     addView(scroll);
 
     LinearLayout bar = new LinearLayout(ctx);
+    bar.setBaselineAligned(false);
     bar.setPadding(dp(6), 0, dp(6), dp(4));
     button(bar, "✕", R.string.picture_close, 0, new Runnable() { public void run() { close(); } });
-    button(bar, "◐", R.string.picture_style, 0, new Runnable() { public void run() {
+    button(bar, "🎨", R.string.picture_style, 0, new Runnable() { public void run() {
       _style = (_style + 1) % TextPicture.STYLES.length;
       save();
       refresh();

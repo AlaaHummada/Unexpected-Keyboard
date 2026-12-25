@@ -101,7 +101,8 @@ public final class Fonts
   public static String add(Context ctx, Uri uri, String name)
   {
     name = name.replaceAll("[/\\\\:\\p{Cntrl}]", " ").trim();
-    if (name.equals("") || name.startsWith("."))
+    name = name.replaceAll("^[. ]+", ""); // Not a hidden file
+    if (name.equals(""))
       name = "font.ttf";
     File d = dir(ctx);
     d.mkdirs();

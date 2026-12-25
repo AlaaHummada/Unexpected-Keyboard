@@ -58,7 +58,33 @@ final class TextPicture
     c.drawColor(colors[0]);
     c.translate((bw - l.getWidth()) / 2f, pad);
     l.draw(c);
-    return b;
+    return trim(b, colors[0], pad);
+  }
+
+  /** Some fonts have very tall lines: remove the empty space above and below
+      the text, except for [margin]. */
+  static Bitmap trim(Bitmap b, int background, int margin)
+  {
+    int h = b.getHeight(), top = 0, bottom = h - 1;
+    int[] row = new int[b.getWidth()];
+    while (top < h && is_empty(b, top, row, background))
+      top++;
+    while (bottom > top && is_empty(b, bottom, row, background))
+      bottom--;
+    top = Math.max(0, top - margin);
+    bottom = Math.min(h, bottom + 1 + margin);
+    if (bottom <= top || (top == 0 && bottom == h))
+      return b;
+    return Bitmap.createBitmap(b, 0, top, b.getWidth(), bottom - top);
+  }
+
+  static boolean is_empty(Bitmap b, int y, int[] row, int background)
+  {
+    b.getPixels(row, 0, row.length, 0, y, row.length, 1);
+    for (int p : row)
+      if (p != background)
+        return false;
+    return true;
   }
 
   /** Whether a word doesn't fit on a line. */

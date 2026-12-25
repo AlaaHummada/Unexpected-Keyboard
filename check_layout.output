@@ -45,6 +45,10 @@ phnx_phoenician: Layout includes some ASCII punctuation but not all, missing: #,
 runr_runes: Layout includes some ASCII punctuation but not all, missing: !, ", #, $, %, &, ', (, ), *, +, -, /, :, ;, <, =, >, ?, @, [, \, ], ^, _, `, {, |, }, ~
 sarb_musnad: Layout includes some ASCII punctuation but not all, missing: #, $, %, &, *, +, <, =, >, @, [, \, ], ^, _, `, {, |, }, ~
 style_double: Duplicate keys: shift
+style_dovahzul: Layout includes some ASCII punctuation but not all, missing: #, $, %, &, (, ), *, +, /, ;, <, =, >, @, [, \, ], ^, _, `, {, |, }, ~
+style_dovahzul: Layout includes some digits but not all, missing: 0
+style_dovahzul: Missing important key, missing: loc capslock, shift
+style_dovahzul: Missing programming keys, missing: loc esc, loc tab
 style_fraktur: Duplicate keys: shift
 style_fraktur_bold: Duplicate keys: shift
 style_roman_bold: Duplicate keys: shift

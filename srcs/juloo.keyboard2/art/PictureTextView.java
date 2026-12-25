@@ -261,8 +261,8 @@ public final class PictureTextView extends LinearLayout
     for (final Fonts.Font f : Fonts.list(getContext()))
     {
       final boolean deleting = f.id.equals(_deleting);
-      TextView t = chip(deleting ? getContext().getString(R.string.picture_delete_font) : f.name,
-          deleting ? null : Fonts.get(getContext(), f.id), new Runnable() { public void run() {
+      TextView t = chip(deleting ? getContext().getString(R.string.picture_delete_font) : label(getContext(), f),
+          deleting || f.sample != null ? null : Fonts.get(getContext(), f.id), new Runnable() { public void run() {
             if (deleting)
             {
               Fonts.delete(getContext(), f.id);
@@ -291,7 +291,21 @@ public final class PictureTextView extends LinearLayout
     }
   }
 
-  TextView chip(String label, Typeface font, final Runnable r)
+  /** Name of a font, with a sample if it can't be read in this font. */
+  public static CharSequence label(Context ctx, Fonts.Font f)
+  {
+    final Typeface t = Fonts.get(ctx, f.id);
+    if (f.sample == null || t == null)
+      return f.name;
+    android.text.SpannableString s = new android.text.SpannableString(f.name + "  " + f.sample);
+    s.setSpan(new android.text.style.MetricAffectingSpan() {
+      @Override public void updateMeasureState(android.text.TextPaint p) { p.setTypeface(t); }
+      @Override public void updateDrawState(android.text.TextPaint p) { p.setTypeface(t); }
+    }, f.name.length() + 2, s.length(), 0);
+    return s;
+  }
+
+  TextView chip(CharSequence label, Typeface font, final Runnable r)
   {
     TextView t = text(15, _label);
     t.setText(label);

@@ -3,6 +3,7 @@
   <PreferenceCategory android:title="@string/pref_category_quick">
     <ListPreference android:key="theme" android:title="@string/pref_theme" android:summary="%s" android:defaultValue="system" android:entries="@array/pref_theme_entries" android:entryValues="@array/pref_theme_values"/>
     <CheckBoxPreference android:key="floating_keyboard" android:title="@string/pref_floating_keyboard_title" android:summary="@string/pref_floating_keyboard_summary" android:defaultValue="false"/>
+    <Preference android:key="open_text_editor" android:title="@string/editor_name" android:summary="@string/pref_text_editor_summary"/>
   </PreferenceCategory>
   <PreferenceCategory android:title="@string/pref_category_sections">
   <PreferenceScreen android:title="@string/pref_section_layouts" android:summary="@string/pref_section_layouts_summary">
@@ -65,6 +66,7 @@
     <PreferenceCategory android:title="@string/pref_category_gestures">
       <ListPreference android:key="swipe_dist" android:title="@string/pref_swipe_dist_title" android:summary="@string/pref_swipe_dist_summary" android:defaultValue="15" android:entries="@array/pref_swipe_dist_entries" android:entryValues="@array/pref_swipe_dist_values"/>
       <ListPreference android:key="circle_sensitivity" android:title="@string/pref_circle_sensitivity_title" android:summary="%s" android:defaultValue="2" android:entries="@array/pref_circle_sensitivity_entries" android:entryValues="@array/pref_circle_sensitivity_values"/>
+      <CheckBoxPreference android:key="trackpad_ghost" android:title="@string/pref_trackpad_ghost_title" android:summary="@string/pref_trackpad_ghost_summary" android:defaultValue="true"/>
       <ListPreference android:key="slider_sensitivity" android:title="@string/pref_slider_sensitivity_title" android:summary="%s" android:defaultValue="30" android:entries="@array/pref_slider_sensitivity_entries" android:entryValues="@array/pref_slider_sensitivity_values"/>
       <juloo.keyboard2.prefs.IntSlideBarPreference android:key="longpress_timeout" android:title="@string/pref_long_timeout_title" android:summary="%sms" android:defaultValue="600" min="50" max="2000"/>
       <CheckBoxPreference android:key="keyrepeat_enabled" android:title="@string/pref_keyrepeat_enabled" android:defaultValue="true"/>

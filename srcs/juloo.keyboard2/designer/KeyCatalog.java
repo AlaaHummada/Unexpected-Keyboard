@@ -64,6 +64,7 @@ final class KeyCatalog
     {"switch_greekmath", "Greek and math"},
     {"switch_forward", "Next layout"},
     {"switch_backward", "Previous layout"},
+    {"text_editor", "Text editor, notes"},
     {"toggle_floating", "Floating keyboard on or off"},
     {"config", "Keyboard settings"},
     {"change_method", "Switch to another keyboard app"},

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <style name="editorTheme" parent="appTheme">
+    <item name="android:windowNoTitle">true</item>
+    <item name="android:windowActionBar">false</item>
+  </style>
+  <style name="miniEditorTheme" parent="appTheme">
+    <item name="android:windowNoTitle">true</item>
+    <item name="android:windowActionBar">false</item>
+    <item name="android:windowIsFloating">true</item>
+    <item name="android:windowBackground">@android:color/transparent</item>
+    <item name="android:backgroundDimEnabled">false</item>
+  </style>
+  <string name="editor_name">Text editor</string>
+  <string name="pref_text_editor_summary">Write notes and code, fullscreen or in a small window. Also on the Fn key, swipe up</string>
+  <string name="editor_hint">Write something…</string>
+  <string name="editor_notes">Notes</string>
+  <string name="editor_menu">Menu</string>
+  <string name="editor_fullscreen">Fullscreen</string>
+  <string name="editor_mini">Small window</string>
+  <string name="editor_resize">Resize</string>
+  <string name="editor_new_note">New note</string>
+  <string name="editor_open_file">Open a file…</string>
+  <string name="editor_save_to">Save to “%s”</string>
+  <string name="editor_save_as">Save as a file…</string>
+  <string name="editor_wrap">Wrap long lines</string>
+  <string name="editor_numbers">Line numbers</string>
+  <string name="editor_mono">Code font (same width letters)</string>
+  <string name="editor_size">Text size: %d</string>
+  <string name="editor_share">Share the text</string>
+  <string name="editor_add_home">Add to the home screen</string>
+  <string name="editor_delete">Delete this note</string>
+  <string name="editor_delete_confirm">Tap again to delete</string>
+  <string name="editor_status">Line %1$d, column %2$d  ·  %3$d lines</string>
+  <string name="editor_selected">%d selected</string>
+  <string name="editor_saved">Saved</string>
+  <string name="editor_failed">Couldn\'t open or save this</string>
+  <string name="editor_save_failed">Couldn\'t save to this file. Your text is still kept here, try “Save as a file”</string>
+  <string name="editor_too_large">This file is too large</string>
+  <string name="editor_not_text">This isn\'t a text file</string>
+  <string name="editor_reopened">Opened with your unsaved changes</string>
+  <string name="editor_permission">Allow “Display over other apps” to use the small window, then come back</string>
+</resources>

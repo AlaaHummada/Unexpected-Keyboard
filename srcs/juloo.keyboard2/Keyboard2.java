@@ -63,6 +63,9 @@ public class Keyboard2 extends InputMethodService
 
   private FoldStateTracker _foldStateTracker;
 
+  /** Floating cursor of the trackpad. */
+  private GhostCursorView _ghost_cursor = null;
+
   /** Theme background of [_keyboard_container_view]. */
   private Drawable _default_background = null;
 
@@ -212,6 +215,9 @@ public class Keyboard2 extends InputMethodService
     _keyboard_layout_view = (Keyboard2View)_keyboard_container_view.findViewById(R.id.keyboard_view);
     _candidates_view = (CandidatesView)_keyboard_container_view.findViewById(R.id.candidates_view);
     _keyboard_layout_view.set_layout_picker(_layout_picker);
+    if (_ghost_cursor == null)
+      _ghost_cursor = new GhostCursorView(this, _keyeventhandler);
+    _keyboard_layout_view.set_ghost_cursor(_ghost_cursor);
     _keyboard_container_view.findViewById(R.id.find_bar).setOnClickListener(
         new View.OnClickListener() {
           public void onClick(View v) { _keyeventhandler.find_close(); }
@@ -836,14 +842,25 @@ public class Keyboard2 extends InputMethodService
   {
     super.onUpdateSelection(oldSelStart, oldSelEnd, newSelStart, newSelEnd, candidatesStart, candidatesEnd);
     _keyeventhandler.selection_updated(oldSelStart, newSelStart, newSelEnd);
+    _ghost_cursor._ghost.on_selection_changed();
     if ((oldSelStart == oldSelEnd) != (newSelStart == newSelEnd))
       _keyboard_layout_view.set_selection_state(newSelStart != newSelEnd);
+  }
+
+  @Override
+  public void onUpdateCursorAnchorInfo(android.view.inputmethod.CursorAnchorInfo info)
+  {
+    super.onUpdateCursorAnchorInfo(info);
+    _ghost_cursor.on_anchor_info(info);
+    if (!_ghost_cursor._ghost._running)
+      _ghost_cursor.stop_updates_if_done();
   }
 
   @Override
   public void onFinishInputView(boolean finishingInput)
   {
     super.onFinishInputView(finishingInput);
+    _ghost_cursor.cancel();
     _keyboard_layout_view.reset();
   }
 
@@ -1008,6 +1025,13 @@ public class Keyboard2 extends InputMethodService
 
         case TOGGLE_FLOATING:
           toggleFloatingKeyboard();
+          break;
+
+        case TEXT_EDITOR:
+          // Notes can't be read before the phone is unlocked
+          if (VERSION.SDK_INT < 24
+              || ((android.os.UserManager)getSystemService(USER_SERVICE)).isUserUnlocked())
+            juloo.keyboard2.editor.MiniEditor.toggle(Keyboard2.this);
           break;
       }
     }

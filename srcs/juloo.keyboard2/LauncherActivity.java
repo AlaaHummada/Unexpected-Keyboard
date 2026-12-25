@@ -86,6 +86,11 @@ public class LauncherActivity extends Activity implements Handler.Callback
     return super.onOptionsItemSelected(item);
   }
 
+  public void launch_text_editor(View _btn)
+  {
+    startActivity(new Intent(this, juloo.keyboard2.editor.EditorActivity.class));
+  }
+
   public void launch_imesettings(View _btn)
   {
     startActivity(new Intent(Settings.ACTION_INPUT_METHOD_SETTINGS));

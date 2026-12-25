@@ -175,6 +175,8 @@ public class Keyboard2View extends View
 
   public void onPointerDown(KeyValue k, boolean isSwipe)
   {
+    if (_ghost != null)
+      _ghost.cancel();
     if (!isSwipe)
       KeySounds.instance(getContext()).play(_config, k);
     updateFlags();
@@ -333,6 +335,8 @@ public class Keyboard2View extends View
     _trackpad = true;
     _trackpad_x = 0;
     _trackpad_y = 0;
+    if (_ghost != null && _config.trackpad_ghost)
+      _ghost.start();
     vibrate();
     invalidate();
   }
@@ -345,6 +349,9 @@ public class Keyboard2View extends View
   public void onTrackpadMove(float dx, float dy)
   {
     if (!_trackpad)
+      return;
+    if (_ghost != null
+        && _ghost.drag(dx * GHOST_SPEED, dy * GHOST_SPEED))
       return;
     float d = getResources().getDisplayMetrics().density;
     // Same sensitivity as sliding on the space bar.
@@ -370,9 +377,17 @@ public class Keyboard2View extends View
 
   static final float TRACKPAD_DAMPING = 0.9f;
 
+  /** Floating cursor of the trackpad. */
+  private GhostCursorView _ghost = null;
+  static final float GHOST_SPEED = 1.5f;
+
+  void set_ghost_cursor(GhostCursorView g) { _ghost = g; }
+
   public void onTrackpadEnd()
   {
     _trackpad = false;
+    if (_ghost != null)
+      _ghost.end();
     invalidate();
   }
 

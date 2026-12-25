@@ -118,6 +118,15 @@ final class FontSpan extends MetricAffectingSpan
       Collections.sort(r, new Comparator<EditHistory.Font>() {
         public int compare(EditHistory.Font a, EditHistory.Font b) { return a.start - b.start; }
       });
+    // A part might be cut in two after undoing
+    for (int i = (r == null) ? 0 : r.size() - 1; i > 0; i--)
+    {
+      EditHistory.Font a = r.get(i - 1), b = r.get(i);
+      if (a.end != b.start || !a.id.equals(b.id))
+        continue;
+      r.set(i - 1, new EditHistory.Font(a.start, b.end, a.id));
+      r.remove(i);
+    }
     return r;
   }
 

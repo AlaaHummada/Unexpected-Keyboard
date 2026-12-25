@@ -4,7 +4,7 @@ import org.robolectric.*; import org.robolectric.annotation.*;
 import android.graphics.*; import android.os.Looper; import android.view.*; import android.view.inputmethod.*; import android.widget.*;
 import static org.junit.Assert.*; import static org.robolectric.Shadows.shadowOf;
 @RunWith(RobolectricTestRunner.class) @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = 34, qualifiers = "w411dp-h891dp-night-xhdpi")
+@org.robolectric.annotation.Config(sdk = 34, qualifiers = "w411dp-h891dp-night-xhdpi")
 public class GhostViewShotTest
 {
   @Test public void keyboard_service_and_ghost() throws Exception

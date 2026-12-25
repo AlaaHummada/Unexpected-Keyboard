@@ -384,7 +384,7 @@ public class EditorUiTest
     p.show_fonts(); pick(p, "Fraktur"); assertEquals("UnifrakturMaguntia-Book.ttf", juloo.keyboard2.art.KeysFont.get()); type(p, "gothic\n");
     p.show_fonts(); pick(p, "Tengwar"); type(p, "elvish ");
     p.show_fonts(); pick(p, "Klingon"); type(p, "qapla ");
-    p.show_fonts(); pick(p, p.str(R.string.editor_font_default)); assertEquals("", juloo.keyboard2.art.KeysFont.get()); type(p, "normal again\n");
+    p.show_fonts(); pick(p, p.getContext().getString(R.string.editor_font_default)); assertEquals("", juloo.keyboard2.art.KeysFont.get()); type(p, "normal again\n");
     p.show_fonts(); pick(p, "Ruqaa"); type(p, "سلام");
     String want = "[6,13,\"UnifrakturMaguntia-Book.ttf\",13,20,\"Tengwar.ttf\",20,26,\"Klingon.ttf\",39,43,\"ArefRuqaa-Regular.ttf\"]";
     assertEquals(want, fonts(p));
@@ -396,14 +396,14 @@ public class EditorUiTest
     p._text.setSelection(3); p.show_fonts(); pick(p, "Klingon"); p._text.setSelection(4); p._text.setSelection(3); assertEquals("", juloo.keyboard2.art.KeysFont.get());
     type(p, "z"); p._text.undo(); assertEquals(want, fonts(p));
     // Default font inside a part
-    p._text.setSelection(9); p.show_fonts(); pick(p, p.str(R.string.editor_font_default)); type(p, "ab"); assertTrue(fonts(p), fonts(p).contains("[6,9,\"Unif") && fonts(p).contains("11,15,\"Unif"));
+    p._text.setSelection(9); p.show_fonts(); pick(p, p.getContext().getString(R.string.editor_font_default)); type(p, "ab"); assertTrue(fonts(p), fonts(p).contains("[6,9,\"Unif") && fonts(p).contains("11,15,\"Unif"));
     p._text.undo(); 
     // A corrected word keeps its font: the keyboard deletes it and writes an other
     p._text.setSelection(26); conn(p._text).deleteSurroundingText(6, 0); conn(p._text).commitText("batlh ", 1); assertTrue(fonts(p), fonts(p).contains("20,26,\"Kling") && fonts(p).contains("13,20,\"Teng"));
     // A selection, from the menu next to copy; then the whole note
     p._text.setSelection(0, 5); p.show_fonts(); pick(p, "Cirth"); assertTrue(fonts(p), fonts(p).startsWith("[0,5,\"Cirth"));
     p.flush(); String saved = fonts(p), id = p._id; EditorActivity b = start(); b._panel.open(id); assertEquals(saved, fonts(b._panel));
-    p.show_fonts(); pick(p, p.str(R.string.editor_font_whole)); pick(p, "Fraktur"); assertEquals("null", fonts(p)); assertEquals("UnifrakturMaguntia-Book.ttf", p.font_id());
+    p.show_fonts(); pick(p, p.getContext().getString(R.string.editor_font_whole)); pick(p, "Fraktur"); assertEquals("null", fonts(p)); assertEquals("UnifrakturMaguntia-Book.ttf", p.font_id());
     // Random typing in random fonts: every letter is in the font that the keys showed
     java.util.Random r = new java.util.Random(5); String[] F = {"", "Klingon.ttf", "Tengwar.ttf", "UnifrakturMaguntia-Book.ttf", "Dni.ttf"};
     p.new_note("start");

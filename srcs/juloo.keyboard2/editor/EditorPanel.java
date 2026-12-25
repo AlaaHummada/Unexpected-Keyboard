@@ -329,6 +329,8 @@ final class EditorPanel extends LinearLayout
 
   void update()
   {
+    _text._note_font = font_id();
+    _text.update_keys_font();
     String title = _store.prefs.getString("name_" + _id, null);
     if (title != null)
       title = (_store.prefs.getBoolean("dirty_" + _id, false) ? "● " : "") + title;
@@ -430,6 +432,7 @@ final class EditorPanel extends LinearLayout
       FontSpan.apply(getContext(), text, 0, text.length(), null);
       apply_options();
     }
+    update();
     // The text didn't change but the fonts must be saved
     _unsaved = true;
     _handler.removeCallbacks(_autosave);

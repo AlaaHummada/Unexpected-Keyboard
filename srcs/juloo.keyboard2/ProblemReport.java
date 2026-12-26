@@ -54,6 +54,14 @@ public final class ProblemReport
     _events.addLast(time(System.currentTimeMillis()) + " " + e);
   }
 
+  /** Keep the events after the process is stopped. */
+  public static void save_events(Context ctx)
+  {
+    event("restarted by the user");
+    try { write(crash_file(ctx), describe(null)); }
+    catch (Exception _e) {}
+  }
+
   /** The message of the exceptions isn't included, it might contain text. */
   static String describe(Throwable e)
   {
@@ -101,7 +109,7 @@ public final class ProblemReport
       exits(ctx, b);
     String crash = read(crash_file(ctx));
     if (crash != null)
-      b.append("\nLast crash: ").append(crash);
+      b.append("\nLast crash or restart: ").append(crash);
     return b.toString();
   }
 

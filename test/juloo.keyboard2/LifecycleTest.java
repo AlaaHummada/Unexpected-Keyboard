@@ -44,6 +44,7 @@ public class LifecycleTest
     try { throw new RuntimeException("secret text", new IllegalStateException("abc")); }
     catch (RuntimeException x) { String d = ProblemReport.describe(x); assertTrue(d.contains("LifecycleTest") && d.contains("Caused by") && !d.contains("secret"));
       ProblemReport.write(ProblemReport.crash_file(act), d); assertTrue(ProblemReport.make(act).contains("Last crash")); }
+    ProblemReport.save_events(act); assertTrue(ProblemReport.make(act).split("restarted by the user").length == 3);
     StringBuilder b = new StringBuilder();
     ProblemReport.main_thread(new java.io.ByteArrayInputStream("x\n\"main\" prio=5\n  | group\n  at a.b(C.java)\n  - waiting\n\n\"other\"\n  at z\n".getBytes()), b);
     assertEquals("  \"main\" prio=5\n  at a.b(C.java)\n  - waiting\n", b.toString());

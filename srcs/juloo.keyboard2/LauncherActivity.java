@@ -138,13 +138,13 @@ public class LauncherActivity extends Activity implements Handler.Callback
           startActivity(Intent.createChooser(i, getString(R.string.problem_share)));
         }
       })
-      .setNegativeButton(android.R.string.cancel, null)
       .show();
   }
 
   /** The keyboard runs in this process, Android starts it again. */
   void restart_keyboard()
   {
+    ProblemReport.save_events(this);
     finishAndRemoveTask();
     new Handler(getMainLooper()).postDelayed(new Runnable() {
       public void run() { android.os.Process.killProcess(android.os.Process.myPid()); }

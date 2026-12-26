@@ -1,6 +1,8 @@
 package juloo.keyboard2;
 
 import android.app.Activity;
+import android.app.AlertDialog;
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.graphics.drawable.Animatable;
 import android.media.AudioManager;
@@ -18,6 +20,7 @@ import android.view.View;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.EditText;
 import android.widget.ImageView;
+import android.widget.ScrollView;
 import android.widget.TextView;
 import java.util.ArrayList;
 import java.util.List;
@@ -37,6 +40,7 @@ public class LauncherActivity extends Activity implements Handler.Callback
   public void onCreate(Bundle savedInstanceState)
   {
     super.onCreate(savedInstanceState);
+    ProblemReport.install(this);
     setContentView(R.layout.launcher_activity);
     _tryhere_text = (TextView)findViewById(R.id.launcher_tryhere_text);
     _tryhere_area = (EditText)findViewById(R.id.launcher_tryhere_area);
@@ -106,6 +110,45 @@ public class LauncherActivity extends Activity implements Handler.Callback
   public void launch_dictionaries_activity(View v)
   {
     startActivity(new Intent(this, DictionariesActivity.class));
+  }
+
+  /** The keyboard might be stuck: allow to restart it and tell why. */
+  public void launch_problem(View _btn)
+  {
+    final String report = ProblemReport.make(this);
+    TextView t = new TextView(this);
+    int p = (int)(20 * getResources().getDisplayMetrics().density);
+    t.setPadding(p, p, p, 0);
+    t.setText(getString(R.string.problem_explain) + "\n\n" + report);
+    t.setTextIsSelectable(true);
+    ScrollView s = new ScrollView(this);
+    s.addView(t);
+    new AlertDialog.Builder(this)
+      .setTitle(R.string.problem_button)
+      .setView(s)
+      .setPositiveButton(R.string.problem_restart, new DialogInterface.OnClickListener() {
+        public void onClick(DialogInterface _d, int _w) { restart_keyboard(); }
+      })
+      .setNeutralButton(R.string.problem_share, new DialogInterface.OnClickListener() {
+        public void onClick(DialogInterface _d, int _w)
+        {
+          Intent i = new Intent(Intent.ACTION_SEND);
+          i.setType("text/plain");
+          i.putExtra(Intent.EXTRA_TEXT, report);
+          startActivity(Intent.createChooser(i, getString(R.string.problem_share)));
+        }
+      })
+      .show();
+  }
+
+  /** The keyboard runs in this process, Android starts it again. */
+  void restart_keyboard()
+  {
+    ProblemReport.save_events(this);
+    finishAndRemoveTask();
+    new Handler(getMainLooper()).postDelayed(new Runnable() {
+      public void run() { android.os.Process.killProcess(android.os.Process.myPid()); }
+    }, 400);
   }
 
   Animatable find_anim(int id)

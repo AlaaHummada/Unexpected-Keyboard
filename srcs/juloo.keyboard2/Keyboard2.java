@@ -187,6 +187,8 @@ public class Keyboard2 extends InputMethodService
   public void onCreate()
   {
     super.onCreate();
+    ProblemReport.install(this);
+    ProblemReport.event("create");
     SharedPreferences prefs = DirectBootAwarePreferences.get_shared_preferences(this);
     _handler = new Handler(getMainLooper());
     _foldStateTracker = new FoldStateTracker(this);
@@ -203,17 +205,58 @@ public class Keyboard2 extends InputMethodService
     Logs.set_debug_logs(getResources().getBoolean(R.bool.debug_logs));
     refreshSubtypeImm();
     create_keyboard_view();
-    KeysFont.listen(new Runnable() { public void run() { update_keys_font(); } });
+    KeysFont.listen(_keys_font_listener);
     ClipboardHistoryService.on_startup(this, _keyeventhandler);
     _foldStateTracker.setChangedCallback(() -> { refresh_config(); });
   }
 
   @Override
   public void onDestroy() {
-    super.onDestroy();
-
+    ProblemReport.event("destroy");
+    // The process might stay alive and start an other instance of the
+    // keyboard, nothing must be left running from this one.
+    _ghost_cursor.cancel();
+    _keyboard_layout_view.reset();
+    DirectBootAwarePreferences.get_shared_preferences(this)
+      .unregisterOnSharedPreferenceChangeListener(this);
+    _foldStateTracker.setChangedCallback(null);
     _foldStateTracker.close();
-    KeysFont.listen(null);
+    KeysFont.unlisten(_keys_font_listener);
+    super.onDestroy();
+    _handler.removeCallbacksAndMessages(null);
+  }
+
+  private final Runnable _keys_font_listener = new Runnable() {
+    public void run() { update_keys_font(); }
+  };
+
+  @Override
+  public void onWindowShown()
+  {
+    super.onWindowShown();
+    ProblemReport.event("shown");
+  }
+
+  @Override
+  public void onWindowHidden()
+  {
+    super.onWindowHidden();
+    ProblemReport.event("hidden");
+  }
+
+  @Override
+  public void onStartInput(EditorInfo info, boolean restarting)
+  {
+    super.onStartInput(info, restarting);
+    ProblemReport.event("input " + (info == null ? "none" : Integer.toHexString(info.inputType)));
+  }
+
+  @Override
+  public boolean onShowInputRequested(int flags, boolean configChange)
+  {
+    boolean r = super.onShowInputRequested(flags, configChange);
+    ProblemReport.event("show requested " + r);
+    return r;
   }
 
   private void create_keyboard_view()
@@ -463,6 +506,7 @@ public class Keyboard2 extends InputMethodService
   @Override
   public void onStartInputView(EditorInfo info, boolean restarting)
   {
+    ProblemReport.event("start view");
     _config.editor_config.refresh(info, getResources());
     refresh_config();
     _currentSpecialLayout = refresh_special_layout();

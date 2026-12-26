@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="problem_button">Keyboard not working?</string>
+  <string name="problem_explain">If the keyboard doesn\'t open, restart it: this screen closes, then tap a text field again.\n\nIf it keeps happening, share this report with the person who sent you the app. It has nothing that you typed.</string>
+  <string name="problem_restart">Restart keyboard</string>
+  <string name="problem_share">Share report</string>
+</resources>

@@ -22,6 +22,13 @@ public final class KeysFont
       _listener.run();
   }
 
-  /** Called when the font changes. [null] to stop. */
+  /** Called when the font changes. */
   public static void listen(Runnable r) { _listener = r; }
+
+  /** Does nothing if an other listener was set since. */
+  public static void unlisten(Runnable r)
+  {
+    if (_listener == r)
+      _listener = null;
+  }
 }

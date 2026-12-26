@@ -25,7 +25,7 @@ public final class ClipboardHistoryService
     if (VERSION.SDK_INT <= 11)
       return null;
     if (_service == null)
-      _service = new ClipboardHistoryService(ctx);
+      _service = new ClipboardHistoryService(ctx.getApplicationContext());
     return _service;
   }
 

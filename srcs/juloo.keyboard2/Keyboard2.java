@@ -212,18 +212,9 @@ public class Keyboard2 extends InputMethodService
 
   @Override
   public void onDestroy() {
-    ProblemReport.event("destroy");
-    // The process might stay alive and start an other instance of the
-    // keyboard, nothing must be left running from this one.
-    _ghost_cursor.cancel();
-    _keyboard_layout_view.reset();
-    DirectBootAwarePreferences.get_shared_preferences(this)
-      .unregisterOnSharedPreferenceChangeListener(this);
-    _foldStateTracker.setChangedCallback(null);
-    _foldStateTracker.close();
-    KeysFont.unlisten(_keys_font_listener);
     super.onDestroy();
-    _handler.removeCallbacksAndMessages(null);
+    _foldStateTracker.close();
+    KeysFont.listen(null);
   }
 
   private final Runnable _keys_font_listener = new Runnable() {

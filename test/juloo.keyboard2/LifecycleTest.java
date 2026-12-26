@@ -37,6 +37,7 @@ public class LifecycleTest
     for (int i = 0; i < 5; i++) { System.gc(); Thread.sleep(100); }
     int alive = 0; for (WeakReference<Keyboard2> r : refs) if (r.get() != null) alive++;
     System.out.println("ALIVE sdk" + android.os.Build.VERSION.SDK_INT + " " + alive + "/25");
+    assertTrue("ALIVE " + alive + "/25", alive <= 2);
     String rep = ProblemReport.make(act); System.out.println("REPORT " + rep.replace("\n", " | ").substring(0, 700));
     assertTrue(rep.contains("destroy") && !rep.contains("instagram"));
     try { throw new RuntimeException("secret text", new IllegalStateException("abc")); }
